@@ -138,10 +138,6 @@
 
   #actions > * { pointer-events: auto; }
 
-  body.is-mobile-nav-busy #actions {
-    pointer-events: none;
-  }
-
   body[data-view="project"] .col-right {
     order: 1;
     margin-top: 0;

@@ -12,6 +12,7 @@ let clusterSwitching = false;
 let clusterCloseToken = 0;
 let mobileSocialsRevealTimer = 0;
 let mobileNavBusy = false;
+let mobileNavBusyTimer = 0;
 let wheelAcc = 0;
 let wheelAt = 0;
 let sliding = false;

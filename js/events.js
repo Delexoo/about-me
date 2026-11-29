@@ -85,10 +85,15 @@ function bind() {
   }, { passive: true });
 
   document.addEventListener("click", (event) => {
+    // Only suppress the synthetic click that follows a deck swipe — never eat
+    // the next Profile/Links tap if a click never arrived on the panel.
     if (dragged) {
+      const fromDeck = event.target.closest && event.target.closest("#panel, .dots, .card");
       dragged = false;
-      event.preventDefault();
-      return;
+      if (fromDeck) {
+        event.preventDefault();
+        return;
+      }
     }
     const langBtn = event.target.closest("[data-lang]");
     if (langBtn) {

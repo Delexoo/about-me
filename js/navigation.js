@@ -10,15 +10,31 @@ function isClusterToggleNav(next, from) {
 function lockMobileNav() {
   mobileNavBusy = true;
   document.body.classList.add("is-mobile-nav-busy");
+  window.clearTimeout(mobileNavBusyTimer);
+  // Hard ceiling so a missed unlock can never brick Profile/Links forever.
+  mobileNavBusyTimer = window.setTimeout(() => {
+    if (mobileNavBusy) unlockMobileNav();
+  }, 2800);
 }
 
 function unlockMobileNav() {
   mobileNavBusy = false;
   document.body.classList.remove("is-mobile-nav-busy");
+  window.clearTimeout(mobileNavBusyTimer);
+  mobileNavBusyTimer = 0;
 }
 
 function releaseMobileNav(exitToken) {
   if (exitToken === aboutExitToken) unlockMobileNav();
+}
+
+function abortMobileNav() {
+  aboutExitToken += 1;
+  window.clearTimeout(mobileSocialsRevealTimer);
+  mobileSocialsRevealTimer = 0;
+  cancelMobileDeckReveal();
+  document.body.classList.remove("is-about-exit", "is-socials-await");
+  unlockMobileNav();
 }
 
 function paint() {
@@ -42,12 +58,12 @@ function goTo(next) {
   if (next === "socials" && view === "socials") next = "home";
   if (!next || next === view) return;
   const mobileEarly = motionOk && window.innerWidth <= 980;
-  if (mobileEarly && mobileNavBusy) return;
-  // Never drop a Links/Profile click during a swap — abort the in-flight motion
-  // and continue so the new destination can open.
+  // Never drop a Profile/Links/home click — preempt any in-flight mobile transition.
+  if (mobileEarly && mobileNavBusy) abortMobileNav();
   if (clusterClosing || clusterSwitching) abortClusterClose();
-  if (mobileEarly && !mobileNavBusy) cancelMobileDeckReveal();
+  if (mobileEarly) cancelMobileDeckReveal();
   window.clearTimeout(mobileSocialsRevealTimer);
+  mobileSocialsRevealTimer = 0;
   document.body.classList.remove("is-booting", "is-deck-boot", "is-socials-await");
   if (next === "project") {
     wrapBusy = false;
@@ -161,10 +177,7 @@ function goTo(next) {
     lockMobileNav();
     stopProgress();
     mobileDeckRevealExit({ holdPanelOffscreen: true }).then(() => {
-      if (exitToken !== aboutExitToken) {
-        releaseMobileNav(exitToken);
-        return;
-      }
+      if (exitToken !== aboutExitToken) return;
       view = "socials";
       holdMobilePanelOffscreen();
       document.body.classList.add("is-socials-await");
@@ -175,7 +188,7 @@ function goTo(next) {
         revealMobileSocialRow();
         releaseMobileNav(exitToken);
       }, MOBILE_SOCIALS_LINKS_DELAY_MS);
-    });
+    }).catch(() => releaseMobileNav(exitToken));
     return;
   }
   // Profile ↔ Links: never run deck enter/exit — that was sliding Mochi under the icons.
@@ -256,7 +269,6 @@ function goTo(next) {
   const swapToSocials =
     motionOk && window.innerWidth > 980 && inAbout(prev) && next === "socials";
   if (closeSocials) {
-    if (clusterClosing || clusterSwitching) return;
     stopProgress();
     clusterClosing = true;
     closeSocialsTransition(() => {
@@ -265,7 +277,6 @@ function goTo(next) {
     return;
   }
   if (closeAbout) {
-    if (clusterClosing || clusterSwitching) return;
     stopProgress();
     clusterClosing = true;
     closeAboutTransition(() => {
@@ -274,12 +285,10 @@ function goTo(next) {
     return;
   }
   if (swapToAbout) {
-    if (clusterClosing || clusterSwitching) return;
     swapSocialsForAboutTransition(next, scheduleAuto);
     return;
   }
   if (swapToSocials) {
-    if (clusterClosing || clusterSwitching) return;
     swapAboutForSocialsTransition(scheduleAuto);
     return;
   }
