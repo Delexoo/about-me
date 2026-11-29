@@ -80,7 +80,10 @@ function placeDeck(wrapDirection, forceSnap) {
     document.body.classList.contains("is-flipping");
   // forceSnap: after an infinite-loop wrap, jump from the clone slot to the real
   // card with no animation (otherwise the deck races the long way around).
-  const snap = !!forceSnap || (!wrapDirection && (!browsing || !deckReady || morphing));
+  // Also snap whenever the rail is leaving project view — transform starts at
+  // none there, and easing to the active slot reads as a frantic hunt.
+  const leavingProject = document.body.classList.contains("is-closing");
+  const snap = !!forceSnap || leavingProject || (!wrapDirection && (!browsing || !deckReady || morphing));
   if (snap) deck.style.transition = "none";
   else deck.style.transition = "";
   deck.style.gap = `${gap}px`;

@@ -403,6 +403,30 @@ function closeAboutTransition(done) {
 const MORPH_MS = 700;
 const MORPH_EASE = "cubic-bezier(0.33, 1, 0.68, 1)";
 
+function holdProjectChrome() {
+  document.body.classList.add("is-project-await");
+  document.body.classList.remove("is-project-reveal");
+}
+
+function clearProjectChrome() {
+  document.body.classList.remove("is-project-await", "is-project-reveal");
+}
+
+function revealProjectChrome() {
+  document.body.classList.remove("is-project-await");
+  if (view !== "project") {
+    document.body.classList.remove("is-project-reveal");
+    return;
+  }
+  if (!motionOk) {
+    document.body.classList.remove("is-project-reveal");
+    return;
+  }
+  document.body.classList.remove("is-project-reveal");
+  void document.body.offsetWidth;
+  document.body.classList.add("is-project-reveal");
+}
+
 // Opening a project: same center-origin scale morph as runShrink, but growing
 // from the home card into the project panel (no rail motion during the expand).
 function runFlip(panel, first, firsts, neighborEls) {
@@ -440,7 +464,12 @@ function runFlip(panel, first, firsts, neighborEls) {
     panel.style.transformOrigin = "";
     panel.style.willChange = "";
     document.body.classList.remove("is-flipping", "is-dots-exit", "is-dots-ready");
-    if (view === "project") placeDeck(0);
+    if (view === "project") {
+      placeDeck(0);
+      revealProjectChrome();
+    } else {
+      clearProjectChrome();
+    }
   };
   anim.onfinish = clear;
   anim.oncancel = clear;
@@ -609,6 +638,26 @@ function runSlideOut(panel, first, duration) {
   return [slide, fade];
 }
 
+function settleHomeDeckAfterClose() {
+  const homeDeck = document.getElementById("deck");
+  if (!homeDeck || (view !== "home" && view !== "socials")) return;
+  // Project view leaves the rail at transform:none. Snap to the active index
+  // with transitions off so the carousel never races through every card.
+  homeDeck.style.transition = "none";
+  placeDeck(0, true);
+  void homeDeck.offsetWidth;
+  homeDeck.style.transition = "";
+  document.querySelectorAll("#deck .card.is-neighbor, body > .card.is-neighbor").forEach((card) => {
+    card.getAnimations().forEach((anim) => anim.cancel());
+    card.classList.remove("is-neighbor");
+    card.style.transform = "";
+  });
+  if (view === "home") {
+    document.body.classList.remove("is-dots-exit", "is-dots-reveal");
+    document.body.classList.add("is-dots-ready");
+  }
+}
+
 function runShrink(panel, first) {
   const card = panel.querySelector(".card.is-on");
   if (!card) return null;
@@ -636,11 +685,7 @@ function runShrink(panel, first) {
   const clear = () => {
     panel.style.transformOrigin = "";
     document.body.classList.remove("is-closing");
-    const homeDeck = document.getElementById("deck");
-    // Restore the home rail easing after a snapped close morph.
-    if (homeDeck && (view === "home" || view === "socials")) {
-      homeDeck.style.transition = "";
-    }
+    settleHomeDeckAfterClose();
   };
   anim.onfinish = clear;
   anim.oncancel = clear;

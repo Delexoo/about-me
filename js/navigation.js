@@ -71,6 +71,7 @@ function goTo(next) {
     sliding = false;
   } else {
     document.body.classList.remove("is-project-sliding");
+    clearProjectChrome();
   }
   const prev = view;
   const panel = document.getElementById("panel");
@@ -314,8 +315,15 @@ function goTo(next) {
   const col = stepping ? document.querySelector(".col-left") : null;
   if (col) col.style.transition = "none";
   cancelNeighbors(active);
-  if (closing) document.body.classList.add("is-closing");
-  else if (shouldFlip) document.body.classList.add("is-flipping");
+  if (closing) {
+    document.body.classList.add("is-closing");
+    clearProjectChrome();
+  } else if (shouldFlip) {
+    document.body.classList.add("is-flipping");
+    if (next === "project" && motionOk) holdProjectChrome();
+  } else {
+    clearProjectChrome();
+  }
   if (
     shouldFlip &&
     mobile &&
@@ -374,28 +382,41 @@ function goTo(next) {
   else stopProgress();
   if (!first) {
     document.body.classList.remove("is-closing", "is-flipping");
+    if (view === "project") revealProjectChrome();
+    else clearProjectChrome();
     return;
   }
   if (closing) {
-    const currentCard = panel.querySelector(".card.is-on");
-    // Measure the peek slots before the shrink animation starts: once the panel
-    // is animating, descendant rects read back transformed and would lie.
-    const deckForPeeks = currentCard ? currentCard.parentElement : null;
-    const peekEls = deckForPeeks ? [...deckForPeeks.children].filter((c) => c !== currentCard) : [];
+    // Freeze the home rail on the active index before the shrink — otherwise the
+    // deck animates from project transform:none and looks like it is hunting.
+    const deckLive = document.getElementById("deck");
+    if (deckLive) {
+      deckLive.style.transition = "none";
+      placeDeck(0, true);
+    }
+    if (next === "home") {
+      document.body.classList.remove("is-dots-exit", "is-dots-reveal");
+      document.body.classList.add("is-dots-ready");
+    }
     void panel.offsetWidth;
-    const homeCardRect = currentCard ? currentCard.getBoundingClientRect() : null;
-    const peekRects = peekEls.length ? peekEls.map((n) => n.getBoundingClientRect()) : null;
-    if (!runShrink(panel, first)) document.body.classList.remove("is-closing");
-    else if (currentCard && homeCardRect && peekRects) runNeighborsIn(currentCard, homeCardRect, peekEls, peekRects);
+    // Skip neighbor fly-ins on close: they scramble against the rail settle.
+    if (!runShrink(panel, first)) {
+      document.body.classList.remove("is-closing");
+      settleHomeDeckAfterClose();
+    }
     return;
   }
   const current = panel.querySelector(".card.is-on");
   if (!current) {
     document.body.classList.remove("is-flipping");
+    revealProjectChrome();
     return;
   }
   void panel.offsetWidth;
-  if (!runFlip(panel, first, firsts, neighborEls)) document.body.classList.remove("is-flipping");
+  if (!runFlip(panel, first, firsts, neighborEls)) {
+    document.body.classList.remove("is-flipping");
+    revealProjectChrome();
+  }
 }
 
 function setLang(next) {

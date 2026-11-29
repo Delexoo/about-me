@@ -163,6 +163,40 @@ body[data-view="project"] #role {
 
 .note.show { animation: rise 0.45s var(--ease) both; }
 
+/* After the project card finishes morphing up, bring in the chrome beneath it. */
+body[data-view="project"].is-project-await #title,
+body[data-view="project"].is-project-await #note,
+body[data-view="project"].is-project-await #actions,
+body[data-view="project"].is-project-await #dots {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-view="project"].is-project-await #title.swap,
+body[data-view="project"].is-project-await .note.show {
+  animation: none;
+}
+
+body[data-view="project"].is-project-reveal #dots,
+body[data-view="project"].is-project-reveal #title,
+body[data-view="project"].is-project-reveal #note,
+body[data-view="project"].is-project-reveal #actions {
+  animation: rise 0.48s var(--ease) both;
+}
+
+body[data-view="project"].is-project-reveal #dots { animation-delay: 0.02s; }
+body[data-view="project"].is-project-reveal #title { animation-delay: 0.08s; }
+body[data-view="project"].is-project-reveal #note { animation-delay: 0.14s; }
+body[data-view="project"].is-project-reveal #actions { animation-delay: 0.2s; }
+
+body[data-view="project"].is-project-reveal #title.swap,
+body[data-view="project"].is-project-reveal .note.show {
+  animation: rise 0.48s var(--ease) both;
+}
+
+body[data-view="project"].is-project-reveal #title.swap { animation-delay: 0.08s; }
+body[data-view="project"].is-project-reveal .note.show { animation-delay: 0.14s; }
+
 .lower { margin-top: auto; }
 
 body[data-view="profile"] .lower,
