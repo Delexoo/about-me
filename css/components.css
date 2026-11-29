@@ -167,14 +167,30 @@ body[data-view="project"] #role {
 body[data-view="project"].is-project-await #title,
 body[data-view="project"].is-project-await #note,
 body[data-view="project"].is-project-await #actions,
-body[data-view="project"].is-project-await #dots {
-  opacity: 0;
+body[data-view="project"].is-project-await #dots,
+body[data-view="project"].is-flipping #title,
+body[data-view="project"].is-flipping #note,
+body[data-view="project"].is-flipping #actions,
+body[data-view="project"].is-flipping #dots {
+  opacity: 0 !important;
+  visibility: hidden;
   pointer-events: none;
+  animation: none !important;
+  transition: none !important;
+}
+
+body[data-view="project"].is-project-await #dots .dot,
+body[data-view="project"].is-flipping #dots .dot {
+  opacity: 0 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 body[data-view="project"].is-project-await #title.swap,
-body[data-view="project"].is-project-await .note.show {
-  animation: none;
+body[data-view="project"].is-project-await .note.show,
+body[data-view="project"].is-flipping #title.swap,
+body[data-view="project"].is-flipping .note.show {
+  animation: none !important;
 }
 
 body[data-view="project"].is-project-reveal #dots,

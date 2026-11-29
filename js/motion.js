@@ -413,18 +413,27 @@ function clearProjectChrome() {
 }
 
 function revealProjectChrome() {
-  document.body.classList.remove("is-project-await");
+  document.body.classList.remove("is-dots-exit");
   if (view !== "project") {
-    document.body.classList.remove("is-project-reveal");
+    clearProjectChrome();
     return;
   }
   if (!motionOk) {
-    document.body.classList.remove("is-project-reveal");
+    clearProjectChrome();
     return;
   }
+  // Stay held through the morph finish frame, then rise in on the next paint.
+  document.body.classList.add("is-project-await");
   document.body.classList.remove("is-project-reveal");
-  void document.body.offsetWidth;
-  document.body.classList.add("is-project-reveal");
+  window.requestAnimationFrame(() => {
+    if (view !== "project") {
+      clearProjectChrome();
+      return;
+    }
+    document.body.classList.remove("is-project-await", "is-project-reveal");
+    void document.body.offsetWidth;
+    document.body.classList.add("is-project-reveal");
+  });
 }
 
 // Opening a project: same center-origin scale morph as runShrink, but growing

@@ -385,11 +385,8 @@
   body.is-deck-enter:not(.is-deck-boot)[data-view="home"].is-dots-reveal #dots .dot:nth-child(2) { transition-delay: 0.42s; }
   body.is-deck-enter:not(.is-deck-boot)[data-view="home"].is-dots-reveal #dots .dot:nth-child(1) { transition-delay: 0.48s; }
 
-  body.is-flipping.is-dots-exit[data-view="project"] .dots {
-    opacity: 1 !important;
-    visibility: visible;
-    pointer-events: none;
-  }
+  /* While the project card morphs up, keep chapters fully hidden — never force
+     them visible under is-dots-exit; that scrambled the chapter row mid-flight. */
 
   .panel {
     align-self: center;

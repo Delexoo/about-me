@@ -320,19 +320,14 @@ function goTo(next) {
     clearProjectChrome();
   } else if (shouldFlip) {
     document.body.classList.add("is-flipping");
-    if (next === "project" && motionOk) holdProjectChrome();
+    if (next === "project" && motionOk) {
+      // Keep chapters/title/note/actions fully hidden until the card morph finishes.
+      // Do not run the home dots exit cascade — it fights the hold and scrambles.
+      document.body.classList.remove("is-dots-exit", "is-dots-reveal", "is-dots-ready");
+      holdProjectChrome();
+    }
   } else {
     clearProjectChrome();
-  }
-  if (
-    shouldFlip &&
-    mobile &&
-    cardUp(prev) &&
-    next === "project" &&
-    document.body.classList.contains("is-dots-ready")
-  ) {
-    document.body.classList.add("is-dots-exit");
-    void document.body.offsetWidth;
   }
   const identity = document.querySelector(".col-left .identity");
   const socialsToProject = prev === "socials" && next === "project";
