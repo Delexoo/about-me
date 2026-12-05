@@ -158,11 +158,7 @@ button, a, label, summary, input, textarea, select {
     min-height: 0;
   }
 
-  /* Keep the left column from hard-jumping while Links <-> Profile swaps. */
-  body.is-cluster-swapping .col-left {
-    transition: none;
-  }
-
+  /* Identity FLIP handles the left-column shift during Profile ↔ Links. */
   body.is-cluster-swapping .identity {
     will-change: transform;
   }

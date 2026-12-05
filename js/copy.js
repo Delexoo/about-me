@@ -8,17 +8,8 @@ const copy = {
     profileB:
       'I&#39;m currently an undergraduate student at <a class="prose-link prose-link--csusm" href="https://www.csusm.edu/" target="_blank" rel="noopener noreferrer">California State University San Marcos<span class="tip" hidden>Visit CSUSM<img class="visit-tip__mark visit-tip__mark--csusm" src="assets/schools/csusm-athletics.webp?v=2" alt="" width="21" height="20" decoding="async" /></span></a> for Computer Science and pursuing <a class="prose-link prose-link--crimson" href="https://harvardonline.harvard.edu/" target="_blank" rel="noopener noreferrer">Harvard&#39;s Cybersecurity for Business<span class="tip" hidden>Visit Harvard<img class="visit-tip__mark visit-tip__mark--harvard" src="assets/schools/harvard-crest.webp?v=2" alt="" width="23" height="22" decoding="async" /></span></a> program.',
     projects: "Projects",
-    skills: "Skills",
     certs: "Certificates",
     stack: "Stack",
-    skillItems: [
-      "Attention to detail",
-      "Problem solving",
-      "Strong work ethic",
-      "Quick learner",
-      "Active outside class",
-      "Computer science and cybersecurity internship",
-    ],
     certItems: [
       { name: "Harvard CS50", href: "https://pll.harvard.edu/course/cs50-introduction-computer-science" },
       { name: "Google Cybersecurity", href: "https://www.coursera.org/professional-certificates/google-cybersecurity" },
@@ -34,6 +25,8 @@ const copy = {
     close: "Close",
     open: "Open site",
     visit: "View project",
+    seeMore: "See more...",
+    seeLess: "See less",
     lastUpdated: "Last updated",
     profileViews: "Profile Views",
     ago: {
@@ -56,17 +49,8 @@ const copy = {
     profileB:
       'Actualmente soy estudiante de pregrado en <a class="prose-link prose-link--csusm" href="https://www.csusm.edu/" target="_blank" rel="noopener noreferrer">California State University San Marcos<span class="tip" hidden>Visitar CSUSM<img class="visit-tip__mark visit-tip__mark--csusm" src="assets/schools/csusm-athletics.webp?v=2" alt="" width="21" height="20" decoding="async" /></span></a> en Ciencias de la Computación y curso el programa <a class="prose-link prose-link--crimson" href="https://harvardonline.harvard.edu/" target="_blank" rel="noopener noreferrer">Cybersecurity for Business de Harvard<span class="tip" hidden>Visitar Harvard<img class="visit-tip__mark visit-tip__mark--harvard" src="assets/schools/harvard-crest.webp?v=2" alt="" width="23" height="22" decoding="async" /></span></a>.',
     projects: "Proyectos",
-    skills: "Habilidades",
     certs: "Certificados",
     stack: "Stack",
-    skillItems: [
-      "Atención al detalle",
-      "Resolución de problemas",
-      "Fuerte ética de trabajo",
-      "Aprendo rápido",
-      "Activo fuera de clase",
-      "Pasantía en informática y ciberseguridad",
-    ],
     certItems: [
       { name: "CS50 de Harvard", href: "https://pll.harvard.edu/course/cs50-introduction-computer-science" },
       { name: "Ciberseguridad de Google", href: "https://www.coursera.org/professional-certificates/google-cybersecurity" },
@@ -82,6 +66,8 @@ const copy = {
     close: "Cerrar",
     open: "Abrir sitio",
     visit: "Ver proyecto",
+    seeMore: "Ver más...",
+    seeLess: "Ver menos",
     lastUpdated: "Última actualización",
     profileViews: "Visitas al perfil",
     ago: {

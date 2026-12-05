@@ -187,6 +187,17 @@
     transition: none;
   }
 
+  /* Profile ↔ Links: sink about content before Links mounts. */
+  .lower.is-out .prose p,
+  .more.is-out .branch {
+    animation: sink 0.4s var(--ease) both;
+  }
+
+  .lower.is-out .prose p:nth-child(2) { animation-delay: 0.05s; }
+  .more.is-out .branch:nth-child(1) { animation-delay: 0.08s; }
+  .more.is-out .branch:nth-child(2) { animation-delay: 0.12s; }
+  .more.is-out .branch:nth-child(3) { animation-delay: 0.16s; }
+
   /* The name and role stay put when the profile opens: they are not part of the
      about-view reveal, so toggling the profile no longer re-fades them. */
   body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) :where(#lower .prose p, #more .branch) {

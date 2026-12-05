@@ -84,8 +84,8 @@ function openAboutCluster(anchorTop) {
   openClusterTransition(anchorTop);
 }
 
-const MOBILE_SOCIALS_LINKS_DELAY_MS = 200;
-const MOBILE_SOCIALS_ROW_OUT_MS = 520;
+const MOBILE_SOCIALS_LINKS_DELAY_MS = 320;
+const MOBILE_SOCIALS_ROW_OUT_MS = 560;
 const MOBILE_DECK_PANEL_MS = 520;
 const MOBILE_DECK_DOT_MS = 400;
 const MOBILE_DECK_DOT_STAGGER_MS = 60;
@@ -100,12 +100,6 @@ function mobileDeckPairMs(dotCount, includeDots) {
   const chapters = includeDots ? mobileDeckChaptersMs(dotCount) : 0;
   return Math.max(MOBILE_DECK_PANEL_MS, chapters);
 }
-const CLUSTER_CLOSE_PAD_MS = 680;
-const CLUSTER_CONTENT_OUT_MS = 420;
-const CLUSTER_SWAP_OUT_MS = 220;
-const CLUSTER_SWAP_ABOUT_OUT_MS = 280;
-const CLUSTER_SWAP_PAD_MS = 360;
-
 function measureHomePadding(head, tail, hideEls) {
   const col = document.querySelector(".col-left");
   if (!col || !head || !tail) return 0;
@@ -120,6 +114,11 @@ function measureHomePadding(head, tail, hideEls) {
   });
   return pad;
 }
+
+function aboutPaddingPx() {
+  return Math.round(Math.min(120, Math.max(48, window.innerHeight * 0.11)));
+}
+
 
 function finishAboutPortraitForHome() {
   document.body.classList.remove("is-about-closing");
@@ -143,15 +142,24 @@ function beginAboutPortraitExit() {
   void document.body.offsetWidth;
 }
 
-function beginClusterPaddingDown(col, head, tail, hideEls) {
+function beginClusterPaddingTo(col, targetPad, ms) {
+  if (!col || !motionOk) return;
+  const duration = Math.max(280, ms || CLUSTER_COLLAPSE_MS);
   const startPad = parseFloat(getComputedStyle(col).paddingTop) || 0;
+  // Never chase a wild pad while Profile layout is still active (min-height: 0).
+  const maxPad = Math.round(window.innerHeight * 0.42);
+  const nextPad = Math.max(0, Math.min(maxPad, Math.round(targetPad)));
   col.style.justifyContent = "flex-start";
   col.style.transition = "none";
   col.style.paddingTop = `${Math.round(startPad)}px`;
   void col.offsetWidth;
-  col.style.transition = `padding-top ${CLUSTER_CLOSE_PAD_MS}ms var(--ease-soft)`;
+  col.style.transition = `padding-top ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+  col.style.paddingTop = `${nextPad}px`;
+}
+
+function beginClusterPaddingDown(col, head, tail, hideEls, ms) {
   const targetPad = measureHomePadding(head, tail, hideEls);
-  col.style.paddingTop = `${targetPad}px`;
+  beginClusterPaddingTo(col, targetPad, ms || CLUSTER_COLLAPSE_MS);
 }
 
 function resetIdentityDrift(identity) {
@@ -171,6 +179,9 @@ function abortClusterClose() {
   if (col) col.style.transition = "";
   resetIdentityDrift(document.querySelector(".col-left .identity"));
   resetSocialRowLayout();
+  clearClusterBlockInline(document.getElementById("lower"));
+  clearClusterBlockInline(document.getElementById("more"));
+  clearClusterBlockInline(document.getElementById("social-row"));
 }
 
 function releaseClusterToHome(col, done) {
@@ -205,16 +216,21 @@ function releaseClusterToHome(col, done) {
 }
 
 function settleClusterIdentity(identity, firstTop, token, done) {
+  const col = document.querySelector(".col-left");
   const complete = () => {
     resetIdentityDrift(identity);
+    if (col) col.style.transition = "";
     clusterHold = false;
-    placeCluster(true);
     done();
   };
   if (!identity || !motionOk) {
+    placeCluster(true);
     complete();
     return;
   }
+  // Lock the final cluster layout first, then FLIP the identity from where it was.
+  if (col) col.style.transition = "none";
+  placeCluster(true);
   const dy = firstTop - identity.getBoundingClientRect().top;
   identity.style.transition = "none";
   identity.style.willChange = "transform";
@@ -261,6 +277,7 @@ function swapSocialsForAboutTransition(next, done) {
   const commitAbout = () => {
     if (token !== clusterCloseToken) return;
     const firstTop = identity ? identity.getBoundingClientRect().top : 0;
+    clearClusterBlockInline(row);
     hideSocialRow(row);
     view = next;
     stopProgress();
@@ -272,6 +289,8 @@ function swapSocialsForAboutTransition(next, done) {
     commitAbout();
     return;
   }
+  // Ease the name/actions with the Links collapse (toward Profile’s top pad).
+  beginClusterPaddingTo(col, aboutPaddingPx(), CLUSTER_SWAP_OUT_MS);
   window.setTimeout(commitAbout, CLUSTER_SWAP_OUT_MS);
 }
 
@@ -298,12 +317,15 @@ function swapAboutForSocialsTransition(done) {
   };
   const commitSocials = () => {
     if (token !== clusterCloseToken) return;
+    const firstTop = identity ? identity.getBoundingClientRect().top : anchorTop;
     if (lower) {
-      lower.classList.remove("is-out", "fresh");
+      lower.classList.remove("is-out", "fresh", "is-swap-in");
+      clearClusterBlockInline(lower);
       lower.innerHTML = "";
     }
     if (more) {
       more.classList.remove("is-out", "is-swap-in");
+      clearClusterBlockInline(more);
       more.hidden = true;
       more.innerHTML = "";
     }
@@ -312,13 +334,32 @@ function swapAboutForSocialsTransition(done) {
     stopProgress();
     paint();
     resetSocialRowLayout();
-    openClusterTransition(anchorTop);
-    finish();
+    // Keep Links in layout (invisible) so placeCluster can measure, then rise them in.
+    const row = document.getElementById("social-row");
+    if (row) {
+      clearClusterBlockInline(row);
+      row.hidden = false;
+      row.classList.remove("is-in", "is-out");
+      row.style.opacity = "0";
+      row.style.pointerEvents = "none";
+    }
+    settleClusterIdentity(identity, firstTop, token, () => {
+      if (token !== clusterCloseToken) return;
+      if (row) {
+        row.style.opacity = "";
+        row.style.pointerEvents = "";
+      }
+      revealSocialRow(true, true);
+      finish();
+    });
   };
   if (!col || !dismissAboutContent()) {
     commitSocials();
     return;
   }
+  // Keep the name/actions planted while Profile collapses. Measuring a Links
+  // center-pad under Profile layout overshot and shoved the UI too far down;
+  // settleClusterIdentity handles the final move after commit.
   window.setTimeout(commitSocials, CLUSTER_SWAP_ABOUT_OUT_MS);
 }
 
@@ -337,17 +378,24 @@ function closeSocialsTransition(done) {
   const finish = clusterCloseDone(done);
   const col = document.querySelector(".col-left");
   const row = document.getElementById("social-row");
-  if (!col || !dismissSocialRow()) {
+  const head = document.querySelector("h1");
+  const actions = document.getElementById("actions");
+  if (!col) {
+    finish();
+    return;
+  }
+  // Measure home pad first, then collapse Links and ease the UI down together.
+  const targetPad = measureHomePadding(head, actions, [row]);
+  if (!dismissSocialRow()) {
     finish();
     return;
   }
   releaseClusterActionToggles();
-  const head = document.querySelector("h1");
-  const actions = document.getElementById("actions");
-  beginClusterPaddingDown(col, head, actions, [row]);
+  beginClusterPaddingTo(col, targetPad, CLUSTER_COLLAPSE_MS);
 
   window.setTimeout(() => {
     if (token !== clusterCloseToken) return;
+    clearClusterBlockInline(row);
     hideSocialRow(row);
   }, CLUSTER_CONTENT_OUT_MS);
 
@@ -368,22 +416,31 @@ function closeAboutTransition(done) {
   const col = document.querySelector(".col-left");
   const lower = document.getElementById("lower");
   const more = document.getElementById("more");
-  if (!col || !dismissAboutContent()) {
+  const head = document.querySelector("h1");
+  const actions = document.getElementById("actions");
+  if (!col) {
+    finishAboutPortraitForHome();
+    finish();
+    return;
+  }
+  // Measure home pad first, then collapse Profile and ease the UI down together.
+  const targetPad = measureHomePadding(head, actions, [lower, more]);
+  if (!dismissAboutContent()) {
     finishAboutPortraitForHome();
     finish();
     return;
   }
   beginAboutPortraitExit();
   releaseClusterActionToggles();
-  const head = document.querySelector("h1");
-  const actions = document.getElementById("actions");
-  beginClusterPaddingDown(col, head, actions, [lower, more]);
+  beginClusterPaddingTo(col, targetPad, CLUSTER_COLLAPSE_MS);
 
   window.setTimeout(() => {
     if (token !== clusterCloseToken) return;
-    lower.classList.remove("is-out", "fresh");
+    lower.classList.remove("is-out", "fresh", "is-swap-in");
+    clearClusterBlockInline(lower);
     lower.innerHTML = "";
-    more.classList.remove("is-out");
+    more.classList.remove("is-out", "is-swap-in");
+    clearClusterBlockInline(more);
     more.hidden = true;
     more.innerHTML = "";
     lowerKey = `home|${lang}`;

@@ -100,6 +100,15 @@ function bind() {
       setLang(langBtn.dataset.lang);
       return;
     }
+    const noteMore = event.target.closest("[data-note-more]");
+    if (noteMore) {
+      const note = noteMore.closest("#note");
+      if (note) {
+        note.classList.toggle("is-expanded");
+        syncNoteExpand(note);
+      }
+      return;
+    }
     const go = event.target.closest("[data-go]");
     if (go) {
       goTo(go.dataset.go);

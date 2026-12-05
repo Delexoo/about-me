@@ -71,11 +71,15 @@ function paintActions() {
     const repo = project.repo
       ? `<a class="icon-btn" href="${esc(project.repo)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${githubMark}${tip("GitHub")}</a>`
       : "";
+    const youtube = project.youtube
+      ? `<a class="icon-btn" href="${esc(project.youtube)}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">${youtubeMark}${tip("YouTube")}</a>`
+      : "";
     actions.className = booted && motionOk ? "actions fresh" : "actions";
     actions.innerHTML = `
       <button type="button" class="icon-btn" data-go="home" aria-label="${esc(t.back)}">${icon("back")}${tip(t.back)}</button>
       <a class="icon-btn" href="${esc(project.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.open)}">${icon("external")}${tip(t.open)}</a>
       ${repo}
+      ${youtube}
     `;
     paintSocialRow();
     return;
@@ -103,13 +107,49 @@ function paintActions() {
 let socialKey = "";
 let socialTimer = 0;
 
+function collapseClusterBlock(el, ms) {
+  if (!el || el.hidden) return;
+  const duration = Math.max(280, ms || 520);
+  el.style.overflow = "hidden";
+  el.style.height = `${el.scrollHeight}px`;
+  el.style.opacity = "1";
+  void el.offsetHeight;
+  el.style.transition =
+    `height ${duration}ms cubic-bezier(0.22, 1, 0.36, 1), ` +
+    `opacity ${Math.round(duration * 0.75)}ms ease, ` +
+    `margin ${duration}ms cubic-bezier(0.22, 1, 0.36, 1), ` +
+    `padding ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+  el.style.height = "0px";
+  el.style.opacity = "0";
+  el.style.marginTop = "0px";
+  el.style.marginBottom = "0px";
+  el.style.paddingTop = "0px";
+  el.style.paddingBottom = "0px";
+}
+
+function clearClusterBlockInline(el) {
+  if (!el) return;
+  el.style.overflow = "";
+  el.style.height = "";
+  el.style.opacity = "";
+  el.style.transition = "";
+  el.style.marginTop = "";
+  el.style.marginBottom = "";
+  el.style.paddingTop = "";
+  el.style.paddingBottom = "";
+}
+
 function dismissAboutContent() {
   const lower = document.getElementById("lower");
   const more = document.getElementById("more");
   if (!lower.textContent.trim() || more.hidden) return false;
-  lower.classList.remove("fresh");
+  lower.classList.remove("fresh", "is-swap-in");
+  more.classList.remove("is-swap-in");
   lower.classList.add("is-out");
   more.classList.add("is-out");
+  // Sink fades the copy; height collapse eases the column so the commit does not snap.
+  collapseClusterBlock(lower, CLUSTER_SWAP_ABOUT_OUT_MS);
+  collapseClusterBlock(more, CLUSTER_SWAP_ABOUT_OUT_MS);
   return true;
 }
 
@@ -120,6 +160,7 @@ function dismissSocialRow() {
   row.classList.remove("is-in");
   void row.offsetWidth;
   row.classList.add("is-out");
+  collapseClusterBlock(row, CLUSTER_SWAP_OUT_MS);
   return true;
 }
 
@@ -168,6 +209,7 @@ function revealSocialRow(animated, forceReplay) {
   const row = document.getElementById("social-row");
   if (!row || view !== "socials") return;
   clearTimeout(socialTimer);
+  clearClusterBlockInline(row);
   resetSocialRowLayout(row);
   row.classList.remove("is-out");
   row.hidden = false;
@@ -205,6 +247,29 @@ function paintSocialRow() {
   hideSocialRow(row);
 }
 
+function syncNoteExpand(note) {
+  const body = note && note.querySelector(".note-body");
+  const btn = note && note.querySelector("[data-note-more]");
+  if (!body || !btn) return;
+  const expanded = note.classList.contains("is-expanded");
+  const t = copy[lang];
+  btn.hidden = true;
+  body.classList.toggle("is-clamped", !expanded);
+  if (expanded) {
+    btn.hidden = false;
+    btn.textContent = t.seeLess;
+    btn.setAttribute("aria-expanded", "true");
+    return;
+  }
+  // Measure overflow only while clamped so short blurbs never show the control.
+  void body.offsetHeight;
+  const overflows = body.scrollHeight > body.clientHeight + 1;
+  btn.hidden = !overflows;
+  btn.textContent = t.seeMore;
+  btn.setAttribute("aria-expanded", "false");
+  if (!overflows) body.classList.remove("is-clamped");
+}
+
 function paintNote() {
   const note = document.getElementById("note");
   const show = view === "project";
@@ -212,22 +277,34 @@ function paintNote() {
     note.hidden = true;
     note.textContent = "";
     note.dataset.key = "";
-    note.classList.remove("show");
+    note.classList.remove("show", "is-expanded");
     return;
   }
   const data = projects[index][lang];
   const key = `${index}|${lang}`;
-  if (note.dataset.key === key) return;
+  if (note.dataset.key === key) {
+    syncNoteExpand(note);
+    return;
+  }
   note.dataset.key = key;
+  note.classList.remove("is-expanded");
+  const t = copy[lang];
   note.innerHTML = `
-    <p class="note-body">${esc(data.desc)}</p>
+    <p class="note-body is-clamped">${esc(data.desc)}</p>
+    <button type="button" class="note-more" data-note-more hidden aria-expanded="false">${esc(t.seeMore)}</button>
     <ul class="note-facts">${data.facts.map((fact) => `<li>${esc(fact)}</li>`).join("")}</ul>
   `;
   note.hidden = false;
-  if (!motionOk) return;
+  const reveal = () => syncNoteExpand(note);
+  if (!motionOk) {
+    reveal();
+    return;
+  }
   note.classList.remove("show");
   void note.offsetWidth;
   note.classList.add("show");
+  // Measure after the project chrome reveal so clamp width is final.
+  window.requestAnimationFrame(reveal);
 }
 
 function stackHtml() {
@@ -243,12 +320,8 @@ function projectsHtml() {
     const identity = locale.sub || locale.note || "";
     const tint = project.tint || "#ececec";
     const icon = project.icon || project.image;
-    return `<li><a class="app-row" href="${esc(project.href)}" target="_blank" rel="noopener noreferrer"><span class="app-row__icon" style="background:${esc(tint)}"><img src="${esc(icon)}" alt="" width="28" height="28" draggable="false" loading="lazy" decoding="async" /></span><span class="app-row__copy"><span class="app-row__name">${esc(project.name)}</span>${identity ? `<span class="app-row__id">${esc(identity)}</span>` : ""}</span></a></li>`;
+    return `<li><a class="app-row" href="${esc(project.href)}" target="_blank" rel="noopener noreferrer"><span class="app-row__icon" style="background:${esc(tint)}"><img src="${esc(icon)}" alt="" width="44" height="44" draggable="false" loading="lazy" decoding="async" /></span><span class="app-row__copy"><span class="app-row__name">${esc(project.name)}</span>${identity ? `<span class="app-row__id">${esc(identity)}</span>` : ""}</span></a></li>`;
   }).join("")}</ul>`;
-}
-
-function skillsHtml(t) {
-  return `<ul class="skill-list">${t.skillItems.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
 }
 
 function certsHtml(t) {
@@ -532,48 +605,66 @@ function trackProfileViews() {
 }
 
 function paintLower() {
-  const key = `${view}|${lang}`;
-  if (key === lowerKey) {
-    if (inAbout(view)) paintProfileMeta();
-    return;
-  }
-  lowerKey = key;
   const lower = document.getElementById("lower");
   const more = document.getElementById("more");
+  const key = `${view}|${lang}`;
+  if (key === lowerKey) {
+    if (inAbout(view)) {
+      clearClusterBlockInline(lower);
+      clearClusterBlockInline(more);
+      // Rebuild if a swap/close wiped the copy while the view key stayed put.
+      if (!lower.textContent.trim() || more.hidden) lowerKey = "";
+      else {
+        more.hidden = false;
+        paintProfileMeta();
+        return;
+      }
+    } else return;
+  }
+  lowerKey = key;
   const t = copy[lang];
   if (!inAbout(view)) {
     stopProfileMetaTicker();
     if (clusterClosing || clusterSwitching) return;
-    lower.classList.remove("fresh", "is-out");
+    lower.classList.remove("fresh", "is-out", "is-swap-in");
+    clearClusterBlockInline(lower);
     lower.innerHTML = "";
-    more.classList.remove("is-out");
+    more.classList.remove("is-out", "is-swap-in");
+    clearClusterBlockInline(more);
     more.hidden = true;
     more.innerHTML = "";
     return;
   }
-  lower.classList.remove("fresh");
-  lower.innerHTML = `<div class="prose"><p>${t.profileA}</p><p>${t.profileB}</p></div>`;
-  more.hidden = false;
-  more.innerHTML = `
+  lower.classList.remove("fresh", "is-out");
+  more.classList.remove("is-out");
+  // Collapse leftovers from Profile ↔ Links / close can leave height:0 opacity:0.
+  clearClusterBlockInline(lower);
+  clearClusterBlockInline(more);
+    lower.innerHTML = `<div class="prose"><p>${t.profileA}</p><p>${t.profileB}</p></div>`;
+    more.hidden = false;
+    more.innerHTML = `
     <div class="branches">
-      ${branchHtml("skills", t.skills, skillsHtml(t))}
       ${branchHtml("certs", t.certs, certsHtml(t))}
       ${branchHtml("stack", t.stack, stackHtml())}
       ${branchHtml("projects", t.projects, projectsHtml())}
-    </div>
+      </div>
     <footer class="profile-meta">
       <a class="profile-meta__line profile-meta__link" id="profile-updated" href="${esc(profileRepo.url)}" target="_blank" rel="noopener noreferrer"></a>
       <p class="profile-meta__line" id="profile-views"></p>
     </footer>
-  `;
+    `;
   bindBranches(more);
   trackProfileUpdated();
   trackProfileViews();
   startProfileMetaTicker();
-  if (!booted || !motionOk) return;
-  // Cluster swaps already move the column; skip the heavy infoUp entrance.
+    if (!booted || !motionOk) return;
+  // Cluster swaps already move the column; use a soft rise instead of the heavy infoUp.
   if (clusterSwitching) {
     lower.classList.remove("fresh");
+    more.classList.remove("is-swap-in");
+    lower.classList.remove("is-swap-in");
+    void lower.offsetWidth;
+    lower.classList.add("is-swap-in");
     more.classList.add("is-swap-in");
     return;
   }

@@ -5,7 +5,7 @@ const projects = [
     href: "https://mochi-delexo.vercel.app/",
     host: "mochi-delexo.vercel.app",
     image: "assets/mochi.webp",
-    icon: "assets/apps/mochi.svg",
+    icon: "assets/apps/mochi.webp?v=1",
     tint: "#f4efe6",
     wash: "#e7d3b8",
     en: {
@@ -26,7 +26,7 @@ const projects = [
     href: "https://trymoonrise.com/",
     host: "trymoonrise.com",
     image: "assets/moonrise.webp",
-    icon: "assets/apps/moonrise.svg",
+    icon: "assets/apps/moonrise.webp?v=1",
     tint: "#f6deb6",
     wash: "#f0c48a",
     en: {
@@ -49,7 +49,7 @@ const projects = [
     host: "freeuniversitytools.com",
     image: "assets/freeuniversitytools-poster.webp?v=1",
     imageAnim: "assets/freeuniversitytools.webp?v=3",
-    icon: "assets/apps/freeuniversitytools.svg",
+    icon: "assets/apps/freeuniversitytools.webp?v=1",
     tint: "#eef4f1",
     wash: "#c9ddd3",
     en: {
@@ -69,23 +69,24 @@ const projects = [
     name: "OrbINT",
     href: "https://orbint.net",
     repo: "https://github.com/Delexoo/OrbINT",
+    youtube: "https://youtu.be/yB0Udci0TxI",
     host: "orbint.net",
-    image: "assets/orbint-poster.webp?v=1",
-    imageAnim: "assets/orbint.webp?v=3",
-    icon: "assets/apps/orbint.svg",
+    image: "assets/orbint-poster.webp?v=3",
+    imageAnim: "assets/orbint.webp?v=5",
+    icon: "assets/apps/orbint.webp?v=1",
     tint: "#e5eef2",
     wash: "#d5e4ec",
     en: {
       sub: "Open-source intelligence",
       note: "Local case files for reconnaissance.",
-      desc: "An open-source reconnaissance casebook. Instead of juggling a dozen tabs, you collect scattered identifiers (phone numbers, usernames, emails, IPs, wallets, vehicles and more) into a single case file that stays on your machine, built for looking into publicly available information responsibly.",
-      facts: ["Open source", "20+ fields", "Local cases"],
+      desc: "OrbINT is an open-source intelligence (OSINT) investigation workspace built for reconnaissance, research, and casework. It brings an entire investigation into a single, unified workspace. Create detailed Identities, connect and analyze findings through the central OrbINT graph, meticulously track events with Timelines, organize evidence on the Whiteboard, visualize activity and locations with Maps, and keep secure notes in Notepad. Harvester helps extract and strip identifiers and metadata from files and text. Case File packages your findings into a structured PDF for documentation and handoff. Your workspace is local-first and privacy-focused, with optional Live Sharing and configurable access controls (ACL).",
+      facts: ["Local-first", "OSINT graph", "Case File PDF"],
     },
     es: {
       sub: "Inteligencia de fuentes abiertas",
       note: "Expedientes locales de reconocimiento.",
-      desc: "Un expediente de reconocimiento de código abierto. En vez de saltar entre decenas de pestañas, reúne identificadores dispersos (teléfonos, usuarios, correos, IPs, billeteras, vehículos y más) en un solo archivo que se queda en tu equipo, pensado para investigar información pública de forma responsable.",
-      facts: ["Código abierto", "+20 campos", "Local"],
+      desc: "OrbINT es un espacio de trabajo de inteligencia de fuentes abiertas (OSINT) para reconocimiento, investigación y casos. Reúne toda la investigación en un solo lugar: crea Identidades detalladas, conecta y analiza hallazgos en el grafo central de OrbINT, sigue eventos con Timelines, organiza evidencia en el Whiteboard, visualiza actividad y ubicaciones con Maps y guarda notas seguras en Notepad. Harvester extrae identificadores y metadatos de archivos y texto. Case File empaqueta tus hallazgos en un PDF estructurado para documentar y entregar. El espacio es local-first y centrado en la privacidad, con Live Sharing opcional y controles de acceso (ACL) configurables.",
+      facts: ["Local-first", "Grafo OSINT", "PDF Case File"],
     },
   },
   {
@@ -94,7 +95,7 @@ const projects = [
     repo: "https://github.com/Delexoo/MusicWidget",
     host: "delexoo.github.io/MusicWidget",
     image: "assets/musicwidget.webp",
-    icon: "assets/apps/musicwidget.svg",
+    icon: "assets/apps/musicwidget.webp?v=1",
     tint: "#e7efd9",
     wash: "#d5e2c4",
     en: {
@@ -116,7 +117,7 @@ const projects = [
     repo: "https://github.com/Delexoo/GitReplay",
     host: "github.com/Delexoo/GitReplay",
     image: "assets/gitreplay.webp",
-    icon: "assets/apps/gitreplay.svg",
+    icon: "assets/apps/gitreplay.webp?v=1",
     tint: "#e7e9f2",
     wash: "#d9dcea",
     en: {
@@ -138,7 +139,7 @@ const projects = [
     repo: "https://github.com/Delexoo/vibe-code-checklist",
     host: "delexoo.github.io/vibe-code-checklist",
     image: "assets/vibecodechecklist.webp",
-    icon: "assets/apps/vibecodechecklist.svg",
+    icon: "assets/apps/vibecodechecklist.webp?v=1",
     tint: "#f2f2f0",
     wash: "#dcdcd6",
     en: {
@@ -159,7 +160,7 @@ const projects = [
     href: "https://shop.beacons.ai/delexo/3f484dc8-435a-4a40-9be2-57b53c493c30",
     host: "shop.beacons.ai",
     image: "assets/capes.webp",
-    icon: "assets/apps/capes.svg",
+    icon: "assets/apps/capes.webp?v=3",
     tint: "#efe8f4",
     wash: "#d9cce6",
     en: {
@@ -228,6 +229,7 @@ const socials = [
 ];
 
 const githubMark = '<svg class="github-mark" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>';
+const youtubeMark = '<svg class="youtube-mark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>';
 
 const glyphs = {
   person: '<circle cx="12" cy="8" r="3.1"/><path d="M5.7 19.1c1.25-2.75 3.35-4.15 6.3-4.15s5.05 1.4 6.3 4.15"/>',
