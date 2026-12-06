@@ -69,7 +69,7 @@ const projects = [
     name: "OrbINT",
     href: "https://orbint.net",
     repo: "https://github.com/Delexoo/OrbINT",
-    youtube: "https://youtu.be/yB0Udci0TxI",
+    youtube: "https://youtu.be/jx5DXBuRuKQ",
     host: "orbint.net",
     image: "assets/orbint-poster.webp?v=3",
     imageAnim: "assets/orbint.webp?v=5",
