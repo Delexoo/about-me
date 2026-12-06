@@ -73,6 +73,14 @@ function bind() {
     const dx = touchX - event.changedTouches[0].clientX;
     const deckEl = document.getElementById("deck");
     const across = !!deckEl && getComputedStyle(deckEl).flexDirection === "row";
+    // In project full view on a phone, vertical drags must scroll the page —
+    // only treat clear horizontal swipes as chapter changes.
+    if (view === "project" && window.innerWidth <= 980) {
+      if (Math.abs(dx) < 56 || Math.abs(dx) <= Math.abs(dy) * 1.15) return;
+      dragged = true;
+      stepProjects(dx > 0 ? 1 : -1);
+      return;
+    }
     if (across) {
       if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
       dragged = true;

@@ -138,10 +138,33 @@
 
   #actions > * { pointer-events: auto; }
 
+  /* Project full view must page-scroll: the card is a <button>, which otherwise
+     eats vertical gestures on iOS/Android. */
+  body[data-view="project"] {
+    overflow-x: clip;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body[data-view="project"] .stage {
+    min-height: auto;
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+
   body[data-view="project"] .col-right {
     order: 1;
+    position: relative;
     margin-top: 0;
     padding-top: 0;
+  }
+
+  body[data-view="project"] .panel,
+  body[data-view="project"] .card {
+    touch-action: pan-y;
+  }
+
+  body[data-view="project"] .panel {
+    overscroll-behavior: auto;
   }
 
   body[data-view="project"] #title { order: 2; }
