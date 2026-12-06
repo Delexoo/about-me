@@ -80,13 +80,13 @@ const projects = [
       sub: "Open-source intelligence",
       note: "Local case files for reconnaissance.",
       desc: "OrbINT is an open-source intelligence (OSINT) investigation workspace built for reconnaissance, research, and casework. It brings an entire investigation into a single, unified workspace. Create detailed Identities, connect and analyze findings through the central OrbINT graph, meticulously track events with Timelines, organize evidence on the Whiteboard, visualize activity and locations with Maps, and keep secure notes in Notepad. Harvester helps extract and strip identifiers and metadata from files and text. Case File packages your findings into a structured PDF for documentation and handoff. Your workspace is local-first and privacy-focused, with optional Live Sharing and configurable access controls (ACL).",
-      facts: ["Local-first", "OSINT graph", "Case File PDF"],
+      facts: ["OSINT intelligence", "Casework", "City Cameras"],
     },
     es: {
       sub: "Inteligencia de fuentes abiertas",
       note: "Expedientes locales de reconocimiento.",
       desc: "OrbINT es un espacio de trabajo de inteligencia de fuentes abiertas (OSINT) para reconocimiento, investigación y casos. Reúne toda la investigación en un solo lugar: crea Identidades detalladas, conecta y analiza hallazgos en el grafo central de OrbINT, sigue eventos con Timelines, organiza evidencia en el Whiteboard, visualiza actividad y ubicaciones con Maps y guarda notas seguras en Notepad. Harvester extrae identificadores y metadatos de archivos y texto. Case File empaqueta tus hallazgos en un PDF estructurado para documentar y entregar. El espacio es local-first y centrado en la privacidad, con Live Sharing opcional y controles de acceso (ACL) configurables.",
-      facts: ["Local-first", "Grafo OSINT", "PDF Case File"],
+      facts: ["Inteligencia OSINT", "Casos", "Cámaras de ciudad"],
     },
   },
   {

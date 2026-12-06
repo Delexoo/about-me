@@ -182,6 +182,20 @@ h1, .role {
   font-weight: 600;
 }
 
+#title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+}
+
+.title-verified {
+  width: 0.55em;
+  height: 0.55em;
+  flex: none;
+  display: block;
+  translate: 0 0.04em;
+}
+
 .role {
   margin-top: 2px;
   color: var(--muted);

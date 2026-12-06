@@ -12,7 +12,21 @@ function paintLang() {
 
 function paintIdentity() {
   const project = projects[index];
-  paintText("title", view === "project" ? project.name : "Delexo");
+  const title = document.getElementById("title");
+  const nextTitle = view === "project" ? project.name : "Delexo";
+  const verified = view !== "project";
+  const titleKey = `${nextTitle}|${verified ? "v" : ""}`;
+  if (title && title.dataset.key !== titleKey) {
+    title.dataset.key = titleKey;
+    title.innerHTML = verified
+      ? `${esc(nextTitle)}<img class="title-verified" src="assets/verified.webp" alt="" width="34" height="34" decoding="async" />`
+      : esc(nextTitle);
+    if (booted && motionOk) {
+      title.classList.remove("swap");
+      void title.offsetWidth;
+      title.classList.add("swap");
+    }
+  }
   const role = document.getElementById("role");
   if (view === "project") {
     paintText("role", "");

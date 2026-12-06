@@ -41,7 +41,11 @@
 
   .icon-btn { width: 56px; height: 56px; }
 
-  #title { order: 1; text-align: center; }
+  #title {
+    order: 1;
+    justify-content: center;
+    text-align: center;
+  }
   #role { order: 2; text-align: center; }
 
   #title,
