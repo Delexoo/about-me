@@ -30,7 +30,7 @@ Profile content (skills, certificates, stack, and an app-style project list) sit
 
 | | Project | What it is |
 |---|---|---|
-| 01 | **Moonrise** | One-click AI websites for local businesses, with built-in checkout for selling them. |
+| 01 | **Moonrise** | A private website agency that builds one-click AI sites for local businesses. |
 | 02 | **Free University Tools** | An interactive graph of 18K+ free and free-tier tools for students. |
 | 03 | **OrbINT** | An open-source reconnaissance casebook that keeps identifiers in one local case file. |
 | 04 | **MusicWidget** | A 4 MB always-on-top music player for Windows with plain-folder playlists. |
