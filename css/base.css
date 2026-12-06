@@ -189,12 +189,12 @@ h1, .role {
 }
 
 .title-verified {
-  width: 0.62em;
-  height: 0.62em;
+  width: 0.74em;
+  height: 0.74em;
   flex: none;
   display: block;
   /* Optical mid of the letterforms, not the line box */
-  translate: 0 0.1em;
+  translate: 0 0.08em;
 }
 
 .role {

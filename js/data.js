@@ -72,7 +72,7 @@ const projects = [
     href: "https://delexoo.github.io/MusicWidget/",
     repo: "https://github.com/Delexoo/MusicWidget",
     host: "delexoo.github.io/MusicWidget",
-    image: "assets/musicwidget.webp",
+    image: "assets/musicwidget.webp?v=2",
     icon: "assets/apps/musicwidget.webp?v=1",
     tint: "#e7efd9",
     wash: "#d5e2c4",
