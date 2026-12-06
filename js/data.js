@@ -1,27 +1,6 @@
 // Delexo data: projects, stack, socials and inline brand glyphs.
 const projects = [
   {
-    name: "Mochi",
-    href: "https://mochi-delexo.vercel.app/",
-    host: "mochi-delexo.vercel.app",
-    image: "assets/mochi.webp",
-    icon: "assets/apps/mochi.webp?v=1",
-    tint: "#f4efe6",
-    wash: "#e7d3b8",
-    en: {
-      sub: "Windows AI assistant",
-      note: "Always-on desktop companion. Beta.",
-      desc: "An AI assistant that docks to the right edge of the Windows desktop, so you can ask about whatever is on screen, queue your own music, hide from a screenshare, or let it edit files and take notes without opening another window. Chats and playlists stay local and encrypted on the PC, and voice input is optional.",
-      facts: ["Windows", "Local & encrypted", "Chat · music · files"],
-    },
-    es: {
-      sub: "Asistente de IA para Windows",
-      note: "Compañero de escritorio, siempre activo. Beta.",
-      desc: "Un asistente de IA que se ancla al borde derecho del escritorio de Windows: le preguntas por lo que hay en pantalla, pones tu música, te escondes de una captura de pantalla o dejas que edite archivos y tome notas sin abrir otra ventana. Las conversaciones y listas se quedan locales y cifradas en el PC, y la voz es opcional.",
-      facts: ["Windows", "Local y cifrado", "Chat · música · archivos"],
-    },
-  },
-  {
     name: "Moonrise",
     href: "https://trymoonrise.com/",
     host: "trymoonrise.com",
@@ -115,7 +94,7 @@ const projects = [
     href: "https://delexoo.github.io/vibe-code-checklist/",
     repo: "https://github.com/Delexoo/vibe-code-checklist",
     host: "delexoo.github.io/vibe-code-checklist",
-    image: "assets/vibecodechecklist.webp",
+    image: "assets/vibecodechecklist.webp?v=2",
     icon: "assets/apps/vibecodechecklist.webp?v=1",
     tint: "#f2f2f0",
     wash: "#dcdcd6",

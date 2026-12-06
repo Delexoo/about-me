@@ -185,15 +185,16 @@ h1, .role {
 #title {
   display: inline-flex;
   align-items: center;
-  gap: 0.22em;
+  gap: 0.18em;
 }
 
 .title-verified {
-  width: 0.55em;
-  height: 0.55em;
+  width: 0.5em;
+  height: 0.5em;
   flex: none;
   display: block;
-  translate: 0 0.04em;
+  /* Optical mid of the letterforms, not the line box */
+  translate: 0 0.12em;
 }
 
 .role {

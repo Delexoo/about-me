@@ -30,13 +30,12 @@ Profile content (skills, certificates, stack, and an app-style project list) sit
 
 | | Project | What it is |
 |---|---|---|
-| 01 | **Mochi** | A Windows AI assistant that docks to the desktop edge: chat, music, voice and file actions, local-first. |
-| 02 | **Moonrise** | One-click AI websites for local businesses, with built-in checkout for selling them. |
-| 03 | **Free University Tools** | An interactive graph of 18K+ free and free-tier tools for students. |
-| 04 | **OrbINT** | An open-source reconnaissance casebook that keeps identifiers in one local case file. |
-| 05 | **MusicWidget** | A 4 MB always-on-top music player for Windows with plain-folder playlists. |
-| 06 | **Vibe Code Checklist** | A ship-readiness checklist for vibe-coded web apps (manual or agent). |
-| 07 | **Capes++** | A Minecraft Java Edition cape customizer with 75+ capes and full source. |
+| 01 | **Moonrise** | One-click AI websites for local businesses, with built-in checkout for selling them. |
+| 02 | **Free University Tools** | An interactive graph of 18K+ free and free-tier tools for students. |
+| 03 | **OrbINT** | An open-source reconnaissance casebook that keeps identifiers in one local case file. |
+| 04 | **MusicWidget** | A 4 MB always-on-top music player for Windows with plain-folder playlists. |
+| 05 | **Vibe Code Checklist** | A ship-readiness checklist for vibe-coded web apps (manual or agent). |
+| 06 | **Capes++** | A Minecraft Java Edition cape customizer with 75+ capes and full source. |
 
 ## Features
 
