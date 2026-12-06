@@ -35,9 +35,8 @@ Profile content (skills, certificates, stack, and an app-style project list) sit
 | 03 | **Free University Tools** | An interactive graph of 18K+ free and free-tier tools for students. |
 | 04 | **OrbINT** | An open-source reconnaissance casebook that keeps identifiers in one local case file. |
 | 05 | **MusicWidget** | A 4 MB always-on-top music player for Windows with plain-folder playlists. |
-| 06 | **GitReplay** | Replays any GitHub repository character by character, with a live HTML/CSS/JS preview. |
-| 07 | **Vibe Code Checklist** | A ship-readiness checklist for vibe-coded web apps (manual or agent). |
-| 08 | **Capes++** | A Minecraft Java Edition cape customizer with 75+ capes and full source. |
+| 06 | **Vibe Code Checklist** | A ship-readiness checklist for vibe-coded web apps (manual or agent). |
+| 07 | **Capes++** | A Minecraft Java Edition cape customizer with 75+ capes and full source. |
 
 ## Features
 
