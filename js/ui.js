@@ -28,12 +28,9 @@ function paintIdentity() {
     }
   }
   const role = document.getElementById("role");
-  if (view === "project") {
-    paintText("role", "");
-    if (role) role.hidden = true;
-  } else {
-    if (role) role.hidden = false;
-    paintText("role", text("major"));
+  if (role) {
+    role.hidden = true;
+    role.textContent = "";
   }
 }
 
