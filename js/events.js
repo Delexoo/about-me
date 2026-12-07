@@ -9,15 +9,17 @@ function bind() {
     const line = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
     const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY * line : 0;
     if (!delta) return;
+    if (wrapBusy || sliding) {
+      wheelAcc = 0;
+      return;
+    }
     const now = performance.now();
-    if (now < wheelLockUntil || wrapBusy || sliding) return;
     if (now - wheelAt > 160) wheelAcc = 0;
     wheelAt = now;
     wheelAcc += delta;
     if (Math.abs(wheelAcc) < 24) return;
     const direction = wheelAcc > 0 ? 1 : -1;
     wheelAcc = 0;
-    wheelLockUntil = now + 480;
     stepProjects(direction);
   }, { passive: false });
 
@@ -137,14 +139,14 @@ function bind() {
     }
     const dot = event.target.closest("[data-dot]");
     if (dot && (view === "home" || view === "socials" || view === "project")) {
-      setIndex(Number(dot.dataset.dot));
+      setIndex(Number(dot.dataset.dot), { force: true });
       return;
     }
     const cardBtn = event.target.closest("[data-card]");
     if (cardBtn && (view === "home" || view === "socials")) {
       const next = Number(cardBtn.dataset.card);
-      if (next === index) goTo("project");
-      else setIndex(next);
+      if (next !== index) setIndex(next, { force: true });
+      goTo("project");
     }
   });
 

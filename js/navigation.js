@@ -422,11 +422,30 @@ function setLang(next) {
 }
 
 
-function setIndex(next) {
+function cancelDeckMotion() {
+  wrapToken += 1;
+  projectSlideToken += 1;
+  wrapBusy = false;
+  sliding = false;
+  wrapQueue = 0;
+  document.body.classList.remove("is-project-sliding");
+  const deck = document.getElementById("deck");
+  if (!deck) return;
+  deck.querySelectorAll(".card").forEach((card) => {
+    card.getAnimations().forEach((anim) => anim.cancel());
+    card.style.transform = "";
+    card.classList.remove("is-project-exit", "is-project-enter");
+  });
+}
+
+function setIndex(next, opts) {
   if (next < 0 || next >= projects.length || next === index) return;
-  // Finish the current deck / project slide before accepting another step.
-  if (wrapBusy || sliding) return;
-  const wrap = index === projects.length - 1 && next === 0 ? 1
+  const force = !!(opts && opts.force);
+  // Scroll steps wait for the current move; clicks/dots may preempt it.
+  if (!force && (wrapBusy || sliding)) return;
+  if (force) cancelDeckMotion();
+  const wrap = force ? 0
+    : index === projects.length - 1 && next === 0 ? 1
     : index === 0 && next === projects.length - 1 ? -1
     : 0;
   document.body.classList.remove("is-booting", "is-deck-boot");
@@ -436,7 +455,7 @@ function setIndex(next) {
   const step = wrap || (next > index ? 1 : -1);
   sliding = true;
   // Keep the outgoing full panel visible across the paint that switches is-on.
-  if (view === "project" && previous && motionOk) {
+  if (view === "project" && previous && motionOk && !force) {
     document.body.classList.add("is-project-sliding");
     previous.classList.add("is-project-exit");
   }
@@ -449,21 +468,26 @@ function setIndex(next) {
     paintIdentity();
     paintActions();
     paintNote();
+    if (force || !previous || !motionOk) {
+      cancelDeckMotion();
+      return;
+    }
     slideProject(previous, step);
     return;
   }
   // Home/socials: animate the deck rail (including wrap via clones).
-  paintPanel(wrap);
+  paintPanel(force ? 0 : wrap);
+  if (force) {
+    cancelDeckMotion();
+    placeDeck(0, true);
+  }
   paintDots();
   scheduleAuto();
 }
 
 function stepProjects(direction) {
-  // Always wrap — last → first and first → last with no end.
-  if (wrapBusy || sliding) {
-    wrapQueue = direction;
-    return;
-  }
+  // Infinite loop: last → first and first → last. Ignore input while a step animates.
+  if (wrapBusy || sliding) return;
   const count = projects.length;
   setIndex((index + direction + count) % count);
 }
