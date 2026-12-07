@@ -28,8 +28,8 @@ const projects = [
     repo: "https://github.com/Delexoo/MusicWidget",
     host: "delexoo.github.io/MusicWidget",
     image: "assets/musicwidget.webp?v=3",
-    icon: "assets/apps/musicwidget.webp?v=1",
-    tint: "#e7efd9",
+    icon: "assets/apps/musicwidget.webp?v=2",
+    tint: "#f2f2f0",
     wash: "#d5e2c4",
     en: {
       sub: "Desktop music player",
