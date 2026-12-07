@@ -30,9 +30,9 @@ Profile content (skills, certificates, stack, and an app-style project list) sit
 
 | | Project | What it is |
 |---|---|---|
-| 01 | **Free University Tools** | An interactive graph of 18K+ free and free-tier tools for students. |
-| 02 | **MusicWidget** | A 4 MB always-on-top music player for Windows with plain-folder playlists. |
-| 03 | **OrbINT** | An open-source reconnaissance casebook that keeps identifiers in one local case file. |
+| 01 | **OrbINT** | An open-source reconnaissance casebook that keeps identifiers in one local case file. |
+| 02 | **Free University Tools** | An interactive graph of 18K+ free and free-tier tools for students. |
+| 03 | **MusicWidget** | A 4 MB always-on-top music player for Windows with plain-folder playlists. |
 | 04 | **Moonrise** | A private website agency that builds one-click AI sites for local businesses. |
 | 05 | **Capes++** | A Minecraft Java Edition cape customizer with 75+ capes and full source. |
 | 06 | **Vibe Code Checklist** | A ship-readiness checklist for vibe-coded web apps (manual or agent). |

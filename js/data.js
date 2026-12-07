@@ -1,6 +1,30 @@
 // Delexo data: projects, stack, socials and inline brand glyphs.
 const projects = [
   {
+    name: "OrbINT",
+    href: "https://orbint.net",
+    repo: "https://github.com/Delexoo/OrbINT",
+    youtube: "https://youtu.be/jx5DXBuRuKQ",
+    host: "orbint.net",
+    image: "assets/orbint-poster.webp?v=3",
+    imageAnim: "assets/orbint.webp?v=5",
+    icon: "assets/apps/orbint.webp?v=1",
+    tint: "#e5eef2",
+    wash: "#d5e4ec",
+    en: {
+      sub: "Open-source intelligence",
+      note: "Local case files for reconnaissance.",
+      desc: "OrbINT is an open-source intelligence (OSINT) investigation workspace built for reconnaissance, research, and casework. It brings an entire investigation into a single, unified workspace. Create detailed Identities, connect and analyze findings through the central OrbINT graph, meticulously track events with Timelines, organize evidence on the Whiteboard, visualize activity and locations with Maps, and keep secure notes in Notepad. Harvester helps extract and strip identifiers and metadata from files and text. Case File packages your findings into a structured PDF for documentation and handoff. Your workspace is local-first and privacy-focused, with optional Live Sharing and configurable access controls (ACL).",
+      facts: ["OSINT intelligence", "Casework", "City Cameras"],
+    },
+    es: {
+      sub: "Inteligencia de fuentes abiertas",
+      note: "Expedientes locales de reconocimiento.",
+      desc: "OrbINT es un espacio de trabajo de inteligencia de fuentes abiertas (OSINT) para reconocimiento, investigación y casos. Reúne toda la investigación en un solo lugar: crea Identidades detalladas, conecta y analiza hallazgos en el grafo central de OrbINT, sigue eventos con Timelines, organiza evidencia en el Whiteboard, visualiza actividad y ubicaciones con Maps y guarda notas seguras en Notepad. Harvester extrae identificadores y metadatos de archivos y texto. Case File empaqueta tus hallazgos en un PDF estructurado para documentar y entregar. El espacio es local-first y centrado en la privacidad, con Live Sharing opcional y controles de acceso (ACL) configurables.",
+      facts: ["Inteligencia OSINT", "Casos", "Cámaras de ciudad"],
+    },
+  },
+  {
     name: "Free University Tools",
     href: "https://freeuniversitytools.com/",
     repo: "https://github.com/Delexoo/freeuniversitytools",
@@ -42,30 +66,6 @@ const projects = [
       note: "Un reproductor flotante para Windows.",
       desc: "Un reproductor flotante de 4 MB para Windows 10 y 11 que se queda encima de las demás ventanas para tener la música a un clic. Las listas son carpetas normales en el disco, puedes traer pistas desde la web y un atajo lo esconde en la bandeja: sin cuenta, sin anuncios y de código abierto.",
       facts: ["Windows · 4 MB", "Listas", "Sin cuenta"],
-    },
-  },
-  {
-    name: "OrbINT",
-    href: "https://orbint.net",
-    repo: "https://github.com/Delexoo/OrbINT",
-    youtube: "https://youtu.be/jx5DXBuRuKQ",
-    host: "orbint.net",
-    image: "assets/orbint-poster.webp?v=3",
-    imageAnim: "assets/orbint.webp?v=5",
-    icon: "assets/apps/orbint.webp?v=1",
-    tint: "#e5eef2",
-    wash: "#d5e4ec",
-    en: {
-      sub: "Open-source intelligence",
-      note: "Local case files for reconnaissance.",
-      desc: "OrbINT is an open-source intelligence (OSINT) investigation workspace built for reconnaissance, research, and casework. It brings an entire investigation into a single, unified workspace. Create detailed Identities, connect and analyze findings through the central OrbINT graph, meticulously track events with Timelines, organize evidence on the Whiteboard, visualize activity and locations with Maps, and keep secure notes in Notepad. Harvester helps extract and strip identifiers and metadata from files and text. Case File packages your findings into a structured PDF for documentation and handoff. Your workspace is local-first and privacy-focused, with optional Live Sharing and configurable access controls (ACL).",
-      facts: ["OSINT intelligence", "Casework", "City Cameras"],
-    },
-    es: {
-      sub: "Inteligencia de fuentes abiertas",
-      note: "Expedientes locales de reconocimiento.",
-      desc: "OrbINT es un espacio de trabajo de inteligencia de fuentes abiertas (OSINT) para reconocimiento, investigación y casos. Reúne toda la investigación en un solo lugar: crea Identidades detalladas, conecta y analiza hallazgos en el grafo central de OrbINT, sigue eventos con Timelines, organiza evidencia en el Whiteboard, visualiza actividad y ubicaciones con Maps y guarda notas seguras en Notepad. Harvester extrae identificadores y metadatos de archivos y texto. Case File empaqueta tus hallazgos en un PDF estructurado para documentar y entregar. El espacio es local-first y centrado en la privacidad, con Live Sharing opcional y controles de acceso (ACL) configurables.",
-      facts: ["Inteligencia OSINT", "Casos", "Cámaras de ciudad"],
     },
   },
   {
