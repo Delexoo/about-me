@@ -124,8 +124,10 @@ function placeDeck(wrapDirection, forceSnap) {
     wrapToken += 1;
     wrapBusy = false;
     sliding = false;
-    wrapQueue = 0;
     if (wrapDirection) placeDeck(0, true);
+    const queued = wrapQueue;
+    wrapQueue = 0;
+    if (queued) stepProjects(queued);
   };
   if (!motionOk) {
     settle();
@@ -270,7 +272,9 @@ function slideProject(previous, step) {
     current.classList.remove("is-project-enter");
     document.body.classList.remove("is-project-sliding");
     sliding = false;
+    const queued = wrapQueue;
     wrapQueue = 0;
+    if (queued) stepProjects(queued);
   };
   enter.onfinish = finish;
   enter.oncancel = finish;

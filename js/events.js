@@ -9,15 +9,15 @@ function bind() {
     const line = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
     const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY * line : 0;
     if (!delta) return;
-    if (wrapBusy || sliding) return;
     const now = performance.now();
-    if (now - wheelAt > 720) wheelAcc = 0;
+    if (now < wheelLockUntil || wrapBusy || sliding) return;
+    if (now - wheelAt > 160) wheelAcc = 0;
     wheelAt = now;
-    if (wheelAcc === 1 || wheelAcc === -1) return;
     wheelAcc += delta;
     if (Math.abs(wheelAcc) < 24) return;
     const direction = wheelAcc > 0 ? 1 : -1;
-    wheelAcc = direction;
+    wheelAcc = 0;
+    wheelLockUntil = now + 480;
     stepProjects(direction);
   }, { passive: false });
 

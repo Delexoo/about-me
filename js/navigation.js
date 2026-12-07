@@ -459,7 +459,11 @@ function setIndex(next) {
 }
 
 function stepProjects(direction) {
-  if (wrapBusy || sliding) return;
+  // Always wrap — last → first and first → last with no end.
+  if (wrapBusy || sliding) {
+    wrapQueue = direction;
+    return;
+  }
   const count = projects.length;
   setIndex((index + direction + count) % count);
 }

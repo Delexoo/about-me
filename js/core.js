@@ -15,6 +15,7 @@ let mobileNavBusy = false;
 let mobileNavBusyTimer = 0;
 let wheelAcc = 0;
 let wheelAt = 0;
+let wheelLockUntil = 0;
 let sliding = false;
 let dragged = false;
 
