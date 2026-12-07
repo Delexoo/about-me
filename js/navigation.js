@@ -424,6 +424,8 @@ function setLang(next) {
 
 function setIndex(next) {
   if (next < 0 || next >= projects.length || next === index) return;
+  // Finish the current deck / project slide before accepting another step.
+  if (wrapBusy || sliding) return;
   const wrap = index === projects.length - 1 && next === 0 ? 1
     : index === 0 && next === projects.length - 1 ? -1
     : 0;
@@ -432,6 +434,7 @@ function setIndex(next) {
   const deck = document.getElementById("deck");
   const previous = view === "project" && deck ? deck.querySelector(".card.is-on") : null;
   const step = wrap || (next > index ? 1 : -1);
+  sliding = true;
   // Keep the outgoing full panel visible across the paint that switches is-on.
   if (view === "project" && previous && motionOk) {
     document.body.classList.add("is-project-sliding");
@@ -456,12 +459,8 @@ function setIndex(next) {
 }
 
 function stepProjects(direction) {
-  if (wrapBusy || (view === "project" && sliding)) {
-    wrapQueue = direction;
-    return;
-  }
+  if (wrapBusy || sliding) return;
   const count = projects.length;
-  sliding = true;
   setIndex((index + direction + count) % count);
 }
 

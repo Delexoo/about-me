@@ -55,16 +55,32 @@ function placeDeck(wrapDirection, forceSnap) {
     deck.style.transition = "none";
     return;
   }
-  if (!browsing && !inAbout(view)) return;
-  if (window.innerWidth <= 980 && (inAbout(view) || view === "socials")) return;
+  if (!browsing && !inAbout(view)) {
+    wrapBusy = false;
+    sliding = false;
+    return;
+  }
+  if (window.innerWidth <= 980 && (inAbout(view) || view === "socials")) {
+    wrapBusy = false;
+    sliding = false;
+    return;
+  }
   if (wrapBusy && !wrapDirection && !forceSnap) return;
   const card = cards.find((item) => !item.hasAttribute("data-clone")) || cards[0];
-  if (!card) return;
+  if (!card) {
+    wrapBusy = false;
+    sliding = false;
+    return;
+  }
   const across = getComputedStyle(deck).flexDirection === "row";
   const axis = across ? "X" : "Y";
   const panelSize = across ? panel.clientWidth : panel.clientHeight;
   const cardSize = across ? card.getBoundingClientRect().width : card.getBoundingClientRect().height;
-  if (panelSize < 40 || cardSize < 40) return;
+  if (panelSize < 40 || cardSize < 40) {
+    wrapBusy = false;
+    sliding = false;
+    return;
+  }
   const peek = 64;
   const gap = Math.max(28, (panelSize - cardSize) / 2 - peek);
   const step = cardSize + gap;
@@ -93,17 +109,23 @@ function placeDeck(wrapDirection, forceSnap) {
     deck.style.transition = morphing ? "none" : "";
     deckReady = true;
   }
-  if (!wrapDirection) return;
+  // Lock input until the rail finishes easing — wraps and normal steps alike.
+  const shouldSettle = !!wrapDirection || (!snap && browsing && motionOk);
+  if (!shouldSettle) {
+    wrapBusy = false;
+    sliding = false;
+    wrapQueue = 0;
+    return;
+  }
   const token = ++wrapToken;
   wrapBusy = true;
   const settle = () => {
     if (token !== wrapToken) return;
     wrapToken += 1;
     wrapBusy = false;
-    placeDeck(0, true);
-    const queued = wrapQueue;
+    sliding = false;
     wrapQueue = 0;
-    if (queued) stepProjects(queued);
+    if (wrapDirection) placeDeck(0, true);
   };
   if (!motionOk) {
     settle();
@@ -174,10 +196,10 @@ function scheduleAuto() {
     progressAnim = null;
   }
   if (!motionOk || autoHold || discordOpen || view !== "home") return;
-  autoTimer = window.setTimeout(() => { sliding = false; }, motionOk ? 280 : 0);
+  // Wait out the deck rail settle before arming auto-advance.
   fillTimer = window.setTimeout(() => {
-    if (!autoHold && !sliding) armAuto();
-  }, motionOk ? 520 : 0);
+    if (!autoHold && !sliding && !wrapBusy) armAuto();
+  }, motionOk ? 780 : 0);
 }
 
 function armAuto() {
@@ -248,9 +270,7 @@ function slideProject(previous, step) {
     current.classList.remove("is-project-enter");
     document.body.classList.remove("is-project-sliding");
     sliding = false;
-    const queued = wrapQueue;
     wrapQueue = 0;
-    if (queued) stepProjects(queued);
   };
   enter.onfinish = finish;
   enter.oncancel = finish;
