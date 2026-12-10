@@ -706,7 +706,12 @@ function runSlideOut(panel, first, duration) {
 
 function settleHomeDeckAfterClose() {
   const homeDeck = document.getElementById("deck");
-  if (!homeDeck || (view !== "home" && view !== "socials")) return;
+  if (!homeDeck || (view !== "home" && view !== "socials")) {
+    sliding = false;
+    wrapBusy = false;
+    wrapQueue = 0;
+    return;
+  }
   // Project view leaves the rail at transform:none. Snap to the active index
   // with transitions off so the carousel never races through every card.
   homeDeck.style.transition = "none";
@@ -722,6 +727,10 @@ function settleHomeDeckAfterClose() {
     document.body.classList.remove("is-dots-exit", "is-dots-reveal");
     document.body.classList.add("is-dots-ready");
   }
+  // Unlock deck scrolling only after the close morph has fully settled.
+  sliding = false;
+  wrapBusy = false;
+  wrapQueue = 0;
 }
 
 function runShrink(panel, first) {

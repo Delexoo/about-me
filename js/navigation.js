@@ -317,6 +317,10 @@ function goTo(next) {
   cancelNeighbors(active);
   if (closing) {
     document.body.classList.add("is-closing");
+    // Hold deck scroll until the shrink-back morph finishes.
+    sliding = true;
+    wrapBusy = true;
+    wrapQueue = 0;
     clearProjectChrome();
   } else if (shouldFlip) {
     document.body.classList.add("is-flipping");
@@ -377,6 +381,9 @@ function goTo(next) {
   else stopProgress();
   if (!first) {
     document.body.classList.remove("is-closing", "is-flipping");
+    sliding = false;
+    wrapBusy = false;
+    wrapQueue = 0;
     if (view === "project") revealProjectChrome();
     else clearProjectChrome();
     return;

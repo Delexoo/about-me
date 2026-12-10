@@ -112,8 +112,11 @@ function placeDeck(wrapDirection, forceSnap) {
   // Lock input until the rail finishes easing — wraps and normal steps alike.
   const shouldSettle = !!wrapDirection || (!snap && browsing && motionOk);
   if (!shouldSettle) {
-    wrapBusy = false;
-    sliding = false;
+    // Keep the close-morph lock; settleHomeDeckAfterClose clears it.
+    if (!document.body.classList.contains("is-closing")) {
+      wrapBusy = false;
+      sliding = false;
+    }
     wrapQueue = 0;
     return;
   }
