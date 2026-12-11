@@ -10,6 +10,8 @@
     max(16px, env(safe-area-inset-right))
     max(16px, env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
+  overscroll-behavior: none;
+  touch-action: none;
   visibility: hidden;
   pointer-events: none;
   transition: visibility 0s linear 0.36s;
@@ -24,11 +26,12 @@
 }
 
 .share-modal__backdrop {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  inset: -40px;
   border: 0;
   padding: 0;
-  background: rgba(20, 20, 22, 0);
+  touch-action: none;
+  background: rgba(243, 243, 244, 0);
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
   transition:
@@ -38,9 +41,9 @@
 }
 
 .share-modal.is-open .share-modal__backdrop {
-  background: rgba(20, 20, 22, 0.3);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(243, 243, 244, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .share-modal__panel {
@@ -49,6 +52,8 @@
   width: min(340px, 100%);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   padding: 26px 24px 22px;
   border-radius: 26px;
   border: 1px solid rgba(20, 20, 20, 0.06);
