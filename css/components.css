@@ -276,7 +276,8 @@ body[data-view="stack"] .lower {
 
 @media (min-width: 981px) {
   .lower.is-out .prose p,
-  .more.is-out .branch {
+  .more.is-out .branch,
+  .more.is-out .profile-meta {
     animation: sink 0.4s var(--ease) both;
   }
 
@@ -285,8 +286,10 @@ body[data-view="stack"] .lower {
   .more.is-out .branch:nth-child(2) { animation-delay: 0.1s; }
   .more.is-out .branch:nth-child(3) { animation-delay: 0.14s; }
   .more.is-out .branch:nth-child(4) { animation-delay: 0.18s; }
+  .more.is-out .profile-meta { animation-delay: 0.22s; }
 
-  .more.is-swap-in .branch {
+  .more.is-swap-in .branch,
+  .more.is-swap-in .profile-meta {
     animation: fade 0.35s var(--ease) both;
   }
 
@@ -294,11 +297,13 @@ body[data-view="stack"] .lower {
   .more.is-swap-in .branch:nth-child(2) { animation-delay: 0.05s; }
   .more.is-swap-in .branch:nth-child(3) { animation-delay: 0.08s; }
   .more.is-swap-in .branch:nth-child(4) { animation-delay: 0.11s; }
+  .more.is-swap-in .profile-meta { animation-delay: 0.14s; }
 
   /* Speed up exits during Profile <-> Links swaps only — never crush the Links entrance. */
   body.is-cluster-swapping .social-row.is-out > *,
   body.is-cluster-swapping .lower.is-out .prose p,
-  body.is-cluster-swapping .more.is-out .branch {
+  body.is-cluster-swapping .more.is-out .branch,
+  body.is-cluster-swapping .more.is-out .profile-meta {
     animation-duration: 0.22s;
     animation-delay: 0s !important;
   }
@@ -887,6 +892,10 @@ a.profile-meta__link:focus-visible {
     width: 100%;
     max-width: none;
     margin-top: 8px;
+  }
+
+  body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) .more:not(.is-out):not(.is-swap-in) .profile-meta {
+    animation: infoUp 0.55s var(--ease) 0.12s both;
   }
 
   body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) .more .profile-meta {

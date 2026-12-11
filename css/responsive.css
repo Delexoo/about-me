@@ -215,7 +215,8 @@
 
   /* Profile ↔ Links: sink about content before Links mounts. */
   .lower.is-out .prose p,
-  .more.is-out .branch {
+  .more.is-out .branch,
+  .more.is-out .profile-meta {
     animation: sink 0.36s var(--ease) both;
   }
 
@@ -223,10 +224,11 @@
   .more.is-out .branch:nth-child(1) { animation-delay: 0.04s; }
   .more.is-out .branch:nth-child(2) { animation-delay: 0.07s; }
   .more.is-out .branch:nth-child(3) { animation-delay: 0.1s; }
+  .more.is-out .profile-meta { animation-delay: 0.13s; }
 
   /* The name and role stay put when the profile opens: they are not part of the
      about-view reveal, so toggling the profile no longer re-fades them. */
-  body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) :where(#lower .prose p, #more .branch) {
+  body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) :where(#lower .prose p, #more .branch, #more .profile-meta) {
     animation: infoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
@@ -238,6 +240,7 @@
   body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .branch:nth-child(2) { animation-delay: 0.26s; }
   body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .branch:nth-child(3) { animation-delay: 0.32s; }
   body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .branch:nth-child(4) { animation-delay: 0.38s; }
+  body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .profile-meta { animation-delay: 0.42s; }
 
   body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #role {
     margin-bottom: 4px;
