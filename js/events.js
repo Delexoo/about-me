@@ -69,7 +69,10 @@ function bind() {
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopProgress();
-    else scheduleAuto();
+    else {
+      scheduleAuto();
+      if (inAbout(view)) refreshProfileViewsLive();
+    }
   });
   panel.addEventListener("mousedown", (event) => {
     const cardBtn = event.target.closest("[data-card]");

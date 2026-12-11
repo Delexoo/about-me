@@ -595,14 +595,13 @@ function stopProfileViewsPolling() {
 }
 
 async function refreshProfileViewsLive() {
-  if (document.hidden || !profileViewsOpen || !inAbout(view)) return;
-  await refreshProfileViewsTotal();
-  loadProfileViewLocations();
+  if (document.hidden || !inAbout(view)) return;
+  await loadProfileViewLocations();
 }
 
 function startProfileViewsPolling() {
   stopProfileViewsPolling();
-  if (!profileViewsOpen || !inAbout(view)) return;
+  if (!inAbout(view)) return;
   profileViewsPollTimer = window.setInterval(refreshProfileViewsLive, 5000);
 }
 
@@ -616,7 +615,8 @@ function startProfileMetaTicker() {
   stopProfileMetaTicker();
   paintProfileMeta();
   profileMetaTimer = window.setInterval(paintProfileMeta, 1000);
-  if (profileViewsOpen) startProfileViewsPolling();
+  refreshProfileViewsLive();
+  startProfileViewsPolling();
 }
 
 function readCachedProfileUpdated() {
@@ -688,31 +688,6 @@ function writeCachedProfileViews(count) {
   try {
     localStorage.setItem("delexo-profile-views", String(count));
   } catch (err) { /* ignore */ }
-}
-
-// Total unique visitors = sum of per-city unique counts. The database only
-// increments a city once per visitor (IP + browser hash), so reloads, new
-// tabs and returning visits never add to it.
-async function fetchProfileViewsTotal() {
-  const res = await fetch(`${profileLocationsApi.url}/rest/v1/profile_view_locations?select=views`, {
-    cache: "no-store",
-    headers: { apikey: profileLocationsApi.key },
-  });
-  if (!res.ok) throw new Error(`views ${res.status}`);
-  const rows = await res.json();
-  if (!Array.isArray(rows)) throw new Error("views bad payload");
-  return rows.reduce((sum, row) => sum + (Number(row && row.views) || 0), 0);
-}
-
-async function refreshProfileViewsTotal() {
-  try {
-    const count = await fetchProfileViewsTotal();
-    if (count !== profileViewsCount) {
-      profileViewsCount = count;
-      writeCachedProfileViews(count);
-      paintProfileMeta();
-    }
-  } catch (err) { /* keep the cached total */ }
 }
 
 function readCachedLocationCounts() {
@@ -826,22 +801,26 @@ async function loadProfileViewLocations() {
         const rows = await res.json();
         if (Array.isArray(rows)) {
           const next = {};
+          let total = 0;
           rows.forEach((row) => {
             const slug = row && String(row.slug || "").trim();
             const label = row && String(row.label || "").trim();
             const val = Number(row && row.views);
             if (slug && label && Number.isFinite(val) && val > 0) {
               next[slug] = { label, count: val };
+              total += val;
             }
           });
           profileViewLocationCounts = next;
           writeCachedLocationCounts(next);
+          profileViewsCount = total;
+          writeCachedProfileViews(total);
         }
       }
     } catch (err) { /* ignore */ }
     profileViewLocationsLoading = false;
     profileViewLocationsPromise = null;
-    if (profileViewsOpen) renderProfileViewsChart();
+    paintProfileMeta();
     return profileViewLocationCounts || {};
   })();
   return profileViewLocationsPromise;
@@ -906,9 +885,6 @@ function toggleProfileViewsChart() {
   paintProfileMeta();
   if (profileViewsOpen) {
     refreshProfileViewsLive();
-    startProfileViewsPolling();
-  } else {
-    stopProfileViewsPolling();
   }
 }
 
@@ -916,15 +892,12 @@ function trackProfileViews() {
   if (profileViewsPromise) return profileViewsPromise;
   const cached = readCachedProfileViews();
   if (cached != null) profileViewsCount = cached;
-  let shouldHitLoc = true;
-  try {
-    shouldHitLoc = sessionStorage.getItem("delexo-profile-city-sb-hit") !== "1";
-  } catch (err) { /* ignore */ }
   profileViewsPromise = (async () => {
-    await refreshProfileViewsTotal();
-    // Location registration runs in the background; the database decides whether
-    // this visitor is new, then the total is re-read so it reflects the result.
-    trackProfileViewLocation(shouldHitLoc).then(refreshProfileViewsTotal);
+    await loadProfileViewLocations();
+    // Register this visitor once per page load; the database dedupes unique
+    // visitors server-side, then re-read so the live count updates immediately.
+    await trackProfileViewLocation(true);
+    await loadProfileViewLocations();
     return profileViewsCount;
   })();
   return profileViewsPromise;

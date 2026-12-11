@@ -1,6 +1,6 @@
 <div align="center">
 
-# Delexo
+# delexo
 
 **Just a simple portfolio.**
 
@@ -14,7 +14,7 @@
 
 </div>
 
-![Delexo, expanded project view](.github/preview-desktop.png)
+![delexo, expanded project view](.github/preview-desktop.png)
 
 ---
 
@@ -40,13 +40,15 @@ Profile content (skills, certificates, stack, and an app-style project list) sit
 ## Features
 
 - **Infinite project deck:** wheel, trackpad, arrow keys or the dots step through projects; the deck wraps cleanly.
-- **Expanded project view:** title, summary, tags, live site and repository, with a scale morph in and out.
-- **Profile view:** bio plus expandable Skills, Certificates, Stack, and Projects branches.
-- **Links view:** contact and social icons in one place, each opening in a new tab.
+- **Expanded project view:** title, expandable summary, tags, live site and repository, with a smooth scale morph in and out.
+- **Profile view:** bio plus expandable Certificates, Stack, and Projects branches, live "Last updated" timestamp, and live unique Profile Views with a "Views by location" chart.
+- **Links view:** contact and social icons in one place, including a one-tap **Save contact** vCard (`delexo.vcf`) with embedded contact photo.
+- **Installable web app:** Web App Manifest (`manifest.webmanifest`) and service worker (`sw.js`) for Add to Home Screen on iOS and Android.
 - **Bilingual copy:** full English and Spanish content, persisted in `localStorage`.
 - **Custom cursor and tooltips:** a lightweight pointer and contextual labels on fine pointers only.
 - **Discord profile card:** the Discord link opens a small friend-request style dialog.
 - **Mobile layout:** pinned action bar with safe-area padding and staggered info reveals.
+- **Security:** strict Content Security Policy, no inline event handlers, and rate-limited backend endpoints.
 
 ## Preview
 
@@ -58,7 +60,10 @@ Profile content (skills, certificates, stack, and an app-style project list) sit
 
 ```text
 .
-├── index.html                 # markup, OG embed tags, favicon
+├── index.html                 # markup, CSP, OG embed tags, favicon, PWA links
+├── manifest.webmanifest       # Add to Home Screen / PWA metadata
+├── sw.js                      # pass-through service worker for installability
+├── delexo.vcf                 # downloadable vCard with embedded contact photo
 ├── CNAME                      # custom domain for GitHub Pages
 ├── .nojekyll                  # keep Pages from running Jekyll
 ├── .well-known/               # Discord domain verification
@@ -80,7 +85,8 @@ Profile content (skills, certificates, stack, and an app-style project list) sit
 │   ├── events.js              # click, keyboard, wheel, cursor
 │   └── main.js                # boots the app
 ├── assets/
-│   ├── D.png                  # circular Delexo favicon
+│   ├── D.png                  # rounded-square delexo favicon
+│   ├── icon-{180,192,512}.png # Add to Home Screen / PWA icons
 │   ├── apps/                  # project app glyphs for the Profile list
 │   ├── icons/                 # stack marks
 │   ├── schools/               # CSUSM / Harvard tip marks
