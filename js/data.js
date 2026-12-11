@@ -167,11 +167,6 @@ const profileRepo = {
   commitsApi: "https://api.github.com/repos/Delexoo/about-me/commits?per_page=1",
 };
 
-const profileViewsEndpoint = {
-  hit: "https://abacus.jasoncameron.dev/hit/delexo/profile-views",
-  get: "https://abacus.jasoncameron.dev/get/delexo/profile-views",
-};
-
 const profileLocationsApi = {
   url: "https://mvvvfsqcwrjnurqbrxii.supabase.co",
   key: "sb_publishable_JeZ7c6GRqD4JGBvYYGXPpw_IuwBriB_",

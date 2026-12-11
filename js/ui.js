@@ -596,14 +596,7 @@ function stopProfileViewsPolling() {
 
 async function refreshProfileViewsLive() {
   if (document.hidden || !profileViewsOpen || !inAbout(view)) return;
-  try {
-    const count = await fetchProfileViews(false);
-    if (count !== profileViewsCount) {
-      profileViewsCount = count;
-      writeCachedProfileViews(count);
-      paintProfileMeta();
-    }
-  } catch (err) { /* ignore */ }
+  await refreshProfileViewsTotal();
   loadProfileViewLocations();
 }
 
@@ -697,14 +690,29 @@ function writeCachedProfileViews(count) {
   } catch (err) { /* ignore */ }
 }
 
-async function fetchProfileViews(hit) {
-  const url = hit ? profileViewsEndpoint.hit : profileViewsEndpoint.get;
-  const res = await fetch(url, { cache: "no-store" });
+// Total unique visitors = sum of per-city unique counts. The database only
+// increments a city once per visitor (IP + browser hash), so reloads, new
+// tabs and returning visits never add to it.
+async function fetchProfileViewsTotal() {
+  const res = await fetch(`${profileLocationsApi.url}/rest/v1/profile_view_locations?select=views`, {
+    cache: "no-store",
+    headers: { apikey: profileLocationsApi.key },
+  });
   if (!res.ok) throw new Error(`views ${res.status}`);
-  const data = await res.json();
-  const count = Number(data.value);
-  if (!Number.isFinite(count)) throw new Error("views bad payload");
-  return count;
+  const rows = await res.json();
+  if (!Array.isArray(rows)) throw new Error("views bad payload");
+  return rows.reduce((sum, row) => sum + (Number(row && row.views) || 0), 0);
+}
+
+async function refreshProfileViewsTotal() {
+  try {
+    const count = await fetchProfileViewsTotal();
+    if (count !== profileViewsCount) {
+      profileViewsCount = count;
+      writeCachedProfileViews(count);
+      paintProfileMeta();
+    }
+  } catch (err) { /* keep the cached total */ }
 }
 
 function readCachedLocationCounts() {
@@ -908,29 +916,15 @@ function trackProfileViews() {
   if (profileViewsPromise) return profileViewsPromise;
   const cached = readCachedProfileViews();
   if (cached != null) profileViewsCount = cached;
-  let shouldHit = true;
   let shouldHitLoc = true;
   try {
-    shouldHit = sessionStorage.getItem("delexo-profile-hit") !== "1";
     shouldHitLoc = sessionStorage.getItem("delexo-profile-city-sb-hit") !== "1";
   } catch (err) { /* ignore */ }
   profileViewsPromise = (async () => {
-    try {
-      const count = await fetchProfileViews(shouldHit);
-      profileViewsCount = count;
-      writeCachedProfileViews(count);
-      if (shouldHit) {
-        try { sessionStorage.setItem("delexo-profile-hit", "1"); } catch (err) { /* ignore */ }
-      }
-    } catch (err) {
-      if (profileViewsCount == null) {
-        profileViewsCount = (cached == null ? 0 : cached) + (shouldHit ? 1 : 0);
-        writeCachedProfileViews(profileViewsCount);
-        try { sessionStorage.setItem("delexo-profile-hit", "1"); } catch (e) { /* ignore */ }
-      }
-    }
-    trackProfileViewLocation(shouldHitLoc);
-    paintProfileMeta();
+    await refreshProfileViewsTotal();
+    // Location registration runs in the background; the database decides whether
+    // this visitor is new, then the total is re-read so it reflects the result.
+    trackProfileViewLocation(shouldHitLoc).then(refreshProfileViewsTotal);
     return profileViewsCount;
   })();
   return profileViewsPromise;
