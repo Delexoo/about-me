@@ -559,6 +559,55 @@ function formatProfileAgo(fromMs) {
   return `${t.lastUpdated}: ${value} ${label}`;
 }
 
+const numberTweens = new WeakMap();
+
+function tweenNumber(el, target, format, ms, startFrom) {
+  if (!el) return;
+  const state = numberTweens.get(el) || { current: null, target: null, raf: 0, lang: null };
+  if (target == null || !Number.isFinite(target)) {
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = 0;
+    state.current = null;
+    state.target = null;
+    state.lang = lang;
+    numberTweens.set(el, state);
+    el.textContent = format(target);
+    return;
+  }
+  const goal = Math.round(target);
+  if (state.target === goal && state.lang === lang) return;
+  if (state.raf) cancelAnimationFrame(state.raf);
+  const from = state.current != null
+    ? state.current
+    : (startFrom != null ? startFrom : goal);
+  state.target = goal;
+  state.lang = lang;
+  if (!motionOk || from === goal) {
+    state.current = goal;
+    state.raf = 0;
+    numberTweens.set(el, state);
+    el.textContent = format(goal);
+    return;
+  }
+  const duration = ms || 480;
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(from + (goal - from) * eased);
+    state.current = val;
+    el.textContent = format(val);
+    if (p < 1) {
+      state.raf = requestAnimationFrame(step);
+    } else {
+      state.current = goal;
+      state.raf = 0;
+    }
+  };
+  state.raf = requestAnimationFrame(step);
+  numberTweens.set(el, state);
+}
+
 function formatProfileViews(count) {
   const label = copy[lang].profileViews;
   if (count == null || Number.isNaN(count)) return `${label}: —`;
@@ -576,7 +625,7 @@ function paintProfileMeta() {
       : `${copy[lang].lastUpdated}: —`;
   }
   if (views) {
-    views.textContent = formatProfileViews(profileViewsCount);
+    tweenNumber(views, profileViewsCount, formatProfileViews, 520, 0);
     views.setAttribute("aria-expanded", String(profileViewsOpen));
   }
   const chart = document.getElementById("profile-views-chart");
@@ -851,33 +900,79 @@ function renderProfileViewsChart() {
 
   const max = Math.max(...rows.map((r) => r.count), 1);
   const total = rows.reduce((sum, r) => sum + r.count, 0) || 1;
-  const barsHtml = rows
-    .map((row) => {
-      const widthPct = Math.max(4, Math.round((row.count / max) * 100));
-      const sharePct = Math.round((row.count / total) * 100);
-      const countText = row.count.toLocaleString(lang === "es" ? "es" : "en");
-      return `
-        <div class="views-chart__row">
-          <span class="views-chart__label">${esc(row.label)}</span>
-          <div class="views-chart__track" aria-hidden="true">
-            <div class="views-chart__fill" style="width:${widthPct}%"></div>
-          </div>
-          <span class="views-chart__value">${esc(countText)} <span class="views-chart__pct">${sharePct}%</span></span>
-        </div>
-      `;
-    })
-    .join("");
+  const locale = lang === "es" ? "es" : "en";
+  const fmtCount = (n) => Number(n).toLocaleString(locale);
+  const fmtPct = (n) => `${Math.round(n)}%`;
 
-  chart.innerHTML = `
-    <div class="views-chart__inner">
-      <div class="views-chart__head">
-        <span class="views-chart__title">${esc(t.viewsByLocation)}</span>
+  let bars = chart.querySelector(".views-chart__bars");
+  if (!bars) {
+    chart.innerHTML = `
+      <div class="views-chart__inner">
+        <div class="views-chart__head">
+          <span class="views-chart__title">${esc(t.viewsByLocation)}</span>
+        </div>
+        <div class="views-chart__bars" role="list" aria-label="${esc(t.viewsByLocation)}"></div>
       </div>
-      <div class="views-chart__bars" role="list" aria-label="${esc(t.viewsByLocation)}">
-        ${barsHtml}
-      </div>
-    </div>
-  `;
+    `;
+    bars = chart.querySelector(".views-chart__bars");
+  } else {
+    const titleEl = chart.querySelector(".views-chart__title");
+    if (titleEl) titleEl.textContent = t.viewsByLocation;
+    bars.setAttribute("aria-label", t.viewsByLocation);
+  }
+
+  const existing = new Map();
+  bars.querySelectorAll(".views-chart__row[data-slug]").forEach((el) => {
+    existing.set(el.dataset.slug, el);
+  });
+  const keep = new Set(rows.map((r) => r.slug));
+  existing.forEach((el, slug) => {
+    if (!keep.has(slug)) el.remove();
+  });
+
+  rows.forEach((row, idx) => {
+    const widthPct = Math.max(4, Math.round((row.count / max) * 100));
+    const sharePct = Math.round((row.count / total) * 100);
+    let el = existing.get(row.slug);
+    const isNew = !el;
+    if (isNew) {
+      el = document.createElement("div");
+      el.className = "views-chart__row is-new";
+      el.dataset.slug = row.slug;
+      el.setAttribute("role", "listitem");
+      el.innerHTML = `
+        <span class="views-chart__label"></span>
+        <div class="views-chart__track" aria-hidden="true">
+          <div class="views-chart__fill" style="width:0%"></div>
+        </div>
+        <span class="views-chart__value"><span class="views-chart__num">0</span> <span class="views-chart__pct">0%</span></span>
+      `;
+    }
+    const labelEl = el.querySelector(".views-chart__label");
+    const fillEl = el.querySelector(".views-chart__fill");
+    const numEl = el.querySelector(".views-chart__num");
+    const pctEl = el.querySelector(".views-chart__pct");
+    if (labelEl && labelEl.textContent !== row.label) labelEl.textContent = row.label;
+
+    const currentAtIdx = bars.children[idx];
+    if (currentAtIdx !== el) {
+      bars.insertBefore(el, currentAtIdx || null);
+    }
+
+    if (isNew && motionOk) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (fillEl) fillEl.style.width = `${widthPct}%`;
+          tweenNumber(numEl, row.count, fmtCount, 520, 0);
+          tweenNumber(pctEl, sharePct, fmtPct, 520, 0);
+        });
+      });
+    } else {
+      if (fillEl) fillEl.style.width = `${widthPct}%`;
+      tweenNumber(numEl, row.count, fmtCount, 520, 0);
+      tweenNumber(pctEl, sharePct, fmtPct, 520, 0);
+    }
+  });
 }
 
 function toggleProfileViewsChart() {
