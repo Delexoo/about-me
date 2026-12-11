@@ -2,12 +2,6 @@
 
 # delexo
 
-![Website](https://img.shields.io/badge/website-delexo.store-111111?style=flat-square&logo=googlechrome&logoColor=white)
-![Hosting](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-111111?style=flat-square&logo=githubpages&logoColor=white)
-![Stack](https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-vanilla-111111?style=flat-square)
-![Dependencies](https://img.shields.io/badge/dependencies-none-111111?style=flat-square)
-![Languages](https://img.shields.io/badge/EN%20%2F%20ES-bilingual-111111?style=flat-square)
-
 </div>
 
 ---
