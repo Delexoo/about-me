@@ -1,6 +1,6 @@
 {
-  "name": "Delexo",
-  "short_name": "Delexo",
+  "name": "delexo",
+  "short_name": "delexo",
   "description": "Just a simple portfolio.",
   "start_url": "/",
   "scope": "/",

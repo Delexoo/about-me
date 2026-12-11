@@ -13,7 +13,7 @@ function paintLang() {
 function paintIdentity() {
   const project = projects[index];
   const title = document.getElementById("title");
-  const nextTitle = view === "project" ? project.name : "Delexo";
+  const nextTitle = view === "project" ? project.name : "delexo";
   const verified = view !== "project";
   const titleKey = `${nextTitle}|${verified ? "v" : ""}`;
   if (title && title.dataset.key !== titleKey) {
