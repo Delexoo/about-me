@@ -275,9 +275,14 @@
   }
 
   body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .skill-list,
-  body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .cert-list,
-  body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .stack {
+  body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .cert-list {
     justify-content: flex-start;
+    align-items: flex-start;
+    max-width: none;
+  }
+
+  body:is([data-view="profile"], [data-view="skills"], [data-view="certs"], [data-view="stack"]) #more .stack {
+    justify-content: center;
     align-items: flex-start;
     max-width: none;
   }
