@@ -10,6 +10,7 @@ function slideMarkup(project, i, clone, slot) {
           <img src="${project.image}" alt="" draggable="false" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} />
         </div>
         <span class="card-name">${esc(project.name)}</span>
+        ${project.tag ? `<span class="card-tag">${esc(project.tag)}</span>` : ""}
       </div>
     </button>
   `;

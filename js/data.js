@@ -11,6 +11,7 @@ const projects = [
     icon: "assets/apps/orbint.webp?v=1",
     tint: "#e5eef2",
     wash: "#d5e4ec",
+    tag: "Work in progress!",
     en: {
       sub: "Open-source intelligence",
       note: "Local case files for reconnaissance.",
@@ -33,6 +34,7 @@ const projects = [
     icon: "assets/apps/freeuniversitytools.webp?v=1",
     tint: "#eef4f1",
     wash: "#c9ddd3",
+    tag: "Visit now!",
     en: {
       sub: "18K+ student tools",
       note: "Explore free tools on a live graph.",
@@ -55,6 +57,7 @@ const projects = [
     icon: "assets/apps/musicwidget.webp?v=2",
     tint: "#f2f2f0",
     wash: "#d5e2c4",
+    tag: "Try now!",
     en: {
       sub: "Desktop music player",
       note: "A floating player for Windows.",
@@ -76,6 +79,7 @@ const projects = [
     icon: "assets/apps/moonrise.webp?v=1",
     tint: "#f6deb6",
     wash: "#f0c48a",
+    tag: "Work in progress!",
     en: {
       sub: "Private website agency",
       note: "A private website agency.",
@@ -97,6 +101,7 @@ const projects = [
     icon: "assets/apps/capes.webp?v=3",
     tint: "#efe8f4",
     wash: "#d9cce6",
+    tag: "Try now!",
     en: {
       sub: "Minecraft cape customizer",
       note: "Swap free capes for your own style.",
@@ -119,6 +124,7 @@ const projects = [
     icon: "assets/apps/vibecodechecklist.webp?v=1",
     tint: "#f2f2f0",
     wash: "#dcdcd6",
+    tag: "Try now!",
     en: {
       sub: "Ship-readiness audit",
       note: "Catch demo polish before you launch.",
