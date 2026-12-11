@@ -1,5 +1,15 @@
 // Delexo events: click, keyboard, wheel, pointer and cursor binding.
 function bind() {
+  document.addEventListener("error", (event) => {
+    const img = event.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.dataset.drop === "self") img.remove();
+    else if (img.dataset.drop === "figure") {
+      const fig = img.closest("figure");
+      if (fig) fig.remove();
+    }
+  }, true);
+
   window.addEventListener("wheel", (event) => {
     const browsing = view === "home" || view === "socials" || view === "project";
     if (!browsing || event.ctrlKey || discordOpen) return;

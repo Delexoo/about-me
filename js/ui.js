@@ -39,7 +39,7 @@ function socialLinks() {
   return socials.map((item) => {
     const label = item[lang];
     const graphic = item.src
-      ? `<img src="${item.src}" alt="" draggable="false" onerror="this.remove()" />`
+      ? `<img src="${item.src}" alt="" draggable="false" data-drop="self" />`
       : icon(item.icon);
     if (item.discord) {
       return `<button type="button" class="icon-btn" data-discord="1" aria-haspopup="dialog" aria-controls="discord-modal" aria-label="${esc(label)}">${graphic}${tip(label)}</button>`;
@@ -400,7 +400,7 @@ function paintNote() {
 function stackHtml() {
   return `<div class="stack">${stack.map(([name, src]) => {
     const key = String(src).split("/").pop().replace(/\.\w+$/, "");
-    return `<figure class="stack-item stack-item--${esc(key)}"><span class="stack-icon" aria-hidden="true"><img src="${src}" alt="" width="24" height="24" draggable="false" onerror="this.closest('figure').remove()" /></span><figcaption>${esc(name)}</figcaption></figure>`;
+    return `<figure class="stack-item stack-item--${esc(key)}"><span class="stack-icon" aria-hidden="true"><img src="${src}" alt="" width="24" height="24" draggable="false" data-drop="figure" /></span><figcaption>${esc(name)}</figcaption></figure>`;
   }).join("")}</div>`;
 }
 
