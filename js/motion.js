@@ -85,6 +85,10 @@ function openAboutCluster(anchorTop) {
 }
 
 const MOBILE_SOCIALS_LINKS_DELAY_MS = 240;
+// Profile -> Links on a phone: the profile text and portrait leave in one short
+// beat, then the Links rise in right behind them instead of waiting on a slow collapse.
+const MOBILE_PROFILE_OUT_MS = 380;
+const MOBILE_PROFILE_LINKS_REVEAL_MS = 60;
 const MOBILE_SOCIALS_ROW_OUT_MS = 380;
 const MOBILE_DECK_PANEL_MS = 380;
 const MOBILE_DECK_DOT_MS = 300;

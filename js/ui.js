@@ -151,17 +151,18 @@ function clearClusterBlockInline(el) {
   el.style.paddingBottom = "";
 }
 
-function dismissAboutContent() {
+function dismissAboutContent(ms) {
   const lower = document.getElementById("lower");
   const more = document.getElementById("more");
   if (!lower.textContent.trim() || more.hidden) return false;
+  const duration = ms || CLUSTER_SWAP_ABOUT_OUT_MS;
   lower.classList.remove("fresh", "is-swap-in");
   more.classList.remove("is-swap-in");
   lower.classList.add("is-out");
   more.classList.add("is-out");
   // Sink fades the copy; height collapse eases the column so the commit does not snap.
-  collapseClusterBlock(lower, CLUSTER_SWAP_ABOUT_OUT_MS);
-  collapseClusterBlock(more, CLUSTER_SWAP_ABOUT_OUT_MS);
+  collapseClusterBlock(lower, duration);
+  collapseClusterBlock(more, duration);
   return true;
 }
 

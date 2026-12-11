@@ -200,9 +200,9 @@ function goTo(next) {
     stopProgress();
     const portrait = document.querySelector(".portrait");
     document.body.classList.add("is-about-exit");
-    const hadAbout = dismissAboutContent();
+    const hadAbout = dismissAboutContent(MOBILE_PROFILE_OUT_MS);
     const wait = motionOk
-      ? Math.max(hadAbout ? CLUSTER_SWAP_ABOUT_OUT_MS : 0, portrait ? MOBILE_PROFILE_PORTRAIT_MS : 0)
+      ? Math.max(hadAbout ? MOBILE_PROFILE_OUT_MS : 0, portrait ? MOBILE_PROFILE_PORTRAIT_MS : 0)
       : 0;
     if (portrait && motionOk) {
       portrait.style.transition = "none";
@@ -231,7 +231,7 @@ function goTo(next) {
         if (exitToken !== aboutExitToken || view !== "socials") return;
         revealMobileSocialRow();
         releaseMobileNav(exitToken);
-      }, MOBILE_SOCIALS_LINKS_DELAY_MS);
+      }, MOBILE_PROFILE_LINKS_REVEAL_MS);
     }, wait);
     return;
   }
