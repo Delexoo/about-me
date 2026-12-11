@@ -601,7 +601,7 @@ async function fetchProfileViews(hit) {
 
 function readCachedLocationCounts() {
   try {
-    const raw = localStorage.getItem("delexo-profile-views-locs");
+    const raw = localStorage.getItem("delexo-profile-views-cities");
     if (!raw) return null;
     const data = JSON.parse(raw);
     return data && typeof data === "object" ? data : null;
@@ -612,55 +612,60 @@ function readCachedLocationCounts() {
 
 function writeCachedLocationCounts(counts) {
   try {
-    localStorage.setItem("delexo-profile-views-locs", JSON.stringify(counts));
+    localStorage.setItem("delexo-profile-views-cities", JSON.stringify(counts));
   } catch (err) { /* ignore */ }
 }
 
-function normalizeLocationCode(rawCode) {
-  const code = String(rawCode || "").trim().toLowerCase();
-  const known = profileViewLocations.some((item) => item.code === code && item.code !== "other");
-  return known ? code : "other";
+function slugifyLocation(label) {
+  return String(label || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
-function guessLocationFromBrowser() {
-  try {
-    const locale = (navigator.language || "").split("-")[1];
-    if (locale) return normalizeLocationCode(locale);
-  } catch (err) { /* ignore */ }
-  return "other";
-}
-
-async function detectVisitorLocationCode() {
+async function detectVisitorLocation() {
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const timer = controller ? window.setTimeout(() => controller.abort(), 3000) : 0;
+  const timer = controller ? window.setTimeout(() => controller.abort(), 3500) : 0;
   try {
-    const res = await fetch("https://api.country.is/", {
+    const res = await fetch("https://ipwho.is/", {
       cache: "no-store",
       signal: controller ? controller.signal : undefined,
     });
     if (timer) window.clearTimeout(timer);
     if (!res.ok) throw new Error(`geo ${res.status}`);
     const data = await res.json();
-    if (data && data.country) return normalizeLocationCode(data.country);
+    if (!data || data.success === false) return null;
+    const city = String(data.city || "").trim();
+    const region = String(data.region_code || "").trim().toUpperCase();
+    const country = String(data.country_code || "").trim().toUpperCase();
+    const state = /^[A-Z]{2}$/.test(region) ? region : (/^[A-Z]{2}$/.test(country) ? country : "");
+    if (!city || !state) return null;
+    const label = `${city}, ${state}`;
+    const slug = slugifyLocation(label);
+    return slug ? { slug, label } : null;
   } catch (err) {
     if (timer) window.clearTimeout(timer);
+    return null;
   }
-  return guessLocationFromBrowser();
 }
 
 async function trackProfileViewLocation(shouldHit) {
   if (!shouldHit) return;
   try {
-    const code = await detectVisitorLocationCode();
-    const res = await fetch(profileViewLocationEndpoint(code, true), { cache: "no-store" });
+    const loc = await detectVisitorLocation();
+    if (!loc) return;
+    const res = await fetch(profileViewCityEndpoint(loc.slug, true), { cache: "no-store" });
     const counts = Object.assign({}, readCachedLocationCounts() || {}, profileViewLocationCounts || {});
+    const prev = counts[loc.slug] && Number(counts[loc.slug].count) || 0;
     if (res.ok) {
       const data = await res.json();
       const val = Number(data && data.value);
-      if (Number.isFinite(val)) counts[code] = val;
-      try { sessionStorage.setItem("delexo-profile-loc-hit", "1"); } catch (err) { /* ignore */ }
+      counts[loc.slug] = { label: loc.label, count: Number.isFinite(val) ? val : prev + 1 };
+      try { sessionStorage.setItem("delexo-profile-city-hit", "1"); } catch (err) { /* ignore */ }
     } else {
-      counts[code] = (Number(counts[code]) || 0) + 1;
+      counts[loc.slug] = { label: loc.label, count: prev + 1 };
     }
     profileViewLocationCounts = counts;
     writeCachedLocationCounts(counts);
@@ -674,23 +679,30 @@ async function loadProfileViewLocations() {
   if (cached && !profileViewLocationCounts) {
     profileViewLocationCounts = cached;
   }
+  const slugs = Object.keys(profileViewLocationCounts || {});
+  if (!slugs.length) {
+    if (profileViewsOpen) renderProfileViewsChart();
+    return profileViewLocationCounts || {};
+  }
   profileViewLocationsLoading = true;
   if (profileViewsOpen) renderProfileViewsChart();
   profileViewLocationsPromise = (async () => {
     const next = Object.assign({}, profileViewLocationCounts || {});
     const results = await Promise.allSettled(
-      profileViewLocations.map(async (item) => {
-        const res = await fetch(profileViewLocationEndpoint(item.code, false), { cache: "no-store" });
-        if (!res.ok) return [item.code, null];
+      slugs.map(async (slug) => {
+        const res = await fetch(profileViewCityEndpoint(slug, false), { cache: "no-store" });
+        if (!res.ok) return [slug, null];
         const data = await res.json();
         const val = Number(data && data.value);
-        return [item.code, Number.isFinite(val) ? val : 0];
+        return [slug, Number.isFinite(val) ? val : null];
       })
     );
     results.forEach((entry) => {
       if (entry.status !== "fulfilled") return;
-      const [code, val] = entry.value;
-      if (val != null) next[code] = val;
+      const [slug, val] = entry.value;
+      if (val != null && next[slug]) {
+        next[slug] = { label: next[slug].label, count: val };
+      }
     });
     profileViewLocationCounts = next;
     writeCachedLocationCounts(next);
@@ -707,12 +719,15 @@ function renderProfileViewsChart() {
   if (!chart) return;
   const t = copy[lang];
   const counts = profileViewLocationCounts || readCachedLocationCounts() || {};
-  const rows = profileViewLocations
-    .map((item) => ({
-      code: item.code,
-      label: item[lang] || item.en,
-      count: Number(counts[item.code]) || 0,
-    }))
+  const rows = Object.keys(counts)
+    .map((slug) => {
+      const entry = counts[slug];
+      return {
+        slug,
+        label: entry && entry.label ? String(entry.label) : slug,
+        count: Number(entry && entry.count) || 0,
+      };
+    })
     .filter((row) => row.count > 0)
     .sort((a, b) => b.count - a.count);
 
@@ -767,7 +782,7 @@ function trackProfileViews() {
   let shouldHitLoc = true;
   try {
     shouldHit = sessionStorage.getItem("delexo-profile-hit") !== "1";
-    shouldHitLoc = sessionStorage.getItem("delexo-profile-loc-hit") !== "1";
+    shouldHitLoc = sessionStorage.getItem("delexo-profile-city-hit") !== "1";
   } catch (err) { /* ignore */ }
   profileViewsPromise = (async () => {
     try {
