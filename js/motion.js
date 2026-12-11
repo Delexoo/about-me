@@ -84,12 +84,12 @@ function openAboutCluster(anchorTop) {
   openClusterTransition(anchorTop);
 }
 
-const MOBILE_SOCIALS_LINKS_DELAY_MS = 320;
-const MOBILE_SOCIALS_ROW_OUT_MS = 560;
-const MOBILE_DECK_PANEL_MS = 520;
-const MOBILE_DECK_DOT_MS = 400;
-const MOBILE_DECK_DOT_STAGGER_MS = 60;
-const MOBILE_PROFILE_PORTRAIT_MS = 440;
+const MOBILE_SOCIALS_LINKS_DELAY_MS = 160;
+const MOBILE_SOCIALS_ROW_OUT_MS = 260;
+const MOBILE_DECK_PANEL_MS = 260;
+const MOBILE_DECK_DOT_MS = 200;
+const MOBILE_DECK_DOT_STAGGER_MS = 25;
+const MOBILE_PROFILE_PORTRAIT_MS = 240;
 
 function mobileDeckChaptersMs(dotCount) {
   if (dotCount < 1) return 0;
@@ -556,8 +556,16 @@ function clearNeighborPin(card, deck, anchor) {
   card.style.margin = "";
   card.style.transform = "";
   if (deck && card.parentElement === document.body) {
-    if (anchor && anchor.parentElement === deck) deck.insertBefore(card, anchor);
-    else deck.appendChild(card);
+    const slot = Number(card.dataset.slot);
+    if (Number.isFinite(slot)) {
+      const next = [...deck.children].find((child) => Number(child.dataset.slot) > slot);
+      if (next) deck.insertBefore(card, next);
+      else deck.appendChild(card);
+    } else if (anchor && anchor.parentElement === deck) {
+      deck.insertBefore(card, anchor);
+    } else {
+      deck.appendChild(card);
+    }
   }
 }
 
@@ -714,6 +722,7 @@ function settleHomeDeckAfterClose() {
   }
   // Project view leaves the rail at transform:none. Snap to the active index
   // with transitions off so the carousel never races through every card.
+  homeDeck.classList.remove("is-stepping");
   homeDeck.style.transition = "none";
   placeDeck(0, true);
   void homeDeck.offsetWidth;
@@ -850,7 +859,7 @@ function mobileDeckRevealEnter(fromOffscreen) {
     panel.style.opacity = "";
     void panel.offsetWidth;
   }
-  placeDeck(true);
+  placeDeck(0, true);
   return new Promise((resolve) => {
     requestAnimationFrame(() => {
       requestAnimationFrame(async () => {

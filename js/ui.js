@@ -259,10 +259,88 @@ function paintSocialRow() {
   hideSocialRow(row);
 }
 
+let noteExpandCleanup = null;
+
+function clearNoteExpandAnim(body) {
+  if (noteExpandCleanup) {
+    noteExpandCleanup();
+    noteExpandCleanup = null;
+  }
+  if (!body) return;
+  body.style.height = "";
+  body.style.overflow = "";
+  body.style.transition = "";
+}
+
+function toggleNoteExpand(note) {
+  const body = note && note.querySelector(".note-body");
+  const btn = note && note.querySelector("[data-note-more]");
+  if (!body || !btn) return;
+  const expanding = !note.classList.contains("is-expanded");
+  if (!motionOk) {
+    clearNoteExpandAnim(body);
+    note.classList.toggle("is-expanded", expanding);
+    syncNoteExpand(note);
+    return;
+  }
+  const startHeight = body.getBoundingClientRect().height;
+  clearNoteExpandAnim(body);
+  const t = copy[lang];
+  let endHeight = startHeight;
+  if (expanding) {
+    note.classList.add("is-expanded");
+    body.classList.remove("is-clamped");
+    btn.hidden = false;
+    btn.textContent = t.seeLess;
+    btn.setAttribute("aria-expanded", "true");
+    endHeight = body.scrollHeight;
+  } else {
+    body.classList.add("is-clamped");
+    endHeight = body.getBoundingClientRect().height;
+    body.classList.remove("is-clamped");
+    note.classList.remove("is-expanded");
+    btn.hidden = false;
+    btn.textContent = t.seeMore;
+    btn.setAttribute("aria-expanded", "false");
+  }
+  if (Math.abs(endHeight - startHeight) < 1) {
+    body.classList.toggle("is-clamped", !expanding);
+    return;
+  }
+  body.style.overflow = "hidden";
+  body.style.height = `${startHeight}px`;
+  void body.offsetHeight;
+  body.style.transition = "height 340ms var(--ease)";
+  body.style.height = `${endHeight}px`;
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    body.removeEventListener("transitionend", onEnd);
+    window.clearTimeout(timer);
+    noteExpandCleanup = null;
+    body.style.height = "";
+    body.style.overflow = "";
+    body.style.transition = "";
+    body.classList.toggle("is-clamped", !expanding);
+  };
+  const onEnd = (e) => {
+    if (e.target === body && e.propertyName === "height") finish();
+  };
+  const timer = window.setTimeout(finish, 400);
+  body.addEventListener("transitionend", onEnd);
+  noteExpandCleanup = () => {
+    done = true;
+    body.removeEventListener("transitionend", onEnd);
+    window.clearTimeout(timer);
+  };
+}
+
 function syncNoteExpand(note) {
   const body = note && note.querySelector(".note-body");
   const btn = note && note.querySelector("[data-note-more]");
   if (!body || !btn) return;
+  clearNoteExpandAnim(body);
   const expanded = note.classList.contains("is-expanded");
   const t = copy[lang];
   btn.hidden = true;

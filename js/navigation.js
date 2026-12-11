@@ -46,7 +46,7 @@ function paint() {
   paintActions();
   paintNote();
   paintLower();
-  paintPanel();
+  paintPanel(0, true);
   paintDots();
   paintDiscord();
   if (!clusterHold) placeCluster();
@@ -197,11 +197,28 @@ function goTo(next) {
   if (mobileAboutToSocials) {
     lockMobileNav();
     stopProgress();
+    const portrait = document.querySelector(".portrait");
     document.body.classList.add("is-about-exit");
     const hadAbout = dismissAboutContent();
-    const wait = motionOk && hadAbout ? CLUSTER_SWAP_ABOUT_OUT_MS : 0;
+    const wait = motionOk
+      ? Math.max(hadAbout ? CLUSTER_SWAP_ABOUT_OUT_MS : 0, portrait ? MOBILE_PROFILE_PORTRAIT_MS : 0)
+      : 0;
+    if (portrait && motionOk) {
+      portrait.animate(
+        [
+          { transform: "translateX(0px)", opacity: 1 },
+          { transform: "translateX(70%)", opacity: 0 },
+        ],
+        { duration: MOBILE_PROFILE_PORTRAIT_MS, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }
+      );
+    }
     window.setTimeout(() => {
       if (exitToken !== aboutExitToken) return;
+      if (portrait) {
+        portrait.getAnimations().forEach((anim) => anim.cancel());
+        portrait.style.transform = "";
+        portrait.style.opacity = "";
+      }
       document.body.classList.remove("is-about-exit");
       view = "socials";
       holdMobilePanelOffscreen();
@@ -356,6 +373,7 @@ function goTo(next) {
   }
   const deckElLive = document.getElementById("deck");
   if (shouldFlip && deckElLive) {
+    deckElLive.classList.remove("is-stepping");
     deckElLive.style.transition = "none";
     deckElLive.getAnimations().forEach((anim) => anim.cancel());
   }
@@ -438,6 +456,7 @@ function cancelDeckMotion() {
   document.body.classList.remove("is-project-sliding");
   const deck = document.getElementById("deck");
   if (!deck) return;
+  deck.classList.remove("is-stepping");
   deck.querySelectorAll(".card").forEach((card) => {
     card.getAnimations().forEach((anim) => anim.cancel());
     card.style.transform = "";
@@ -483,7 +502,7 @@ function setIndex(next, opts) {
     return;
   }
   // Home/socials: animate the deck rail (including wrap via clones).
-  paintPanel(force ? 0 : wrap);
+  paintPanel(force ? 0 : wrap, force);
   if (force) {
     cancelDeckMotion();
     placeDeck(0, true);

@@ -28,8 +28,11 @@ function bind() {
     if (inAbout(view)) placeMore();
     if (view !== "home" && view !== "socials" && view !== "project") return;
     const deck = document.getElementById("deck");
-    if (deck) deck.style.transition = "none";
-    placeDeck();
+    if (deck) {
+      deck.classList.remove("is-stepping");
+      deck.style.transition = "none";
+    }
+    placeDeck(0, true);
     if (deck) {
       void deck.offsetWidth;
       deck.style.transition = "";
@@ -114,10 +117,7 @@ function bind() {
     const noteMore = event.target.closest("[data-note-more]");
     if (noteMore) {
       const note = noteMore.closest("#note");
-      if (note) {
-        note.classList.toggle("is-expanded");
-        syncNoteExpand(note);
-      }
+      if (note) toggleNoteExpand(note);
       return;
     }
     const go = event.target.closest("[data-go]");

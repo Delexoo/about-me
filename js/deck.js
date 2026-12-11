@@ -1,8 +1,8 @@
 // Delexo deck: card markup, deck placement, auto-advance and project slides.
-function slideMarkup(project, i, clone) {
+function slideMarkup(project, i, clone, slot) {
   const eager = !clone && i === 0;
   return `
-    <button type="button" class="card${clone ? " is-clone" : ""}" data-card="${i}"${clone ? ' data-clone="1"' : ""} style="--wash: ${project.wash}">
+    <button type="button" class="card${clone ? " is-clone" : ""}" data-card="${i}" data-slot="${slot}"${clone ? ' data-clone="1"' : ""} style="--wash: ${project.wash}">
       <div class="wash"></div>
       <div class="panel-body">
         <div class="browser">
@@ -50,6 +50,7 @@ function placeDeck(wrapDirection, forceSnap) {
   if (view === "project") {
     // Full-view cards stack and fill the panel; stepping slides one whole panel
     // out and the next in (see slideProject). No home-style rail here.
+    deck.classList.remove("is-stepping");
     deck.style.gap = "0px";
     deck.style.transform = "none";
     deck.style.transition = "none";
@@ -100,13 +101,18 @@ function placeDeck(wrapDirection, forceSnap) {
   // none there, and easing to the active slot reads as a frantic hunt.
   const leavingProject = document.body.classList.contains("is-closing");
   const snap = !!forceSnap || leavingProject || (!wrapDirection && (!browsing || !deckReady || morphing));
-  if (snap) deck.style.transition = "none";
-  else deck.style.transition = "";
+  if (snap) {
+    deck.classList.remove("is-stepping");
+    deck.style.transition = "none";
+  } else {
+    deck.style.transition = "";
+    deck.classList.add("is-stepping");
+  }
   deck.style.gap = `${gap}px`;
   shift(center - slot * step);
   if (snap) {
     void deck.offsetWidth;
-    deck.style.transition = morphing ? "none" : "";
+    deck.style.transition = "";
     deckReady = true;
   }
   // Lock input until the rail finishes easing — wraps and normal steps alike.
@@ -128,6 +134,7 @@ function placeDeck(wrapDirection, forceSnap) {
     wrapBusy = false;
     sliding = false;
     wrapQueue = 0;
+    deck.classList.remove("is-stepping");
     if (wrapDirection) placeDeck(0, true);
   };
   if (!motionOk) {
@@ -146,7 +153,7 @@ function placeDeck(wrapDirection, forceSnap) {
   }, 760);
 }
 
-function paintPanel(wrapDirection) {
+function paintPanel(wrapDirection, forceSnap) {
   const panel = document.getElementById("panel");
   panel.removeAttribute("role");
   panel.removeAttribute("aria-label");
@@ -155,19 +162,20 @@ function paintPanel(wrapDirection) {
     const last = projects.length - 1;
     const secondLast = (last - 1 + projects.length) % projects.length;
     const second = projects.length > 1 ? 1 : 0;
+    let slot = 0;
     const markup = [
-      slideMarkup(projects[secondLast], secondLast, true),
-      slideMarkup(projects[last], last, true),
-      ...projects.map((project, i) => slideMarkup(project, i)),
-      slideMarkup(projects[0], 0, true),
-      slideMarkup(projects[second], second, true),
+      slideMarkup(projects[secondLast], secondLast, true, slot++),
+      slideMarkup(projects[last], last, true, slot++),
+      ...projects.map((project, i) => slideMarkup(project, i, false, slot++)),
+      slideMarkup(projects[0], 0, true, slot++),
+      slideMarkup(projects[second], second, true, slot++),
     ].join("");
     panel.innerHTML = `<div class="deck" id="deck">${markup}</div>`;
     panel.querySelectorAll("img").forEach((img) => {
       img.addEventListener("error", () => img.closest(".card").classList.add("no-shot"));
     });
   }
-  placeDeck(wrapDirection || 0);
+  placeDeck(wrapDirection || 0, !!forceSnap);
 }
 
 let autoTimer = 0;
