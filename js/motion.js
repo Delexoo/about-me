@@ -475,6 +475,8 @@ function revealProjectChrome() {
     clearProjectChrome();
     return;
   }
+  const note = document.getElementById("note");
+  if (note && !note.hidden) syncNoteExpand(note);
   if (!motionOk) {
     clearProjectChrome();
     return;
@@ -512,23 +514,25 @@ function runFlip(panel, first, firsts, neighborEls) {
   panel.getAnimations().forEach((anim) => anim.cancel());
   card.getAnimations().forEach((anim) => anim.cancel());
   document.body.classList.add("is-flipping");
+  runNeighborsOut(card, firsts, first, neighborEls);
   panel.style.transformOrigin = "center";
   panel.style.willChange = "transform";
-  // Pin the start pose before the first painted frame so the panel never flashes
-  // at full project size, then ease up in scale like the old expand.
-  const from = `translate(${tx}px, ${ty}px) scale(${scale})`;
-  const to = "translate(0px, 0px) scale(1)";
-  panel.style.transform = from;
-  void panel.offsetWidth;
+  panel.style.transform = "";
+  const from = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+  const to = "translate3d(0px, 0px, 0) scale(1)";
   const anim = panel.animate(
     [{ transform: from }, { transform: to }],
-    { duration: MORPH_MS, easing: MORPH_EASE }
+    { duration: MORPH_MS, easing: MORPH_EASE, fill: "forwards" }
   );
-  runNeighborsOut(card, firsts, first, neighborEls);
+  let cleared = false;
   const clear = () => {
+    if (cleared) return;
+    cleared = true;
     panel.style.transform = "";
     panel.style.transformOrigin = "";
     panel.style.willChange = "";
+    anim.cancel();
+    void panel.offsetWidth;
     document.body.classList.remove("is-flipping", "is-dots-exit", "is-dots-ready");
     if (view === "project") {
       placeDeck(0);
@@ -604,12 +608,18 @@ function runNeighborsOut(panelCard, firsts, first, neighborEls) {
       : (above ? -home.height - reserve : window.innerHeight + reserve) - home.top;
     const anim = card.animate(
       [
-        { transform: "translate(0px, 0px)", opacity: 1 },
-        { transform: `translate(${exitX}px, ${exitY}px)`, opacity: 1 },
+        { transform: "translate3d(0px, 0px, 0)", opacity: 1 },
+        { transform: `translate3d(${exitX}px, ${exitY}px, 0)`, opacity: 1 },
       ],
-      { duration: MORPH_MS, easing: MORPH_EASE }
+      { duration: MORPH_MS, easing: MORPH_EASE, fill: "forwards" }
     );
-    const settleCard = () => clearNeighborPin(card, deck, anchor);
+    let settled = false;
+    const settleCard = () => {
+      if (settled) return;
+      settled = true;
+      anim.cancel();
+      clearNeighborPin(card, deck, anchor);
+    };
     anim.onfinish = settleCard;
     anim.oncancel = settleCard;
   });
@@ -758,16 +768,23 @@ function runShrink(panel, first) {
   if (Math.abs(tx) < 1 && Math.abs(ty) < 1 && Math.abs(scale - 1) < 0.005) return null;
   panel.getAnimations().forEach((anim) => anim.cancel());
   panel.style.transformOrigin = "center";
+  panel.style.willChange = "transform";
   document.body.classList.add("is-closing");
   const anim = panel.animate(
     [
-      { transform: `translate(${tx}px, ${ty}px) scale(${scale})` },
-      { transform: "translate(0px, 0px) scale(1)" },
+      { transform: `translate3d(${tx}px, ${ty}px, 0) scale(${scale})` },
+      { transform: "translate3d(0px, 0px, 0) scale(1)" },
     ],
-    { duration: MORPH_MS, easing: MORPH_EASE }
+    { duration: MORPH_MS, easing: MORPH_EASE, fill: "forwards" }
   );
+  let cleared = false;
   const clear = () => {
+    if (cleared) return;
+    cleared = true;
     panel.style.transformOrigin = "";
+    panel.style.willChange = "";
+    anim.cancel();
+    void panel.offsetWidth;
     document.body.classList.remove("is-closing");
     settleHomeDeckAfterClose();
   };

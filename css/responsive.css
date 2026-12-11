@@ -461,6 +461,7 @@
     aspect-ratio: 1;
     margin-left: auto;
     margin-right: auto;
+    transition: none;
   }
 
   .portrait { display: none; }

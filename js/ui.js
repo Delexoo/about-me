@@ -310,7 +310,7 @@ function toggleNoteExpand(note) {
   body.style.overflow = "hidden";
   body.style.height = `${startHeight}px`;
   void body.offsetHeight;
-  body.style.transition = "height 520ms cubic-bezier(0.22, 1, 0.36, 1)";
+  body.style.transition = "height 680ms cubic-bezier(0.22, 1, 0.36, 1)";
   body.style.height = `${endHeight}px`;
   let done = false;
   const finish = () => {
@@ -327,7 +327,7 @@ function toggleNoteExpand(note) {
   const onEnd = (e) => {
     if (e.target === body && e.propertyName === "height") finish();
   };
-  const timer = window.setTimeout(finish, 600);
+  const timer = window.setTimeout(finish, 760);
   body.addEventListener("transitionend", onEnd);
   noteExpandCleanup = () => {
     done = true;
@@ -391,6 +391,7 @@ function paintNote() {
     return;
   }
   note.classList.remove("show");
+  if (document.body.classList.contains("is-flipping")) return;
   void note.offsetWidth;
   note.classList.add("show");
   // Measure after the project chrome reveal so clamp width is final.
