@@ -84,12 +84,12 @@ function openAboutCluster(anchorTop) {
   openClusterTransition(anchorTop);
 }
 
-const MOBILE_SOCIALS_LINKS_DELAY_MS = 160;
-const MOBILE_SOCIALS_ROW_OUT_MS = 260;
-const MOBILE_DECK_PANEL_MS = 260;
-const MOBILE_DECK_DOT_MS = 200;
-const MOBILE_DECK_DOT_STAGGER_MS = 25;
-const MOBILE_PROFILE_PORTRAIT_MS = 240;
+const MOBILE_SOCIALS_LINKS_DELAY_MS = 240;
+const MOBILE_SOCIALS_ROW_OUT_MS = 380;
+const MOBILE_DECK_PANEL_MS = 380;
+const MOBILE_DECK_DOT_MS = 300;
+const MOBILE_DECK_DOT_STAGGER_MS = 40;
+const MOBILE_PROFILE_PORTRAIT_MS = 340;
 
 function mobileDeckChaptersMs(dotCount) {
   if (dotCount < 1) return 0;
