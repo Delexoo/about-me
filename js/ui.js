@@ -35,18 +35,47 @@ function paintIdentity() {
 }
 
 
+function interactionSlug(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "item";
+}
+
+function trackInteraction(slug, category, label) {
+  if (!slug || !category || !label) return;
+  try {
+    fetch(`${profileLocationsApi.url}/rest/v1/rpc/track_interaction`, {
+      method: "POST",
+      keepalive: true,
+      cache: "no-store",
+      headers: {
+        apikey: profileLocationsApi.key,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        p_slug: slug,
+        p_category: category,
+        p_label: label,
+      }),
+    }).catch(() => {});
+  } catch (err) { /* ignore */ }
+}
+
 function socialLinks() {
   return socials.map((item) => {
     const label = item[lang];
+    const enLabel = item.en || label;
+    const track = ` data-track-cat="links" data-track-slug="links:${esc(interactionSlug(enLabel))}" data-track-label="${esc(enLabel)}"`;
     const graphic = item.src
       ? `<img src="${item.src}" alt="" draggable="false" data-drop="self" />`
       : icon(item.icon);
     if (item.share) {
-      return `<button type="button" class="icon-btn" data-share="1" aria-haspopup="dialog" aria-controls="share-modal" aria-label="${esc(label)}">${graphic}${tip(label)}</button>`;
+      return `<button type="button" class="icon-btn" data-share="1"${track} aria-haspopup="dialog" aria-controls="share-modal" aria-label="${esc(label)}">${graphic}${tip(label)}</button>`;
     }
     const external = item.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
     const dl = item.download ? ` download="${esc(item.download)}"` : "";
-    return `<a class="icon-btn" href="${esc(item.href)}"${external}${dl} aria-label="${esc(label)}">${graphic}${tip(label)}</a>`;
+    return `<a class="icon-btn" href="${esc(item.href)}"${external}${dl}${track} aria-label="${esc(label)}">${graphic}${tip(label)}</a>`;
   }).join("");
 }
 
@@ -80,16 +109,17 @@ function paintActions() {
     if (key === actionKey) return;
     actionKey = key;
     const project = projects[index];
+    const pSlug = interactionSlug(project.name);
     const repo = project.repo
-      ? `<a class="icon-btn" href="${esc(project.repo)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${githubMark}${tip("GitHub")}</a>`
+      ? `<a class="icon-btn" href="${esc(project.repo)}" target="_blank" rel="noopener noreferrer" data-track-cat="project" data-track-slug="project:${esc(pSlug)}:github" data-track-label="${esc(project.name)} · GitHub" aria-label="GitHub">${githubMark}${tip("GitHub")}</a>`
       : "";
     const youtube = project.youtube
-      ? `<a class="icon-btn" href="${esc(project.youtube)}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">${youtubeMark}${tip("YouTube")}</a>`
+      ? `<a class="icon-btn" href="${esc(project.youtube)}" target="_blank" rel="noopener noreferrer" data-track-cat="project" data-track-slug="project:${esc(pSlug)}:youtube" data-track-label="${esc(project.name)} · YouTube" aria-label="YouTube">${youtubeMark}${tip("YouTube")}</a>`
       : "";
     actions.className = booted && motionOk ? "actions fresh" : "actions";
     actions.innerHTML = `
       <button type="button" class="icon-btn" data-go="home" aria-label="${esc(t.back)}">${icon("back")}${tip(t.back)}</button>
-      <a class="icon-btn" href="${esc(project.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.open)}">${icon("external")}${tip(t.open)}</a>
+      <a class="icon-btn" href="${esc(project.href)}" target="_blank" rel="noopener noreferrer" data-track-cat="project" data-track-slug="project:${esc(pSlug)}:website" data-track-label="${esc(project.name)} · Website" aria-label="${esc(t.open)}">${icon("external")}${tip(t.open)}</a>
       ${repo}
       ${youtube}
     `;
@@ -104,7 +134,7 @@ function paintActions() {
     actions.innerHTML = `
       <button type="button" class="icon-btn" data-go="profile" aria-label="${esc(t.profile)}">${icon("person")}${tip(t.profile)}</button>
       <button type="button" class="icon-btn" data-go="socials" aria-label="${esc(t.socials)}">${icon("link")}${tip(t.socials)}</button>
-      <a class="icon-btn" href="${esc(stripeHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.support)}">${icon("support")}${tip(t.support)}</a>
+      <a class="icon-btn" href="${esc(stripeHref)}" target="_blank" rel="noopener noreferrer" data-track-cat="support" data-track-slug="support:support" data-track-label="Support" aria-label="${esc(t.support)}">${icon("support")}${tip(t.support)}</a>
     `;
   }
   const profileBtn = actions.querySelector("[data-go='profile']");
@@ -412,7 +442,8 @@ function projectsHtml() {
     const identity = locale.sub || locale.note || "";
     const tint = project.tint || "#ececec";
     const icon = project.icon || project.image;
-    return `<li><a class="app-row" href="${esc(project.href)}" target="_blank" rel="noopener noreferrer"><span class="app-row__icon" style="background:${esc(tint)}"><img src="${esc(icon)}" alt="" width="44" height="44" draggable="false" loading="lazy" decoding="async" /></span><span class="app-row__copy"><span class="app-row__name">${esc(project.name)}</span>${identity ? `<span class="app-row__id">${esc(identity)}</span>` : ""}</span></a></li>`;
+    const pSlug = interactionSlug(project.name);
+    return `<li><a class="app-row" href="${esc(project.href)}" target="_blank" rel="noopener noreferrer" data-track-cat="projects_dropdown" data-track-slug="projects-dropdown:${esc(pSlug)}" data-track-label="${esc(project.name)}"><span class="app-row__icon" style="background:${esc(tint)}"><img src="${esc(icon)}" alt="" width="44" height="44" draggable="false" loading="lazy" decoding="async" /></span><span class="app-row__copy"><span class="app-row__name">${esc(project.name)}</span>${identity ? `<span class="app-row__id">${esc(identity)}</span>` : ""}</span></a></li>`;
   }).join("")}</ul>`;
 }
 

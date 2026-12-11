@@ -122,6 +122,10 @@ function bind() {
         return;
       }
     }
+    const tracked = event.target.closest("[data-track-slug]");
+    if (tracked) {
+      trackInteraction(tracked.dataset.trackSlug, tracked.dataset.trackCat, tracked.dataset.trackLabel);
+    }
     const langBtn = event.target.closest("[data-lang]");
     if (langBtn) {
       setLang(langBtn.dataset.lang);
