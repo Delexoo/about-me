@@ -41,8 +41,8 @@ function socialLinks() {
     const graphic = item.src
       ? `<img src="${item.src}" alt="" draggable="false" data-drop="self" />`
       : icon(item.icon);
-    if (item.discord) {
-      return `<button type="button" class="icon-btn" data-discord="1" aria-haspopup="dialog" aria-controls="discord-modal" aria-label="${esc(label)}">${graphic}${tip(label)}</button>`;
+    if (item.share) {
+      return `<button type="button" class="icon-btn" data-share="1" aria-haspopup="dialog" aria-controls="share-modal" aria-label="${esc(label)}">${graphic}${tip(label)}</button>`;
     }
     const external = item.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
     const dl = item.download ? ` download="${esc(item.download)}"` : "";

@@ -177,10 +177,10 @@ const socials = [
   { href: "tel:+14013000957", en: "Phone", es: "Teléfono", src: "assets/socials/iphone.jpg" },
   { href: "https://github.com/Delexoo", en: "GitHub", es: "GitHub", src: "assets/socials/github.webp" },
   { href: "https://t.me/delexxo", en: "Telegram", es: "Telegram", src: "assets/socials/telegram.svg" },
-  { discord: true, en: "Discord", es: "Discord", src: "assets/socials/discord.webp" },
   { href: "https://open.spotify.com/user/31bkbmqthacfrfchjncyj2kpvase", en: "Spotify", es: "Spotify", src: "assets/socials/spotify.webp" },
   { href: "https://namemc.com/Delexo", en: "NameMC", es: "NameMC", src: "assets/socials/namemc.webp?v=3" },
   { href: "https://gdbrowser.com/u/vans", en: "GDBrowser", es: "GDBrowser", src: "assets/socials/gdbrowser.webp?v=4" },
+  { share: true, en: "Share", es: "Compartir", icon: "share" },
   { href: "delexo.vcf", download: "delexo.vcf", en: "Save contact", es: "Guardar contacto", icon: "contact" },
 ];
 
@@ -192,6 +192,7 @@ const glyphs = {
   contact: '<circle cx="9.5" cy="8" r="3.1"/><path d="M3.5 19.1c1.15-2.65 3.1-4.05 6-4.05s4.85 1.4 6 4.05"/><path d="M18 8v6M15 11h6"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   support: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  share: '<path d="M12 3.5v11.5"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M5.5 12.5V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-5.5"/>',
   back: '<path d="M15 6.5 8.5 12 15 17.5"/><path d="M9 12h9"/>',
   external: '<path d="M14 6h4.2V10.2"/><path d="M18 6.2 10.2 14"/><path d="M16 13.4V18a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 5 18V9.5A1.5 1.5 0 0 1 6.5 8H11"/>',
 };

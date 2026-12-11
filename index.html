@@ -12,8 +12,16 @@
   <meta property="og:url" content="https://delexo.store/" />
   <meta property="og:title" content="delexo" />
   <meta property="og:description" content="Just a simple portfolio." />
-  <meta property="og:image" content="https://delexo.store/assets/D.png" />
+  <meta property="og:site_name" content="delexo" />
+  <meta property="og:image" content="https://delexo.store/assets/icon-512.png" />
+  <meta property="og:image:secure_url" content="https://delexo.store/assets/icon-512.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="delexo" />
+  <link rel="canonical" href="https://delexo.store/" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://delexo.store/assets/icon-512.png" />
   <meta name="twitter:title" content="delexo" />
   <meta name="twitter:description" content="Just a simple portfolio." />
   <meta name="theme-color" content="#f3f3f4" />
@@ -29,6 +37,7 @@
   <link rel="stylesheet" href="css/deck.css?v=91" />
   <link rel="stylesheet" href="css/responsive.css?v=113" />
   <link rel="stylesheet" href="css/discord.css?v=63" />
+  <link rel="stylesheet" href="css/share.css?v=1" />
   <link rel="stylesheet" href="css/motion.css?v=63" />
 </head>
 <body data-view="home">
@@ -109,14 +118,32 @@
     </div>
   </div>
 
-  <script src="js/copy.js?v=84"></script>
-  <script src="js/data.js?v=110"></script>
+  <div class="share-modal" id="share-modal" hidden>
+    <button class="share-modal__backdrop" type="button" data-share-close tabindex="-1" aria-label="Close"></button>
+    <div class="share-modal__panel" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <button class="share-modal__close" type="button" id="share-close" data-share-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h2 class="share-modal__title" id="share-title">Share delexo</h2>
+      <div class="share-modal__qr" id="share-qr" role="img" aria-label="QR code for delexo.store"></div>
+      <p class="share-modal__link"><a id="share-link" href="https://delexo.store/" target="_blank" rel="noopener noreferrer">delexo.store</a></p>
+      <div class="share-modal__actions">
+        <button class="share-modal__btn" type="button" id="share-copy">Copy link</button>
+        <button class="share-modal__btn share-modal__btn--primary" type="button" id="share-native" hidden>Share</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/copy.js?v=85"></script>
+  <script src="js/data.js?v=111"></script>
   <script src="js/core.js?v=76"></script>
-  <script src="js/ui.js?v=120"></script>
-  <script src="js/deck.js?v=76"></script>
+  <script src="js/ui.js?v=121"></script>
+  <script src="js/vendor/qrcode-generator.js?v=1"></script>
+  <script src="js/share.js?v=1"></script>
+  <script src="js/deck.js?v=77"></script>
   <script src="js/motion.js?v=137"></script>
-  <script src="js/navigation.js?v=115"></script>
-  <script src="js/events.js?v=78"></script>
+  <script src="js/navigation.js?v=116"></script>
+  <script src="js/events.js?v=79"></script>
   <script src="js/main.js?v=67"></script>
 </body>
 </html>

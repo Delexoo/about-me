@@ -43,6 +43,10 @@ const copy = {
     discordRequest: "<strong>delexo</strong> sent you a friend request.",
     discordAccept: "Accept",
     discordIgnore: "Ignore",
+    shareTitle: "Share delexo",
+    shareCopy: "Copy link",
+    shareCopied: "Link copied",
+    shareNative: "Share",
   },
   es: {
     language: "Idioma",
@@ -87,6 +91,10 @@ const copy = {
     discordRequest: "<strong>delexo</strong> te envió una solicitud de amistad.",
     discordAccept: "Aceptar",
     discordIgnore: "Ignorar",
+    shareTitle: "Compartir delexo",
+    shareCopy: "Copiar enlace",
+    shareCopied: "Enlace copiado",
+    shareNative: "Compartir",
   },
 };
 

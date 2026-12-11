@@ -49,6 +49,7 @@ function paint() {
   paintPanel(0, true);
   paintDots();
   paintDiscord();
+  paintShare();
   if (!clusterHold) placeCluster();
 }
 

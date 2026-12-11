@@ -12,7 +12,7 @@ function bind() {
 
   window.addEventListener("wheel", (event) => {
     const browsing = view === "home" || view === "socials" || view === "project";
-    if (!browsing || event.ctrlKey || discordOpen) return;
+    if (!browsing || event.ctrlKey || discordOpen || shareOpen) return;
     const onCard = event.target.closest && event.target.closest("#panel, .dots, .col-right");
     if (!onCard) return;
     event.preventDefault();
@@ -154,6 +154,22 @@ function bind() {
       setDiscordOpen(true);
       return;
     }
+    if (event.target.closest("[data-share]")) {
+      setShareOpen(true);
+      return;
+    }
+    if (event.target.closest("[data-share-close]")) {
+      setShareOpen(false);
+      return;
+    }
+    if (event.target.closest("#share-copy")) {
+      copyShareLink();
+      return;
+    }
+    if (event.target.closest("#share-native")) {
+      shareNative();
+      return;
+    }
     const dot = event.target.closest("[data-dot]");
     if (dot && (view === "home" || view === "socials" || view === "project")) {
       setIndex(Number(dot.dataset.dot), { force: true });
@@ -169,6 +185,10 @@ function bind() {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      if (shareOpen) {
+        setShareOpen(false);
+        return;
+      }
       if (discordOpen) {
         setDiscordOpen(false);
         return;

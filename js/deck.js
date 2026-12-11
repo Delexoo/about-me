@@ -206,7 +206,7 @@ function scheduleAuto() {
     progressAnim.cancel();
     progressAnim = null;
   }
-  if (!motionOk || autoHold || discordOpen || view !== "home") return;
+  if (!motionOk || autoHold || discordOpen || shareOpen || view !== "home") return;
   // Wait out the deck rail settle before arming auto-advance.
   fillTimer = window.setTimeout(() => {
     if (!autoHold && !sliding && !wrapBusy) armAuto();
@@ -214,7 +214,7 @@ function scheduleAuto() {
 }
 
 function armAuto() {
-  if (!motionOk || autoHold || discordOpen || view !== "home") return;
+  if (!motionOk || autoHold || discordOpen || shareOpen || view !== "home") return;
   const el = document.getElementById("dots");
   const fill = el && el.querySelector(".dot.is-on .pip-fill");
   if (!fill) return;
@@ -226,7 +226,7 @@ function armAuto() {
   progressAnim = fill.animate(frames, { duration: AUTO_MS, easing: "linear", fill: "forwards" });
   progressAnim.onfinish = () => {
     progressAnim = null;
-    if (autoHold || discordOpen || view !== "home") return;
+    if (autoHold || discordOpen || shareOpen || view !== "home") return;
     stepProjects(1);
   };
 }

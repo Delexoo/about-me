@@ -1,0 +1,152 @@
+/* Delexo share: the QR and link window opened from Links. */
+.share-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.share-modal[hidden] { display: none; }
+
+.share-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.share-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(20, 20, 22, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.share-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(340px, calc(100% - 32px));
+  padding: 26px 24px 22px;
+  border-radius: 26px;
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
+  text-align: center;
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.4s var(--ease);
+}
+
+.share-modal.is-open .share-modal__panel { transform: none; }
+
+.share-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(20, 20, 20, 0.06);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.share-modal__close:hover,
+.share-modal__close:focus-visible {
+  background: rgba(20, 20, 20, 0.12);
+}
+
+.share-modal__title {
+  margin: 4px 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.share-modal__qr {
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 14px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.07);
+}
+
+.share-modal__qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.share-modal__link {
+  margin: 0 0 18px;
+  font-size: 13px;
+}
+
+.share-modal__link a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.22);
+}
+
+.share-modal__actions {
+  display: grid;
+  gap: 8px;
+}
+
+.share-modal__btn {
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.06);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.share-modal__btn:hover,
+.share-modal__btn:focus-visible {
+  background: rgba(20, 20, 20, 0.11);
+}
+
+.share-modal__btn:active { transform: scale(0.98); }
+
+.share-modal__btn--primary,
+.share-modal__btn--primary:hover,
+.share-modal__btn--primary:focus-visible {
+  background: var(--ink);
+  color: #fff;
+}
+
+.share-modal__btn--primary:hover,
+.share-modal__btn--primary:focus-visible {
+  background: #000;
+}
+
+html.share-open,
+html.share-open body { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .share-modal,
+  .share-modal__panel,
+  .share-modal__btn { transition: none; }
+}
