@@ -172,6 +172,29 @@ const profileViewsEndpoint = {
   get: "https://abacus.jasoncameron.dev/get/delexo/profile-views",
 };
 
+const profileViewCities = [
+  { slug: "san-marcos-ca", label: "San Marcos, CA" },
+  { slug: "san-diego-ca", label: "San Diego, CA" },
+  { slug: "los-angeles-ca", label: "Los Angeles, CA" },
+  { slug: "san-francisco-ca", label: "San Francisco, CA" },
+  { slug: "new-york-ny", label: "New York, NY" },
+  { slug: "chicago-il", label: "Chicago, IL" },
+  { slug: "houston-tx", label: "Houston, TX" },
+  { slug: "dallas-tx", label: "Dallas, TX" },
+  { slug: "austin-tx", label: "Austin, TX" },
+  { slug: "phoenix-az", label: "Phoenix, AZ" },
+  { slug: "seattle-wa", label: "Seattle, WA" },
+  { slug: "miami-fl", label: "Miami, FL" },
+  { slug: "atlanta-ga", label: "Atlanta, GA" },
+  { slug: "boston-ma", label: "Boston, MA" },
+  { slug: "las-vegas-nv", label: "Las Vegas, NV" },
+  { slug: "tijuana-bc", label: "Tijuana, BC" },
+  { slug: "mexico-city-cm", label: "Mexico City, CM" },
+  { slug: "toronto-on", label: "Toronto, ON" },
+  { slug: "london-gb", label: "London, GB" },
+  { slug: "tokyo-jp", label: "Tokyo, JP" },
+];
+
 function profileViewCityEndpoint(slug, hit) {
   return `https://abacus.jasoncameron.dev/${hit ? "hit" : "get"}/delexo/profile-views-city-${slug}`;
 }

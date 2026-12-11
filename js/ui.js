@@ -680,11 +680,15 @@ async function loadProfileViewLocations() {
   if (cached && !profileViewLocationCounts) {
     profileViewLocationCounts = cached;
   }
-  const slugs = Object.keys(profileViewLocationCounts || {});
-  if (!slugs.length) {
-    if (profileViewsOpen) renderProfileViewsChart();
-    return profileViewLocationCounts || {};
-  }
+  const known = {};
+  profileViewCities.forEach((item) => {
+    known[item.slug] = item.label;
+  });
+  Object.keys(profileViewLocationCounts || {}).forEach((slug) => {
+    const entry = profileViewLocationCounts[slug];
+    if (entry && entry.label) known[slug] = entry.label;
+  });
+  const slugs = Object.keys(known);
   profileViewLocationsLoading = true;
   if (profileViewsOpen) renderProfileViewsChart();
   profileViewLocationsPromise = (async () => {
@@ -701,8 +705,8 @@ async function loadProfileViewLocations() {
     results.forEach((entry) => {
       if (entry.status !== "fulfilled") return;
       const [slug, val] = entry.value;
-      if (val != null && next[slug]) {
-        next[slug] = { label: next[slug].label, count: val };
+      if (val != null && val > 0) {
+        next[slug] = { label: known[slug], count: val };
       }
     });
     profileViewLocationCounts = next;
