@@ -654,30 +654,39 @@ function slugifyLocation(label) {
     .replace(/^-|-$/g, "");
 }
 
-async function detectVisitorLocation() {
+function parseGeoLocation(data) {
+  if (!data || data.success === false || data.error) return null;
+  const city = String(data.city || "").trim();
+  const region = String(data.region_code || "").trim().toUpperCase();
+  const country = String(data.country_code || "").trim().toUpperCase();
+  const state = /^[A-Z]{2}$/.test(region) ? region : (/^[A-Z]{2}$/.test(country) ? country : "");
+  if (!city || !state) return null;
+  const label = `${city}, ${state}`;
+  const slug = slugifyLocation(label);
+  return slug ? { slug, label } : null;
+}
+
+async function fetchGeoJson(url, timeoutMs) {
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const timer = controller ? window.setTimeout(() => controller.abort(), 3500) : 0;
+  const timer = controller ? window.setTimeout(() => controller.abort(), timeoutMs) : 0;
   try {
-    const res = await fetch("https://ipwho.is/", {
+    const res = await fetch(url, {
       cache: "no-store",
       signal: controller ? controller.signal : undefined,
     });
     if (timer) window.clearTimeout(timer);
-    if (!res.ok) throw new Error(`geo ${res.status}`);
-    const data = await res.json();
-    if (!data || data.success === false) return null;
-    const city = String(data.city || "").trim();
-    const region = String(data.region_code || "").trim().toUpperCase();
-    const country = String(data.country_code || "").trim().toUpperCase();
-    const state = /^[A-Z]{2}$/.test(region) ? region : (/^[A-Z]{2}$/.test(country) ? country : "");
-    if (!city || !state) return null;
-    const label = `${city}, ${state}`;
-    const slug = slugifyLocation(label);
-    return slug ? { slug, label } : null;
+    if (!res.ok) return null;
+    return await res.json();
   } catch (err) {
     if (timer) window.clearTimeout(timer);
     return null;
   }
+}
+
+async function detectVisitorLocation() {
+  const primary = parseGeoLocation(await fetchGeoJson("https://ipwho.is/", 3500));
+  if (primary) return primary;
+  return parseGeoLocation(await fetchGeoJson("https://ipapi.co/json/", 3500));
 }
 
 async function trackProfileViewLocation(shouldHit) {
@@ -694,15 +703,12 @@ async function trackProfileViewLocation(shouldHit) {
       },
       body: JSON.stringify({ p_slug: loc.slug, p_label: loc.label }),
     });
+    if (!res.ok) return;
+    const val = Number(await res.json());
     const counts = Object.assign({}, readCachedLocationCounts() || {}, profileViewLocationCounts || {});
     const prev = (counts[loc.slug] && Number(counts[loc.slug].count)) || 0;
-    if (res.ok) {
-      const val = Number(await res.json());
-      counts[loc.slug] = { label: loc.label, count: Number.isFinite(val) ? val : prev + 1 };
-      try { sessionStorage.setItem("delexo-profile-city-hit", "1"); } catch (err) { /* ignore */ }
-    } else {
-      counts[loc.slug] = { label: loc.label, count: prev + 1 };
-    }
+    counts[loc.slug] = { label: loc.label, count: Number.isFinite(val) ? val : prev + 1 };
+    try { sessionStorage.setItem("delexo-profile-city-sb-hit", "1"); } catch (err) { /* ignore */ }
     profileViewLocationCounts = counts;
     writeCachedLocationCounts(counts);
     if (profileViewsOpen) renderProfileViewsChart();
@@ -715,8 +721,11 @@ async function loadProfileViewLocations() {
   if (cached && !profileViewLocationCounts) {
     profileViewLocationCounts = cached;
   }
-  profileViewLocationsLoading = true;
-  if (profileViewsOpen) renderProfileViewsChart();
+  const hasRows = profileViewLocationCounts && Object.keys(profileViewLocationCounts).length > 0;
+  if (!hasRows) {
+    profileViewLocationsLoading = true;
+    if (profileViewsOpen) renderProfileViewsChart();
+  }
   profileViewLocationsPromise = (async () => {
     try {
       const res = await fetch(
@@ -824,7 +833,7 @@ function trackProfileViews() {
   let shouldHitLoc = true;
   try {
     shouldHit = sessionStorage.getItem("delexo-profile-hit") !== "1";
-    shouldHitLoc = sessionStorage.getItem("delexo-profile-city-hit") !== "1";
+    shouldHitLoc = sessionStorage.getItem("delexo-profile-city-sb-hit") !== "1";
   } catch (err) { /* ignore */ }
   profileViewsPromise = (async () => {
     try {
