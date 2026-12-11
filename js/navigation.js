@@ -204,6 +204,7 @@ function goTo(next) {
       ? Math.max(hadAbout ? CLUSTER_SWAP_ABOUT_OUT_MS : 0, portrait ? MOBILE_PROFILE_PORTRAIT_MS : 0)
       : 0;
     if (portrait && motionOk) {
+      portrait.style.transition = "none";
       portrait.animate(
         [
           { opacity: 1, transform: "translateY(0px) scale(1)" },
@@ -214,16 +215,17 @@ function goTo(next) {
     }
     window.setTimeout(() => {
       if (exitToken !== aboutExitToken) return;
-      if (portrait) {
-        portrait.getAnimations().forEach((anim) => anim.cancel());
-        portrait.style.transform = "";
-        portrait.style.opacity = "";
-      }
       document.body.classList.remove("is-about-exit");
       view = "socials";
       holdMobilePanelOffscreen();
       document.body.classList.add("is-socials-await");
       paint();
+      if (portrait) {
+        portrait.getAnimations().forEach((anim) => anim.cancel());
+        portrait.style.transform = "";
+        portrait.style.opacity = "";
+        portrait.style.transition = "";
+      }
       mobileSocialsRevealTimer = window.setTimeout(() => {
         if (exitToken !== aboutExitToken || view !== "socials") return;
         revealMobileSocialRow();
