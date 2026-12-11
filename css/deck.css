@@ -158,14 +158,6 @@ body[data-view="project"] .deck {
   container-type: inline-size;
 }
 
-body[data-view="home"] .card.is-on:hover,
-body[data-view="socials"] .card.is-on:hover {
-  translate: 0 -4px;
-}
-
-body[data-view="home"] .card.is-on:active,
-body[data-view="socials"] .card.is-on:active { scale: 0.985; }
-
 body[data-view="project"] .card {
   position: absolute;
   inset: 0;
@@ -388,25 +380,14 @@ body.is-flipping .browser img { transition: none; }
 
 .card-name {
   position: absolute;
-  left: 22px;
+  left: 26px;
   bottom: 22px;
   margin: 0;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(20, 20, 20, 0.06);
-  color: var(--ink);
-  font-size: 15px;
+  color: #fff;
+  font-size: 30px;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  white-space: nowrap;
-  max-width: calc(100% - 168px);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  pointer-events: none;
+  letter-spacing: -0.035em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.28);
   transition: opacity 0.3s var(--ease);
 }
 
@@ -415,9 +396,9 @@ body[data-view="project"] .card-tag { opacity: 0; }
 
 .card-tag {
   position: absolute;
-  right: 22px;
-  bottom: 22px;
-  padding: 9px 13px;
+  right: 24px;
+  bottom: 24px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: rgba(20, 20, 22, 0.24);
   backdrop-filter: blur(8px);
