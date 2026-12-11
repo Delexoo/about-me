@@ -48,8 +48,10 @@ function setShareOpen(next) {
   if (next) {
     paintShare();
     modal.hidden = false;
-    void modal.offsetWidth;
-    modal.classList.add("is-open");
+    window.requestAnimationFrame(() => {
+      if (!shareOpen) return;
+      modal.classList.add("is-open");
+    });
     document.documentElement.classList.add("share-open");
     document.getElementById("share-close").focus();
     return;
@@ -59,7 +61,7 @@ function setShareOpen(next) {
   shareCopied = false;
   window.setTimeout(() => {
     if (!shareOpen) modal.hidden = true;
-  }, 260);
+  }, 380);
 }
 
 async function copyShareLink() {
