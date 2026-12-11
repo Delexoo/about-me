@@ -531,7 +531,7 @@ async function refreshProfileViewsLive() {
 function startProfileViewsPolling() {
   stopProfileViewsPolling();
   if (!profileViewsOpen || !inAbout(view)) return;
-  profileViewsPollTimer = window.setInterval(refreshProfileViewsLive, 15000);
+  profileViewsPollTimer = window.setInterval(refreshProfileViewsLive, 5000);
 }
 
 function stopProfileMetaTicker() {
@@ -685,12 +685,19 @@ async function trackProfileViewLocation(shouldHit) {
   try {
     const loc = await detectVisitorLocation();
     if (!loc) return;
-    const res = await fetch(profileViewCityEndpoint(loc.slug, true), { cache: "no-store" });
+    const res = await fetch(`${profileLocationsApi.url}/rest/v1/rpc/increment_profile_view_location`, {
+      method: "POST",
+      cache: "no-store",
+      headers: {
+        apikey: profileLocationsApi.key,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ p_slug: loc.slug, p_label: loc.label }),
+    });
     const counts = Object.assign({}, readCachedLocationCounts() || {}, profileViewLocationCounts || {});
-    const prev = counts[loc.slug] && Number(counts[loc.slug].count) || 0;
+    const prev = (counts[loc.slug] && Number(counts[loc.slug].count)) || 0;
     if (res.ok) {
-      const data = await res.json();
-      const val = Number(data && data.value);
+      const val = Number(await res.json());
       counts[loc.slug] = { label: loc.label, count: Number.isFinite(val) ? val : prev + 1 };
       try { sessionStorage.setItem("delexo-profile-city-hit", "1"); } catch (err) { /* ignore */ }
     } else {
@@ -708,41 +715,38 @@ async function loadProfileViewLocations() {
   if (cached && !profileViewLocationCounts) {
     profileViewLocationCounts = cached;
   }
-  const known = {};
-  profileViewCities.forEach((item) => {
-    known[item.slug] = item.label;
-  });
-  Object.keys(profileViewLocationCounts || {}).forEach((slug) => {
-    const entry = profileViewLocationCounts[slug];
-    if (entry && entry.label) known[slug] = entry.label;
-  });
-  const slugs = Object.keys(known);
   profileViewLocationsLoading = true;
   if (profileViewsOpen) renderProfileViewsChart();
   profileViewLocationsPromise = (async () => {
-    const next = Object.assign({}, profileViewLocationCounts || {});
-    const results = await Promise.allSettled(
-      slugs.map(async (slug) => {
-        const res = await fetch(profileViewCityEndpoint(slug, false), { cache: "no-store" });
-        if (!res.ok) return [slug, null];
-        const data = await res.json();
-        const val = Number(data && data.value);
-        return [slug, Number.isFinite(val) ? val : null];
-      })
-    );
-    results.forEach((entry) => {
-      if (entry.status !== "fulfilled") return;
-      const [slug, val] = entry.value;
-      if (val != null && val > 0) {
-        next[slug] = { label: known[slug], count: val };
+    try {
+      const res = await fetch(
+        `${profileLocationsApi.url}/rest/v1/profile_view_locations?select=slug,label,views&order=views.desc`,
+        {
+          cache: "no-store",
+          headers: { apikey: profileLocationsApi.key },
+        }
+      );
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          const next = {};
+          rows.forEach((row) => {
+            const slug = row && String(row.slug || "").trim();
+            const label = row && String(row.label || "").trim();
+            const val = Number(row && row.views);
+            if (slug && label && Number.isFinite(val) && val > 0) {
+              next[slug] = { label, count: val };
+            }
+          });
+          profileViewLocationCounts = next;
+          writeCachedLocationCounts(next);
+        }
       }
-    });
-    profileViewLocationCounts = next;
-    writeCachedLocationCounts(next);
+    } catch (err) { /* ignore */ }
     profileViewLocationsLoading = false;
     profileViewLocationsPromise = null;
     if (profileViewsOpen) renderProfileViewsChart();
-    return next;
+    return profileViewLocationCounts || {};
   })();
   return profileViewLocationsPromise;
 }
