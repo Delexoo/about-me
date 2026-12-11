@@ -508,15 +508,43 @@ function paintProfileMeta() {
   }
 }
 
+let profileViewsPollTimer = 0;
+
+function stopProfileViewsPolling() {
+  window.clearInterval(profileViewsPollTimer);
+  profileViewsPollTimer = 0;
+}
+
+async function refreshProfileViewsLive() {
+  if (document.hidden || !profileViewsOpen || !inAbout(view)) return;
+  try {
+    const count = await fetchProfileViews(false);
+    if (count !== profileViewsCount) {
+      profileViewsCount = count;
+      writeCachedProfileViews(count);
+      paintProfileMeta();
+    }
+  } catch (err) { /* ignore */ }
+  loadProfileViewLocations();
+}
+
+function startProfileViewsPolling() {
+  stopProfileViewsPolling();
+  if (!profileViewsOpen || !inAbout(view)) return;
+  profileViewsPollTimer = window.setInterval(refreshProfileViewsLive, 15000);
+}
+
 function stopProfileMetaTicker() {
   window.clearInterval(profileMetaTimer);
   profileMetaTimer = 0;
+  stopProfileViewsPolling();
 }
 
 function startProfileMetaTicker() {
   stopProfileMetaTicker();
   paintProfileMeta();
   profileMetaTimer = window.setInterval(paintProfileMeta, 1000);
+  if (profileViewsOpen) startProfileViewsPolling();
 }
 
 function readCachedProfileUpdated() {
@@ -776,7 +804,12 @@ function renderProfileViewsChart() {
 function toggleProfileViewsChart() {
   profileViewsOpen = !profileViewsOpen;
   paintProfileMeta();
-  if (profileViewsOpen) loadProfileViewLocations();
+  if (profileViewsOpen) {
+    refreshProfileViewsLive();
+    startProfileViewsPolling();
+  } else {
+    stopProfileViewsPolling();
+  }
 }
 
 function trackProfileViews() {
