@@ -45,7 +45,8 @@ function socialLinks() {
       return `<button type="button" class="icon-btn" data-discord="1" aria-haspopup="dialog" aria-controls="discord-modal" aria-label="${esc(label)}">${graphic}${tip(label)}</button>`;
     }
     const external = item.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
-    return `<a class="icon-btn" href="${esc(item.href)}"${external} aria-label="${esc(label)}">${graphic}${tip(label)}</a>`;
+    const dl = item.download ? ` download="${esc(item.download)}"` : "";
+    return `<a class="icon-btn" href="${esc(item.href)}"${external}${dl} aria-label="${esc(label)}">${graphic}${tip(label)}</a>`;
   }).join("");
 }
 
