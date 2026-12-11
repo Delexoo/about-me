@@ -801,11 +801,64 @@ async function detectVisitorLocation() {
   return parseGeoLocation(await fetchGeoJson("https://ipapi.co/json/", 3500));
 }
 
+function classifySourceHost(host) {
+  const h = String(host || "").toLowerCase().replace(/^www\./, "");
+  if (!h || h === "delexo.store" || h === "delexoo.github.io") return null;
+  if (h.includes("discord")) return "Discord";
+  if (h === "github.com" || h.endsWith(".github.com")) return "GitHub";
+  if (h === "t.co" || h === "x.com" || h.endsWith(".x.com") || h.includes("twitter.com")) return "X / Twitter";
+  if (h.includes("instagram.com")) return "Instagram";
+  if (h.includes("tiktok.com")) return "TikTok";
+  if (h.includes("youtube.com") || h === "youtu.be") return "YouTube";
+  if (h === "t.me" || h.includes("telegram.")) return "Telegram";
+  if (h.includes("reddit.com") || h === "redd.it") return "Reddit";
+  if (h.includes("linkedin.com") || h === "lnkd.in") return "LinkedIn";
+  if (h.includes("facebook.com") || h === "fb.com" || h === "l.facebook.com") return "Facebook";
+  if (h.includes("threads.net")) return "Threads";
+  if (h.includes("spotify.com")) return "Spotify";
+  if (h.startsWith("google.") || h.includes(".google.")) return "Google Search";
+  if (h === "bing.com" || h.endsWith(".bing.com")) return "Bing Search";
+  if (h === "duckduckgo.com" || h.endsWith(".duckduckgo.com")) return "DuckDuckGo Search";
+  if (h.includes("yahoo.com")) return "Yahoo Search";
+  if (h === "search.brave.com") return "Brave Search";
+  if (h.includes("ecosia.org")) return "Ecosia Search";
+  return `Other (${h})`;
+}
+
+function detectVisitSource() {
+  const ref = (document.referrer || "").trim();
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utm = (params.get("utm_source") || params.get("ref") || params.get("source") || "").trim();
+    if (utm) {
+      const mapped = classifySourceHost(utm) || utm;
+      return { source: mapped.slice(0, 64), referrer: ref ? ref.slice(0, 300) : `param:${utm}`.slice(0, 300) };
+    }
+  } catch (err) { /* ignore */ }
+  if (ref) {
+    try {
+      const host = new URL(ref).hostname;
+      const mapped = classifySourceHost(host);
+      if (mapped) return { source: mapped.slice(0, 64), referrer: ref.slice(0, 300) };
+    } catch (err) { /* ignore */ }
+  }
+  const ua = navigator.userAgent || "";
+  if (/Discord/i.test(ua)) return { source: "Discord", referrer: null };
+  if (/Instagram/i.test(ua)) return { source: "Instagram", referrer: null };
+  if (/TikTok|Bytedance/i.test(ua)) return { source: "TikTok", referrer: null };
+  if (/Telegram/i.test(ua)) return { source: "Telegram", referrer: null };
+  if (/FBAN|FBAV|Messenger/i.test(ua)) return { source: "Facebook", referrer: null };
+  if (/LinkedInApp/i.test(ua)) return { source: "LinkedIn", referrer: null };
+  if (/Snapchat/i.test(ua)) return { source: "Snapchat", referrer: null };
+  return { source: "Direct / Typed URL", referrer: null };
+}
+
 async function trackProfileViewLocation(shouldHit) {
   if (!shouldHit) return;
   try {
     const loc = await detectVisitorLocation();
     if (!loc) return;
+    const visit = detectVisitSource();
     const res = await fetch(`${profileLocationsApi.url}/rest/v1/rpc/increment_profile_view_location`, {
       method: "POST",
       cache: "no-store",
@@ -813,7 +866,12 @@ async function trackProfileViewLocation(shouldHit) {
         apikey: profileLocationsApi.key,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ p_slug: loc.slug, p_label: loc.label }),
+      body: JSON.stringify({
+        p_slug: loc.slug,
+        p_label: loc.label,
+        p_source: visit.source,
+        p_referrer: visit.referrer,
+      }),
     });
     if (!res.ok) return;
     const val = Number(await res.json());
