@@ -2,8 +2,6 @@
 
 # delexo
 
-**Just a simple portfolio.**
-
 [**Live site → delexo.store**](https://delexo.store)
 
 ![Website](https://img.shields.io/badge/website-delexo.store-111111?style=flat-square&logo=googlechrome&logoColor=white)
