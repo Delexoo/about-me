@@ -1,10 +1,8 @@
 <div align="center">
 
-# delexo
+# [delexo](https://delexo.store)
 
 A minimal personal portfolio built with plain HTML, CSS, and JavaScript.
-
-[delexo.store](https://delexo.store)
 
 <sub>Just a simple portfolio.</sub>
 
