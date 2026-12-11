@@ -65,7 +65,7 @@ function goTo(next) {
   if (mobileEarly) cancelMobileDeckReveal();
   window.clearTimeout(mobileSocialsRevealTimer);
   mobileSocialsRevealTimer = 0;
-  document.body.classList.remove("is-booting", "is-deck-boot", "is-socials-await");
+  document.body.classList.remove("is-booting", "is-deck-boot", "is-socials-await", "is-home-reveal");
   if (next === "project") {
     wrapBusy = false;
     wrapQueue = 0;

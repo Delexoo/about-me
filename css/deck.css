@@ -468,11 +468,12 @@ body[data-view="project"] .dot.is-on .pip-fill {
 .is-booting h1,
 .is-booting .role,
 .is-booting .actions {
-  animation: rise 0.8s var(--ease) both;
+  animation: rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.is-booting .role { animation-delay: 0.08s; }
-.is-booting .actions { animation-delay: 0.16s; }
+.is-booting h1 { animation-delay: 0.06s; }
+.is-booting .role { animation-delay: 0.18s; }
+.is-booting .actions { animation-delay: 0.3s; }
 
 body.is-deck-boot[data-view="home"] #panel {
   opacity: 0;

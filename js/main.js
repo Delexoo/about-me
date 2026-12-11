@@ -21,7 +21,7 @@ function init() {
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => deckBootEnter());
     });
-    window.setTimeout(finishHeaderBoot, 880);
+    window.setTimeout(finishHeaderBoot, 1500);
   } else {
     finishHeaderBoot();
   }

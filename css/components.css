@@ -240,6 +240,28 @@ body[data-view="project"].is-project-reveal .note.show {
 body[data-view="project"].is-project-reveal #title.swap { animation-delay: 0.08s; }
 body[data-view="project"].is-project-reveal .note.show { animation-delay: 0.14s; }
 
+/* Mirror the project reveal when closing back to home: hold identity/actions
+   while the card shrinks, then ease them in smoothly once it lands. */
+body.is-closing #title,
+body.is-closing #role,
+body.is-closing #actions {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+  animation: none !important;
+  transition: none !important;
+}
+
+body.is-home-reveal #title,
+body.is-home-reveal #role,
+body.is-home-reveal #actions {
+  animation: rise 0.48s var(--ease) both;
+}
+
+body.is-home-reveal #title { animation-delay: 0.04s; }
+body.is-home-reveal #role { animation-delay: 0.09s; }
+body.is-home-reveal #actions { animation-delay: 0.14s; }
+
 .lower { margin-top: auto; }
 
 body[data-view="profile"] .lower,

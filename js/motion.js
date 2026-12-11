@@ -708,6 +708,14 @@ function settleHomeDeckAfterClose() {
   if (view === "home") {
     document.body.classList.remove("is-dots-exit", "is-dots-reveal");
     document.body.classList.add("is-dots-ready");
+    if (motionOk) {
+      document.body.classList.remove("is-home-reveal");
+      void document.body.offsetWidth;
+      document.body.classList.add("is-home-reveal");
+      window.setTimeout(() => {
+        document.body.classList.remove("is-home-reveal");
+      }, 680);
+    }
   }
   // Unlock deck scrolling only after the close morph has fully settled.
   sliding = false;
