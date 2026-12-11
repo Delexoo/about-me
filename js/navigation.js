@@ -206,10 +206,10 @@ function goTo(next) {
     if (portrait && motionOk) {
       portrait.animate(
         [
-          { transform: "translateX(0px)", opacity: 1 },
-          { transform: "translateX(70%)", opacity: 0 },
+          { opacity: 1, transform: "translateY(0px) scale(1)" },
+          { opacity: 0, transform: "translateY(-6px) scale(0.97)" },
         ],
-        { duration: MOBILE_PROFILE_PORTRAIT_MS, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }
+        { duration: MOBILE_PROFILE_PORTRAIT_MS, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
       );
     }
     window.setTimeout(() => {
