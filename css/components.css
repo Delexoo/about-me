@@ -455,6 +455,130 @@ a.profile-meta__link:focus-visible {
   color: var(--ink);
 }
 
+.profile-meta__btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: #9a9a9a;
+  width: fit-content;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.profile-meta__btn:hover,
+.profile-meta__btn:focus-visible,
+.profile-meta__btn[aria-expanded="true"] {
+  color: var(--ink);
+}
+
+.views-chart {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.views-chart.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 10px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.views-chart__inner {
+  overflow: hidden;
+  min-height: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 20, 20, 0.08);
+}
+
+.views-chart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.views-chart__title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.views-chart__empty {
+  margin: 0;
+  font-size: 12.5px;
+  color: #9a9a9a;
+}
+
+.views-chart__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.views-chart__row {
+  display: grid;
+  grid-template-columns: minmax(96px, 118px) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.views-chart__label {
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.views-chart__track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.07);
+  overflow: hidden;
+}
+
+.views-chart__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.views-chart__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  color: var(--ink);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.views-chart__pct {
+  color: #9a9a9a;
+  font-weight: 500;
+  margin-left: 3px;
+}
+
 .branch summary {
   display: flex;
   align-items: center;

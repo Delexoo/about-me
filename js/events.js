@@ -125,6 +125,10 @@ function bind() {
       goTo(go.dataset.go);
       return;
     }
+    if (event.target.closest("#profile-views")) {
+      toggleProfileViewsChart();
+      return;
+    }
     if (event.target.closest("#discord-accept")) {
       openDiscordProfile();
       return;

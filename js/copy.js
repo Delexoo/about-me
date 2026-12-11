@@ -29,6 +29,9 @@ const copy = {
     seeLess: "See less",
     lastUpdated: "Last updated",
     profileViews: "Profile Views",
+    viewsByLocation: "Views by location",
+    viewsLoading: "Loading locations…",
+    viewsEmpty: "No location data yet",
     ago: {
       second: ["Second Ago", "Seconds Ago"],
       minute: ["Minute Ago", "Minutes Ago"],
@@ -70,6 +73,9 @@ const copy = {
     seeLess: "Ver menos",
     lastUpdated: "Última actualización",
     profileViews: "Visitas al perfil",
+    viewsByLocation: "Visitas por ubicación",
+    viewsLoading: "Cargando ubicaciones…",
+    viewsEmpty: "Sin datos de ubicación aún",
     ago: {
       second: ["segundo", "segundos"],
       minute: ["minuto", "minutos"],

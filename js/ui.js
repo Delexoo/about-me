@@ -436,6 +436,10 @@ function bindBranches(root) {
 let profileMetaTimer = 0;
 let profileViewsCount = null;
 let profileViewsPromise = null;
+let profileViewsOpen = false;
+let profileViewLocationCounts = null;
+let profileViewLocationsLoading = false;
+let profileViewLocationsPromise = null;
 let profileUpdatedMs = null;
 let profileUpdatedPromise = null;
 
@@ -491,7 +495,16 @@ function paintProfileMeta() {
       ? formatProfileAgo(profileUpdatedMs)
       : `${copy[lang].lastUpdated}: —`;
   }
-  if (views) views.textContent = formatProfileViews(profileViewsCount);
+  if (views) {
+    views.textContent = formatProfileViews(profileViewsCount);
+    views.setAttribute("aria-expanded", String(profileViewsOpen));
+  }
+  const chart = document.getElementById("profile-views-chart");
+  if (chart) {
+    chart.classList.toggle("is-open", profileViewsOpen);
+    chart.setAttribute("aria-hidden", String(!profileViewsOpen));
+    if (profileViewsOpen) renderProfileViewsChart();
+  }
 }
 
 function stopProfileMetaTicker() {
@@ -586,6 +599,165 @@ async function fetchProfileViews(hit) {
   return count;
 }
 
+function readCachedLocationCounts() {
+  try {
+    const raw = localStorage.getItem("delexo-profile-views-locs");
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    return data && typeof data === "object" ? data : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function writeCachedLocationCounts(counts) {
+  try {
+    localStorage.setItem("delexo-profile-views-locs", JSON.stringify(counts));
+  } catch (err) { /* ignore */ }
+}
+
+function normalizeLocationCode(rawCode) {
+  const code = String(rawCode || "").trim().toLowerCase();
+  const known = profileViewLocations.some((item) => item.code === code && item.code !== "other");
+  return known ? code : "other";
+}
+
+function guessLocationFromBrowser() {
+  try {
+    const locale = (navigator.language || "").split("-")[1];
+    if (locale) return normalizeLocationCode(locale);
+  } catch (err) { /* ignore */ }
+  return "other";
+}
+
+async function detectVisitorLocationCode() {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? window.setTimeout(() => controller.abort(), 3000) : 0;
+  try {
+    const res = await fetch("https://api.country.is/", {
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined,
+    });
+    if (timer) window.clearTimeout(timer);
+    if (!res.ok) throw new Error(`geo ${res.status}`);
+    const data = await res.json();
+    if (data && data.country) return normalizeLocationCode(data.country);
+  } catch (err) {
+    if (timer) window.clearTimeout(timer);
+  }
+  return guessLocationFromBrowser();
+}
+
+async function trackProfileViewLocation(shouldHit) {
+  if (!shouldHit) return;
+  try {
+    const code = await detectVisitorLocationCode();
+    const res = await fetch(profileViewLocationEndpoint(code, true), { cache: "no-store" });
+    const counts = Object.assign({}, readCachedLocationCounts() || {}, profileViewLocationCounts || {});
+    if (res.ok) {
+      const data = await res.json();
+      const val = Number(data && data.value);
+      if (Number.isFinite(val)) counts[code] = val;
+    } else {
+      counts[code] = (Number(counts[code]) || 0) + 1;
+    }
+    profileViewLocationCounts = counts;
+    writeCachedLocationCounts(counts);
+    if (profileViewsOpen) renderProfileViewsChart();
+  } catch (err) { /* ignore */ }
+}
+
+async function loadProfileViewLocations() {
+  if (profileViewLocationsPromise) return profileViewLocationsPromise;
+  const cached = readCachedLocationCounts();
+  if (cached && !profileViewLocationCounts) {
+    profileViewLocationCounts = cached;
+  }
+  profileViewLocationsLoading = true;
+  if (profileViewsOpen) renderProfileViewsChart();
+  profileViewLocationsPromise = (async () => {
+    const next = Object.assign({}, profileViewLocationCounts || {});
+    const results = await Promise.allSettled(
+      profileViewLocations.map(async (item) => {
+        const res = await fetch(profileViewLocationEndpoint(item.code, false), { cache: "no-store" });
+        if (!res.ok) return [item.code, null];
+        const data = await res.json();
+        const val = Number(data && data.value);
+        return [item.code, Number.isFinite(val) ? val : 0];
+      })
+    );
+    results.forEach((entry) => {
+      if (entry.status !== "fulfilled") return;
+      const [code, val] = entry.value;
+      if (val != null) next[code] = val;
+    });
+    profileViewLocationCounts = next;
+    writeCachedLocationCounts(next);
+    profileViewLocationsLoading = false;
+    profileViewLocationsPromise = null;
+    if (profileViewsOpen) renderProfileViewsChart();
+    return next;
+  })();
+  return profileViewLocationsPromise;
+}
+
+function renderProfileViewsChart() {
+  const chart = document.getElementById("profile-views-chart");
+  if (!chart) return;
+  const t = copy[lang];
+  const counts = profileViewLocationCounts || readCachedLocationCounts() || {};
+  const rows = profileViewLocations
+    .map((item) => ({
+      code: item.code,
+      label: item[lang] || item.en,
+      count: Number(counts[item.code]) || 0,
+    }))
+    .filter((row) => row.count > 0)
+    .sort((a, b) => b.count - a.count);
+
+  if (!rows.length) {
+    const msg = profileViewLocationsLoading ? t.viewsLoading : t.viewsEmpty;
+    chart.innerHTML = `<div class="views-chart__inner"><div class="views-chart__head"><span class="views-chart__title">${esc(t.viewsByLocation)}</span></div><p class="views-chart__empty">${esc(msg)}</p></div>`;
+    return;
+  }
+
+  const max = Math.max(...rows.map((r) => r.count), 1);
+  const total = rows.reduce((sum, r) => sum + r.count, 0) || 1;
+  const barsHtml = rows
+    .map((row) => {
+      const widthPct = Math.max(4, Math.round((row.count / max) * 100));
+      const sharePct = Math.round((row.count / total) * 100);
+      const countText = row.count.toLocaleString(lang === "es" ? "es" : "en");
+      return `
+        <div class="views-chart__row">
+          <span class="views-chart__label">${esc(row.label)}</span>
+          <div class="views-chart__track" aria-hidden="true">
+            <div class="views-chart__fill" style="width:${widthPct}%"></div>
+          </div>
+          <span class="views-chart__value">${esc(countText)} <span class="views-chart__pct">${sharePct}%</span></span>
+        </div>
+      `;
+    })
+    .join("");
+
+  chart.innerHTML = `
+    <div class="views-chart__inner">
+      <div class="views-chart__head">
+        <span class="views-chart__title">${esc(t.viewsByLocation)}</span>
+      </div>
+      <div class="views-chart__bars" role="list" aria-label="${esc(t.viewsByLocation)}">
+        ${barsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function toggleProfileViewsChart() {
+  profileViewsOpen = !profileViewsOpen;
+  paintProfileMeta();
+  if (profileViewsOpen) loadProfileViewLocations();
+}
+
 function trackProfileViews() {
   if (profileViewsPromise) return profileViewsPromise;
   const cached = readCachedProfileViews();
@@ -609,6 +781,7 @@ function trackProfileViews() {
         try { sessionStorage.setItem("delexo-profile-hit", "1"); } catch (e) { /* ignore */ }
       }
     }
+    trackProfileViewLocation(shouldHit);
     paintProfileMeta();
     return profileViewsCount;
   })();
@@ -661,7 +834,8 @@ function paintLower() {
       </div>
     <footer class="profile-meta">
       <a class="profile-meta__line profile-meta__link" id="profile-updated" href="${esc(profileRepo.url)}" target="_blank" rel="noopener noreferrer"></a>
-      <p class="profile-meta__line" id="profile-views"></p>
+      <button class="profile-meta__line profile-meta__btn" id="profile-views" type="button" aria-expanded="false" aria-controls="profile-views-chart"></button>
+      <div class="views-chart" id="profile-views-chart" aria-hidden="true"></div>
     </footer>
     `;
   bindBranches(more);

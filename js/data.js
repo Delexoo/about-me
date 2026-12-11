@@ -172,6 +172,25 @@ const profileViewsEndpoint = {
   get: "https://abacus.jasoncameron.dev/get/delexo/profile-views",
 };
 
+const profileViewLocations = [
+  { code: "us", en: "United States", es: "Estados Unidos" },
+  { code: "mx", en: "Mexico", es: "México" },
+  { code: "ca", en: "Canada", es: "Canadá" },
+  { code: "gb", en: "United Kingdom", es: "Reino Unido" },
+  { code: "de", en: "Germany", es: "Alemania" },
+  { code: "fr", en: "France", es: "Francia" },
+  { code: "es", en: "Spain", es: "España" },
+  { code: "br", en: "Brazil", es: "Brasil" },
+  { code: "in", en: "India", es: "India" },
+  { code: "au", en: "Australia", es: "Australia" },
+  { code: "jp", en: "Japan", es: "Japón" },
+  { code: "other", en: "Other", es: "Otros" },
+];
+
+function profileViewLocationEndpoint(code, hit) {
+  return `https://abacus.jasoncameron.dev/${hit ? "hit" : "get"}/delexo/profile-views-loc-${code}`;
+}
+
 const socials = [
   { href: "mailto:teambrilliantt@hotmail.com", en: "Email", es: "Correo", src: "assets/socials/gmail.svg" },
   { href: "tel:+14013000957", en: "Phone", es: "Teléfono", src: "assets/socials/iphone.jpg" },
