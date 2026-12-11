@@ -133,7 +133,7 @@
     bottom: 0;
     z-index: 6;
     margin: 0 auto;
-    padding: 16px max(22px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+    padding: 16px max(22px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
     justify-content: center;
     background: linear-gradient(to top, var(--paper) 58%, rgba(243, 243, 244, 0));
     pointer-events: none;
