@@ -801,32 +801,80 @@ async function detectVisitorLocation() {
   return parseGeoLocation(await fetchGeoJson("https://ipapi.co/json/", 3500));
 }
 
+const INITIAL_ENTRY_REFERRER = (() => {
+  const ref = (document.referrer || "").trim();
+  try {
+    if (ref) {
+      sessionStorage.setItem("delexo-entry-ref", ref);
+      return ref;
+    }
+    return (sessionStorage.getItem("delexo-entry-ref") || "").trim();
+  } catch (err) {
+    return ref;
+  }
+})();
+
+function classifyAndroidApp(pkg) {
+  const p = String(pkg || "").toLowerCase();
+  if (!p) return null;
+  if (p.includes("discord")) return "Discord";
+  if (p.includes("github")) return "GitHub";
+  if (p.includes("twitter") || p.includes("x.android")) return "X / Twitter";
+  if (p.includes("instagram")) return "Instagram";
+  if (p.includes("tiktok") || p.includes("musically")) return "TikTok";
+  if (p.includes("youtube")) return "YouTube";
+  if (p.includes("telegram")) return "Telegram";
+  if (p.includes("whatsapp")) return "WhatsApp";
+  if (p.includes("reddit")) return "Reddit";
+  if (p.includes("linkedin")) return "LinkedIn";
+  if (p.includes("facebook") || p.includes("orca")) return "Facebook";
+  if (p.includes("barcelona")) return "Threads";
+  if (p.includes("snapchat")) return "Snapchat";
+  if (p.includes("slack")) return "Slack";
+  if (p.includes("googlequicksearchbox")) return "Google Search";
+  if (p.includes("google.android.gm")) return "Gmail";
+  if (p.includes("outlook")) return "Outlook";
+  return `Android App (${p})`;
+}
+
 function classifySourceHost(host) {
   const h = String(host || "").toLowerCase().replace(/^www\./, "");
   if (!h || h === "delexo.store" || h === "delexoo.github.io") return null;
   if (h.includes("discord")) return "Discord";
-  if (h === "github.com" || h.endsWith(".github.com")) return "GitHub";
+  if (h === "github.com" || h.endsWith(".github.com") || h === "github.dev" || h.endsWith(".githubusercontent.com") || h.endsWith(".github.io")) return "GitHub";
   if (h === "t.co" || h === "x.com" || h.endsWith(".x.com") || h.includes("twitter.com")) return "X / Twitter";
   if (h.includes("instagram.com")) return "Instagram";
   if (h.includes("tiktok.com")) return "TikTok";
   if (h.includes("youtube.com") || h === "youtu.be") return "YouTube";
   if (h === "t.me" || h.includes("telegram.")) return "Telegram";
+  if (h === "wa.me" || h === "l.wl.co" || h.includes("whatsapp.com")) return "WhatsApp";
   if (h.includes("reddit.com") || h === "redd.it") return "Reddit";
   if (h.includes("linkedin.com") || h === "lnkd.in") return "LinkedIn";
-  if (h.includes("facebook.com") || h === "fb.com" || h === "l.facebook.com") return "Facebook";
-  if (h.includes("threads.net")) return "Threads";
+  if (h.includes("facebook.com") || h === "fb.com" || h.includes("messenger.com")) return "Facebook";
+  if (h.includes("threads.net") || h.includes("threads.com")) return "Threads";
+  if (h.includes("bsky.app") || h.includes("bsky.social")) return "Bluesky";
+  if (h.includes("twitch.tv")) return "Twitch";
   if (h.includes("spotify.com")) return "Spotify";
+  if (h.includes("pinterest.") || h === "pin.it") return "Pinterest";
+  if (h.includes("beacons.ai")) return "Beacons";
+  if (h.includes("linktr.ee")) return "Linktree";
+  if (h.includes("carrd.co") || h === "guns.lol" || h === "bio.link" || h === "bento.me") return `Bio link (${h})`;
+  if (h.includes("namemc.com")) return "NameMC";
+  if (h.includes("gdbrowser.com")) return "GDBrowser";
+  if (h.includes("chatgpt.com") || h === "chat.openai.com") return "ChatGPT";
+  if (h.includes("perplexity.ai")) return "Perplexity";
   if (h.startsWith("google.") || h.includes(".google.")) return "Google Search";
   if (h === "bing.com" || h.endsWith(".bing.com")) return "Bing Search";
   if (h === "duckduckgo.com" || h.endsWith(".duckduckgo.com")) return "DuckDuckGo Search";
   if (h.includes("yahoo.com")) return "Yahoo Search";
   if (h === "search.brave.com") return "Brave Search";
   if (h.includes("ecosia.org")) return "Ecosia Search";
+  if (h.includes("yandex.")) return "Yandex Search";
   return `Other (${h})`;
 }
 
 function detectVisitSource() {
-  const ref = (document.referrer || "").trim();
+  const ref = (document.referrer || INITIAL_ENTRY_REFERRER || "").trim();
   try {
     const params = new URLSearchParams(window.location.search);
     const utm = (params.get("utm_source") || params.get("ref") || params.get("source") || "").trim();
@@ -836,6 +884,11 @@ function detectVisitSource() {
     }
   } catch (err) { /* ignore */ }
   if (ref) {
+    if (ref.toLowerCase().startsWith("android-app://")) {
+      const pkg = ref.slice("android-app://".length).split("/")[0];
+      const mapped = classifyAndroidApp(pkg);
+      if (mapped) return { source: mapped.slice(0, 64), referrer: ref.slice(0, 300) };
+    }
     try {
       const host = new URL(ref).hostname;
       const mapped = classifySourceHost(host);
@@ -847,10 +900,43 @@ function detectVisitSource() {
   if (/Instagram/i.test(ua)) return { source: "Instagram", referrer: null };
   if (/TikTok|Bytedance/i.test(ua)) return { source: "TikTok", referrer: null };
   if (/Telegram/i.test(ua)) return { source: "Telegram", referrer: null };
-  if (/FBAN|FBAV|Messenger/i.test(ua)) return { source: "Facebook", referrer: null };
+  if (/WhatsApp/i.test(ua)) return { source: "WhatsApp", referrer: null };
+  if (/FBAN|FBAV|FBIOS|Messenger/i.test(ua)) return { source: "Facebook", referrer: null };
   if (/LinkedInApp/i.test(ua)) return { source: "LinkedIn", referrer: null };
   if (/Snapchat/i.test(ua)) return { source: "Snapchat", referrer: null };
-  return { source: "Direct / Typed URL", referrer: null };
+  if (/Reddit/i.test(ua)) return { source: "Reddit", referrer: null };
+  if (/Twitter/i.test(ua)) return { source: "X / Twitter", referrer: null };
+  if (/MicroMessenger/i.test(ua)) return { source: "WeChat", referrer: null };
+  if (/Line\//i.test(ua)) return { source: "LINE", referrer: null };
+  return { source: "Direct / App (no referrer)", referrer: null };
+}
+
+function detectVisitContext() {
+  const ua = navigator.userAgent || "";
+  const isTablet = /iPad|Tablet/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const isMobile = !isTablet && /Mobi|Android|iPhone|iPod/i.test(ua);
+  const form = isTablet ? "Tablet" : isMobile ? "Mobile" : "Desktop";
+  const os = /iPhone|iPad|iPod/i.test(ua) ? "iOS"
+    : /Android/i.test(ua) ? "Android"
+    : /Windows/i.test(ua) ? "Windows"
+    : /Macintosh|Mac OS X/i.test(ua) ? "macOS"
+    : /CrOS/i.test(ua) ? "ChromeOS"
+    : /Linux/i.test(ua) ? "Linux"
+    : "Other OS";
+  const browser = /Edg\//i.test(ua) ? "Edge"
+    : /OPR\//i.test(ua) ? "Opera"
+    : /Firefox|FxiOS/i.test(ua) ? "Firefox"
+    : /Chrome|CriOS/i.test(ua) ? "Chrome"
+    : /Safari/i.test(ua) ? "Safari"
+    : "Other";
+  const device = `${form} · ${os} · ${browser}`;
+  const screenSize = (window.screen && window.screen.width && window.screen.height)
+    ? `${window.screen.width}x${window.screen.height}`
+    : null;
+  let tz = null;
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (err) { /* ignore */ }
+  const language = (navigator.language || "").trim() || null;
+  return { device, screen: screenSize, timezone: tz, language };
 }
 
 async function trackProfileViewLocation(shouldHit) {
@@ -859,6 +945,7 @@ async function trackProfileViewLocation(shouldHit) {
     const loc = await detectVisitorLocation();
     if (!loc) return;
     const visit = detectVisitSource();
+    const ctx = detectVisitContext();
     const res = await fetch(`${profileLocationsApi.url}/rest/v1/rpc/increment_profile_view_location`, {
       method: "POST",
       cache: "no-store",
@@ -871,6 +958,10 @@ async function trackProfileViewLocation(shouldHit) {
         p_label: loc.label,
         p_source: visit.source,
         p_referrer: visit.referrer,
+        p_device: ctx.device,
+        p_screen: ctx.screen,
+        p_timezone: ctx.timezone,
+        p_language: ctx.language,
       }),
     });
     if (!res.ok) return;
