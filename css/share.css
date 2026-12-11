@@ -84,7 +84,6 @@
   border-radius: 10px;
   background: rgba(20, 20, 20, 0.06);
   color: var(--ink);
-  cursor: pointer;
 }
 
 .share-modal__close:hover,
@@ -143,7 +142,6 @@
   font: inherit;
   font-size: 13px;
   font-weight: 550;
-  cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
