@@ -155,14 +155,15 @@ function dismissAboutContent(ms) {
   const lower = document.getElementById("lower");
   const more = document.getElementById("more");
   if (!lower.textContent.trim() || more.hidden) return false;
-  const duration = ms || CLUSTER_SWAP_ABOUT_OUT_MS;
   lower.classList.remove("fresh", "is-swap-in");
   more.classList.remove("is-swap-in");
   lower.classList.add("is-out");
   more.classList.add("is-out");
-  // Sink fades the copy; height collapse eases the column so the commit does not snap.
-  collapseClusterBlock(lower, duration);
-  collapseClusterBlock(more, duration);
+  // Phones pass a duration to ease the height collapse; desktop keeps the sink-only exit.
+  if (ms) {
+    collapseClusterBlock(lower, ms);
+    collapseClusterBlock(more, ms);
+  }
   return true;
 }
 
@@ -173,7 +174,6 @@ function dismissSocialRow() {
   row.classList.remove("is-in");
   void row.offsetWidth;
   row.classList.add("is-out");
-  collapseClusterBlock(row, CLUSTER_SWAP_OUT_MS);
   return true;
 }
 
@@ -1057,10 +1057,6 @@ function paintLower() {
   // Cluster swaps already move the column; use a soft rise instead of the heavy infoUp.
   if (clusterSwitching) {
     lower.classList.remove("fresh");
-    more.classList.remove("is-swap-in");
-    lower.classList.remove("is-swap-in");
-    void lower.offsetWidth;
-    lower.classList.add("is-swap-in");
     more.classList.add("is-swap-in");
     return;
   }

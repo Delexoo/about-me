@@ -21,11 +21,11 @@ let dragged = false;
 const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Profile / Links collapse + column settle share one clock so the UI eases down together.
 const CLUSTER_COLLAPSE_MS = 560;
-const CLUSTER_SWAP_OUT_MS = CLUSTER_COLLAPSE_MS;
-const CLUSTER_SWAP_ABOUT_OUT_MS = CLUSTER_COLLAPSE_MS;
-const CLUSTER_SWAP_PAD_MS = 420;
-const CLUSTER_CLOSE_PAD_MS = CLUSTER_COLLAPSE_MS;
-const CLUSTER_CONTENT_OUT_MS = CLUSTER_COLLAPSE_MS;
+const CLUSTER_SWAP_OUT_MS = 220;
+const CLUSTER_SWAP_ABOUT_OUT_MS = 280;
+const CLUSTER_SWAP_PAD_MS = 360;
+const CLUSTER_CLOSE_PAD_MS = 680;
+const CLUSTER_CONTENT_OUT_MS = 420;
 
 function esc(value) {
   return String(value).replace(/[&<>"]/g, (char) => ({

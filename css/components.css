@@ -255,27 +255,31 @@ body[data-view="stack"] .lower {
 @media (min-width: 981px) {
   .lower.is-out .prose p,
   .more.is-out .branch {
-    animation: sink 0.42s var(--ease) both;
+    animation: sink 0.4s var(--ease) both;
   }
 
-  .lower.is-out .prose p:nth-child(1) { animation-delay: 0s; }
-  .lower.is-out .prose p:nth-child(2) { animation-delay: 0.05s; }
-  .more.is-out .branch:nth-child(1) { animation-delay: 0.08s; }
-  .more.is-out .branch:nth-child(2) { animation-delay: 0.12s; }
-  .more.is-out .branch:nth-child(3) { animation-delay: 0.16s; }
-  .more.is-out .branch:nth-child(4) { animation-delay: 0.2s; }
+  .lower.is-out .prose p:nth-child(2) { animation-delay: 0.04s; }
+  .more.is-out .branch:nth-child(1) { animation-delay: 0.06s; }
+  .more.is-out .branch:nth-child(2) { animation-delay: 0.1s; }
+  .more.is-out .branch:nth-child(3) { animation-delay: 0.14s; }
+  .more.is-out .branch:nth-child(4) { animation-delay: 0.18s; }
 
-  .lower.is-swap-in .prose p,
   .more.is-swap-in .branch {
-    animation: rise 0.48s var(--ease) both;
+    animation: fade 0.35s var(--ease) both;
   }
 
-  .lower.is-swap-in .prose p:nth-child(1) { animation-delay: 0.04s; }
-  .lower.is-swap-in .prose p:nth-child(2) { animation-delay: 0.1s; }
-  .more.is-swap-in .branch:nth-child(1) { animation-delay: 0.14s; }
-  .more.is-swap-in .branch:nth-child(2) { animation-delay: 0.18s; }
-  .more.is-swap-in .branch:nth-child(3) { animation-delay: 0.22s; }
-  .more.is-swap-in .branch:nth-child(4) { animation-delay: 0.26s; }
+  .more.is-swap-in .branch:nth-child(1) { animation-delay: 0.02s; }
+  .more.is-swap-in .branch:nth-child(2) { animation-delay: 0.05s; }
+  .more.is-swap-in .branch:nth-child(3) { animation-delay: 0.08s; }
+  .more.is-swap-in .branch:nth-child(4) { animation-delay: 0.11s; }
+
+  /* Speed up exits during Profile <-> Links swaps only — never crush the Links entrance. */
+  body.is-cluster-swapping .social-row.is-out > *,
+  body.is-cluster-swapping .lower.is-out .prose p,
+  body.is-cluster-swapping .more.is-out .branch {
+    animation-duration: 0.22s;
+    animation-delay: 0s !important;
+  }
 }
 
 .social-row {

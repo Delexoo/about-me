@@ -87,8 +87,8 @@ function openAboutCluster(anchorTop) {
 const MOBILE_SOCIALS_LINKS_DELAY_MS = 240;
 // Profile -> Links on a phone: the profile text and portrait leave in one short
 // beat, then the Links rise in right behind them instead of waiting on a slow collapse.
-const MOBILE_PROFILE_OUT_MS = 380;
-const MOBILE_PROFILE_LINKS_REVEAL_MS = 60;
+const MOBILE_PROFILE_OUT_MS = 500;
+const MOBILE_PROFILE_LINKS_REVEAL_MS = 120;
 const MOBILE_SOCIALS_ROW_OUT_MS = 380;
 const MOBILE_DECK_PANEL_MS = 380;
 const MOBILE_DECK_DOT_MS = 300;
@@ -163,7 +163,7 @@ function beginClusterPaddingTo(col, targetPad, ms) {
 
 function beginClusterPaddingDown(col, head, tail, hideEls, ms) {
   const targetPad = measureHomePadding(head, tail, hideEls);
-  beginClusterPaddingTo(col, targetPad, ms || CLUSTER_COLLAPSE_MS);
+  beginClusterPaddingTo(col, targetPad, ms || CLUSTER_CLOSE_PAD_MS);
 }
 
 function resetIdentityDrift(identity) {
@@ -281,7 +281,6 @@ function swapSocialsForAboutTransition(next, done) {
   const commitAbout = () => {
     if (token !== clusterCloseToken) return;
     const firstTop = identity ? identity.getBoundingClientRect().top : 0;
-    clearClusterBlockInline(row);
     hideSocialRow(row);
     view = next;
     stopProgress();
@@ -293,8 +292,6 @@ function swapSocialsForAboutTransition(next, done) {
     commitAbout();
     return;
   }
-  // Ease the name/actions with the Links collapse (toward Profile’s top pad).
-  beginClusterPaddingTo(col, aboutPaddingPx(), CLUSTER_SWAP_OUT_MS);
   window.setTimeout(commitAbout, CLUSTER_SWAP_OUT_MS);
 }
 
@@ -321,15 +318,12 @@ function swapAboutForSocialsTransition(done) {
   };
   const commitSocials = () => {
     if (token !== clusterCloseToken) return;
-    const firstTop = identity ? identity.getBoundingClientRect().top : anchorTop;
     if (lower) {
-      lower.classList.remove("is-out", "fresh", "is-swap-in");
-      clearClusterBlockInline(lower);
+      lower.classList.remove("is-out", "fresh");
       lower.innerHTML = "";
     }
     if (more) {
       more.classList.remove("is-out", "is-swap-in");
-      clearClusterBlockInline(more);
       more.hidden = true;
       more.innerHTML = "";
     }
@@ -338,32 +332,13 @@ function swapAboutForSocialsTransition(done) {
     stopProgress();
     paint();
     resetSocialRowLayout();
-    // Keep Links in layout (invisible) so placeCluster can measure, then rise them in.
-    const row = document.getElementById("social-row");
-    if (row) {
-      clearClusterBlockInline(row);
-      row.hidden = false;
-      row.classList.remove("is-in", "is-out");
-      row.style.opacity = "0";
-      row.style.pointerEvents = "none";
-    }
-    settleClusterIdentity(identity, firstTop, token, () => {
-      if (token !== clusterCloseToken) return;
-      if (row) {
-        row.style.opacity = "";
-        row.style.pointerEvents = "";
-      }
-      revealSocialRow(true, true);
-      finish();
-    });
+    openClusterTransition(anchorTop);
+    finish();
   };
   if (!col || !dismissAboutContent()) {
     commitSocials();
     return;
   }
-  // Keep the name/actions planted while Profile collapses. Measuring a Links
-  // center-pad under Profile layout overshot and shoved the UI too far down;
-  // settleClusterIdentity handles the final move after commit.
   window.setTimeout(commitSocials, CLUSTER_SWAP_ABOUT_OUT_MS);
 }
 
@@ -382,24 +357,17 @@ function closeSocialsTransition(done) {
   const finish = clusterCloseDone(done);
   const col = document.querySelector(".col-left");
   const row = document.getElementById("social-row");
-  const head = document.querySelector("h1");
-  const actions = document.getElementById("actions");
-  if (!col) {
-    finish();
-    return;
-  }
-  // Measure home pad first, then collapse Links and ease the UI down together.
-  const targetPad = measureHomePadding(head, actions, [row]);
-  if (!dismissSocialRow()) {
+  if (!col || !dismissSocialRow()) {
     finish();
     return;
   }
   releaseClusterActionToggles();
-  beginClusterPaddingTo(col, targetPad, CLUSTER_COLLAPSE_MS);
+  const head = document.querySelector("h1");
+  const actions = document.getElementById("actions");
+  beginClusterPaddingDown(col, head, actions, [row]);
 
   window.setTimeout(() => {
     if (token !== clusterCloseToken) return;
-    clearClusterBlockInline(row);
     hideSocialRow(row);
   }, CLUSTER_CONTENT_OUT_MS);
 
@@ -420,31 +388,22 @@ function closeAboutTransition(done) {
   const col = document.querySelector(".col-left");
   const lower = document.getElementById("lower");
   const more = document.getElementById("more");
-  const head = document.querySelector("h1");
-  const actions = document.getElementById("actions");
-  if (!col) {
-    finishAboutPortraitForHome();
-    finish();
-    return;
-  }
-  // Measure home pad first, then collapse Profile and ease the UI down together.
-  const targetPad = measureHomePadding(head, actions, [lower, more]);
-  if (!dismissAboutContent()) {
+  if (!col || !dismissAboutContent()) {
     finishAboutPortraitForHome();
     finish();
     return;
   }
   beginAboutPortraitExit();
   releaseClusterActionToggles();
-  beginClusterPaddingTo(col, targetPad, CLUSTER_COLLAPSE_MS);
+  const head = document.querySelector("h1");
+  const actions = document.getElementById("actions");
+  beginClusterPaddingDown(col, head, actions, [lower, more]);
 
   window.setTimeout(() => {
     if (token !== clusterCloseToken) return;
-    lower.classList.remove("is-out", "fresh", "is-swap-in");
-    clearClusterBlockInline(lower);
+    lower.classList.remove("is-out", "fresh");
     lower.innerHTML = "";
-    more.classList.remove("is-out", "is-swap-in");
-    clearClusterBlockInline(more);
+    more.classList.remove("is-out");
     more.hidden = true;
     more.innerHTML = "";
     lowerKey = `home|${lang}`;

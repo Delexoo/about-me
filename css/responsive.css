@@ -216,7 +216,7 @@
   /* Profile ↔ Links: sink about content before Links mounts. */
   .lower.is-out .prose p,
   .more.is-out .branch {
-    animation: sink 0.3s var(--ease) both;
+    animation: sink 0.36s var(--ease) both;
   }
 
   .lower.is-out .prose p:nth-child(2) { animation-delay: 0.03s; }
