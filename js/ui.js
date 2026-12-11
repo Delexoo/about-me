@@ -658,6 +658,7 @@ async function trackProfileViewLocation(shouldHit) {
       const data = await res.json();
       const val = Number(data && data.value);
       if (Number.isFinite(val)) counts[code] = val;
+      try { sessionStorage.setItem("delexo-profile-loc-hit", "1"); } catch (err) { /* ignore */ }
     } else {
       counts[code] = (Number(counts[code]) || 0) + 1;
     }
@@ -763,8 +764,10 @@ function trackProfileViews() {
   const cached = readCachedProfileViews();
   if (cached != null) profileViewsCount = cached;
   let shouldHit = true;
+  let shouldHitLoc = true;
   try {
     shouldHit = sessionStorage.getItem("delexo-profile-hit") !== "1";
+    shouldHitLoc = sessionStorage.getItem("delexo-profile-loc-hit") !== "1";
   } catch (err) { /* ignore */ }
   profileViewsPromise = (async () => {
     try {
@@ -781,7 +784,7 @@ function trackProfileViews() {
         try { sessionStorage.setItem("delexo-profile-hit", "1"); } catch (e) { /* ignore */ }
       }
     }
-    trackProfileViewLocation(shouldHit);
+    trackProfileViewLocation(shouldHitLoc);
     paintProfileMeta();
     return profileViewsCount;
   })();
