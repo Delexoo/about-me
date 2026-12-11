@@ -468,7 +468,6 @@ a.profile-meta__link:focus-visible {
   color: #9a9a9a;
   width: fit-content;
   text-align: left;
-  cursor: pointer;
   transition: color 0.2s ease;
 }
 
