@@ -351,7 +351,7 @@
   body.is-deck-boot.is-deck-enter[data-view="home"] #panel {
     opacity: 1;
     transform: none !important;
-    transition: opacity 0.42s ease !important;
+    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) !important;
     pointer-events: auto;
   }
 
@@ -364,7 +364,7 @@
   body.is-deck-boot.is-deck-enter[data-view="home"] #dots .dot {
     opacity: 1;
     transform: none !important;
-    transition: opacity 0.42s ease !important;
+    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) !important;
     transition-delay: 0s !important;
   }
 

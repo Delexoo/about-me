@@ -16,16 +16,14 @@ function init() {
   document.body.classList.remove("is-booting");
   void document.body.offsetWidth;
   document.body.classList.add("is-booting");
+  if (motionOk) deckBootEnter();
   document.documentElement.classList.remove("is-preboot");
   const finishHeaderBoot = () => {
     document.body.classList.remove("is-booting");
     if (!motionOk && !sliding && !progressAnim) armAuto();
   };
   if (motionOk) {
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => deckBootEnter());
-    });
-    window.setTimeout(finishHeaderBoot, 1500);
+    window.setTimeout(finishHeaderBoot, 1150);
   } else {
     finishHeaderBoot();
   }

@@ -914,19 +914,15 @@ function deckBootEnter() {
   const token = deckRevealToken;
   const mobile = window.innerWidth <= 980;
   const showDots = mobile && view === "home";
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(async () => {
-      if (token !== deckRevealToken) return;
-      document.body.classList.add("is-deck-enter");
-      void document.getElementById("panel")?.offsetWidth;
-      void document.body.offsetWidth;
-      const panelMs = mobile ? 420 : 450;
-      if (!(await waitDeckMs(panelMs, token))) return;
-      if (showDots) document.body.classList.add("is-dots-ready");
-      document.body.classList.remove("is-deck-enter");
-      document.body.classList.remove("is-deck-boot");
-      if (!sliding && !progressAnim && mobileShowsDeck(view)) scheduleAuto();
-    });
+  document.body.classList.add("is-deck-enter");
+  void document.getElementById("panel")?.offsetWidth;
+  void document.body.offsetWidth;
+  waitDeckMs(1150, token).then((ok) => {
+    if (!ok || token !== deckRevealToken) return;
+    if (showDots) document.body.classList.add("is-dots-ready");
+    document.body.classList.remove("is-deck-enter");
+    document.body.classList.remove("is-deck-boot");
+    if (!sliding && !progressAnim && mobileShowsDeck(view)) scheduleAuto();
   });
 }
 
