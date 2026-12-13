@@ -295,7 +295,7 @@ body[data-view="project"] .project-history:not([hidden]) {
   }
 
   .project-history__name {
-    margin-bottom: 18px;
+    margin-bottom: 0;
     font-size: clamp(28px, 7.2vw, 34px);
   }
 

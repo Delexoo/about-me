@@ -143,13 +143,13 @@ function paintHistory(keepEra, scrollTimeline) {
   root.innerHTML = `
     <div class="project-history__copy">
       <h2 class="project-history__name">${esc(t.history)}</h2>
-      <div class="actions">
-        <button type="button" class="icon-btn" data-go="home" aria-label="${esc(t.back)}">${icon("back")}${tip(t.back)}</button>
-      </div>
       <div class="note" id="history-note">
         <p class="note-body is-clamped">${esc(locale.note || "")}</p>
         <button type="button" class="note-more" data-history-more hidden aria-expanded="false">${esc(t.seeMore)}</button>
         ${historyFactsHtml(locale)}
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn" data-go="home" aria-label="${esc(t.back)}">${icon("back")}${tip(t.back)}</button>
       </div>
     </div>
     <div class="project-history__aside">
