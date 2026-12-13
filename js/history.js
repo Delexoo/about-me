@@ -33,7 +33,7 @@ function setHistoryEra(next) {
   }
   historyEra = clamped;
   if (sameView) {
-    applyHistoryEra(true);
+    applyHistoryEra();
     return;
   }
   paintHistory(true, true);
@@ -59,6 +59,11 @@ function scrollHistoryTimelineToActive(root) {
   });
 }
 
+function historyFactsHtml(locale) {
+  const facts = Array.isArray(locale.facts) ? locale.facts : [];
+  return `<ul class="note-facts" id="history-facts">${facts.map((fact) => `<li>${esc(fact)}</li>`).join("")}</ul>`;
+}
+
 function historyPreviewHtml(era, locale, i, eras) {
   const bar = `<div class="project-history__bar" aria-hidden="true"><i></i><i></i><i></i><span class="project-history__host">${esc(era.host || "")}</span></div>`;
   const title = esc(locale.title || historyYear(era, i, eras));
@@ -78,7 +83,7 @@ function syncHistoryControls(scrollTimeline) {
   if (scrollTimeline) scrollHistoryTimelineToActive(root);
 }
 
-function applyHistoryEra(animate) {
+function applyHistoryEra() {
   const root = document.getElementById("project-history");
   if (!root || root.hidden) return;
   const eras = projectHistory();
@@ -86,35 +91,20 @@ function applyHistoryEra(animate) {
   if (!era) return;
   const locale = historyLocale(era);
   syncHistoryControls(true);
-  const frame = root.querySelector(".project-history__frame");
   const img = root.querySelector(".project-history__shot");
   const host = root.querySelector(".project-history__host");
   const note = root.querySelector("#history-note");
   const body = note && note.querySelector(".note-body");
-  const swapVisual = () => {
-    if (img) {
-      img.src = era.image || "";
-      img.alt = locale.title || historyYear(era, historyEra, eras);
-    }
-    if (host) host.textContent = era.host || "";
-  };
-  if (animate && motionOk && frame) {
-    frame.classList.add("is-fade");
-    window.setTimeout(() => {
-      swapVisual();
-      frame.classList.remove("is-fade");
-    }, 160);
-  } else {
-    swapVisual();
+  if (img) {
+    img.src = era.image || "";
+    img.alt = locale.title || historyYear(era, historyEra, eras);
   }
+  if (host) host.textContent = era.host || "";
   if (body) {
-    note.classList.remove("is-expanded");
+    note.classList.remove("is-expanded", "swap");
     body.textContent = locale.note || "";
-    if (animate && motionOk) {
-      note.classList.remove("swap");
-      void note.offsetWidth;
-      note.classList.add("swap");
-    }
+    const facts = root.querySelector("#history-facts");
+    if (facts) facts.outerHTML = historyFactsHtml(locale);
     if (typeof syncNoteExpand === "function") {
       window.requestAnimationFrame(() => syncNoteExpand(note));
     }
@@ -153,9 +143,13 @@ function paintHistory(keepEra, scrollTimeline) {
   root.innerHTML = `
     <div class="project-history__copy">
       <h2 class="project-history__name">${esc(t.history)}</h2>
+      <div class="actions">
+        <button type="button" class="icon-btn" data-go="home" aria-label="${esc(t.back)}">${icon("back")}${tip(t.back)}</button>
+      </div>
       <div class="note" id="history-note">
         <p class="note-body is-clamped">${esc(locale.note || "")}</p>
         <button type="button" class="note-more" data-history-more hidden aria-expanded="false">${esc(t.seeMore)}</button>
+        ${historyFactsHtml(locale)}
       </div>
     </div>
     <div class="project-history__aside">

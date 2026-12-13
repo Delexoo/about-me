@@ -32,10 +32,12 @@ const projects = [
         en: {
           title: "UTIL Framework",
           note: "OrbINT started as UTIL Framework: a dark, category-first shell with a stacked sidebar of OSINT, conversion, AI, downloaders, and security tools. It was a directory more than an investigation desk - pick a bucket, scan the list, keep moving. That layout proved the catalog idea before identities, cases, and a live workspace existed. The visual language (near-black canvas, tight labels, utility over chrome) is what later OrbINT still borrows from.",
+          facts: ["Tool directory", "OSINT catalog", "Dark UI"],
         },
         es: {
           title: "UTIL Framework",
           note: "OrbINT nació como UTIL Framework: una cáscara oscura por categorías, con barra lateral de OSINT, conversión, IA, descargas y seguridad. Era más un directorio que un escritorio de investigación: eliges un cubo, recorres la lista y sigues. Ese layout demostró la idea del catálogo antes de que existieran identidades, casos y un workspace vivo. El lenguaje visual (lienzo casi negro, etiquetas cerradas, utilidad sobre chrome) es lo que OrbINT todavía hereda.",
+          facts: ["Directorio", "Catálogo OSINT", "UI oscura"],
         },
       },
       {
@@ -45,10 +47,12 @@ const projects = [
         en: {
           title: "First workspace shell",
           note: "The first OrbINT workspace put a Dossier beside the orbit: a subject casebook on the left (name, case number, phone, life, online, device) and a field graph on a dark grid. Tabs across the top - OrbINT, Dossier, Maps, Timeline, Whiteboard, Notepad, Harvester, Case File - turned a tool list into rooms you could work in. Profiles stayed on-device. This shell is where reconnaissance stopped being a directory and started being a case.",
+          facts: ["Dossier", "Field graph", "Local-first"],
         },
         es: {
           title: "Primera cáscara del workspace",
           note: "El primer workspace de OrbINT puso un Dossier junto a la órbita: expediente del sujeto a la izquierda (nombre, caso, teléfono, vida, online, dispositivo) y un grafo de campos sobre una grilla oscura. Las pestañas de arriba - OrbINT, Dossier, Maps, Timeline, Whiteboard, Notepad, Harvester, Case File - convirtieron una lista de herramientas en salas de trabajo. Los perfiles se quedaban en el dispositivo. Aquí el reconocimiento dejó de ser un directorio y pasó a ser un caso.",
+          facts: ["Dossier", "Grafo de campos", "Local-first"],
         },
       },
       {
@@ -58,10 +62,12 @@ const projects = [
         en: {
           title: "Current investigation UI",
           note: "The current OrbINT UI is the rebuilt investigation surface: a denser identity graph, city cameras and maps, event timelines, whiteboard evidence, notepad, and Harvester in one local-first desk. Case File still packages the work for handoff. Live Sharing and access controls sit on top of the same privacy stance - nothing has to leave the browser unless you send it. This is the product face orbint.net ships today, tighter and more operational than the first shell.",
+          facts: ["Identity graph", "City cameras", "Live Sharing"],
         },
         es: {
           title: "UI actual de investigación",
           note: "La UI actual de OrbINT es la superficie reconstruida: grafo de identidad más denso, cámaras y mapas, timelines, whiteboard, notepad y Harvester en un mismo escritorio local-first. Case File sigue empaquetando el trabajo para entregarlo. Live Sharing y controles de acceso se apoyan en la misma postura de privacidad: nada sale del navegador si tú no lo envías. Esta es la cara que orbint.net publica hoy, más cerrada y operativa que la primera cáscara.",
+          facts: ["Grafo de identidad", "Cámaras", "Live Sharing"],
         },
       },
     ],
@@ -96,10 +102,12 @@ const projects = [
         en: {
           title: "QuoteAI first homepage",
           note: "Before the rename, this was QuoteAI: a student-tool homepage with a grid hero, search, and a curated set of free and free-tier apps. The pitch was simple - find something useful for class without paying. That first quoteai.org pass is the seed of freeuniversitytools: same audience, smaller catalog, and a marketing site more than a living directory. Everything after this era is a growth of that homepage.",
+          facts: ["quoteai.org", "Student tools", "Curated set"],
         },
         es: {
           title: "Primera home de QuoteAI",
           note: "Antes del cambio de nombre esto era QuoteAI: una home de herramientas para estudiantes con hero en grilla, búsqueda y un set curado de apps gratis o de plan gratuito. La promesa era simple: encontrar algo útil para clase sin pagar. Ese primer pase de quoteai.org es la semilla de freeuniversitytools: misma audiencia, catálogo más chico, y más sitio de marketing que directorio vivo. Todo lo que sigue crece a partir de esa home.",
+          facts: ["quoteai.org", "Herramientas", "Set curado"],
         },
       },
       {
@@ -109,10 +117,12 @@ const projects = [
         en: {
           title: "Quote glass redesign",
           note: "Quote3 was the glass redesign: frosted panels, a lighter landing, and a cleaner search pass while the product was still quoteai.org. It did not change what the site was - student tools - but it pushed the visual language toward the later freeuniversitytools look. This era is the last big brand experiment before the QuoteAI name started to get in the way.",
+          facts: ["Glass UI", "quoteai.org", "Search"],
         },
         es: {
           title: "Rediseño glass de Quote",
           note: "Quote3 fue el rediseño glass: paneles esmerilados, un landing más claro y una búsqueda más limpia mientras el producto seguía siendo quoteai.org. No cambió qué era el sitio - herramientas para estudiantes - pero acercó el lenguaje visual a lo que luego sería freeuniversitytools. Esta era es el último gran experimento de marca antes de que el nombre QuoteAI empezara a estorbar.",
+          facts: ["UI glass", "quoteai.org", "Búsqueda"],
         },
       },
       {
@@ -122,10 +132,12 @@ const projects = [
         en: {
           title: "Last quoteai.org",
           note: "The last quoteai.org homepage in the archive, right before the rename. Search and the catalog were already the center of the page; the QuoteAI story was wrapping up. This snapshot is the handoff: same student-tools mission, new name about to land. After this, the domain and the brand become freeuniversitytools.",
+          facts: ["Catalog home", "Before rename", "quoteai.org"],
         },
         es: {
           title: "Último quoteai.org",
           note: "La última home de quoteai.org en el archivo, justo antes del cambio de nombre. La búsqueda y el catálogo ya eran el centro; la historia de QuoteAI se estaba cerrando. Esta captura es el relevo: misma misión de herramientas para estudiantes, nombre nuevo a punto de aterrizar. Después, el dominio y la marca pasan a ser freeuniversitytools.",
+          facts: ["Home catálogo", "Antes del nombre", "quoteai.org"],
         },
       },
       {
@@ -135,10 +147,12 @@ const projects = [
         en: {
           title: "First freeuniversitytools",
           note: "The first committed freeuniversitytools directory after dropping QuoteAI. The site became an honest catalog: categories, links, and a name that said what it was. No more quote-generator framing - just free and free-tier tools for students, growing in public. This is the moment the product and the URL finally matched.",
+          facts: ["Directory", "New name", "Categories"],
         },
         es: {
           title: "Primer freeuniversitytools",
           note: "El primer directorio committed de freeuniversitytools tras dejar QuoteAI. El sitio pasó a ser un catálogo honesto: categorías, enlaces y un nombre que decía lo que era. Se acabó el marco de generador de citas: solo herramientas gratis o de plan gratuito para estudiantes, creciendo en público. Aquí el producto y la URL por fin coincidieron.",
+          facts: ["Directorio", "Nombre nuevo", "Categorías"],
         },
       },
       {
@@ -148,10 +162,12 @@ const projects = [
         en: {
           title: "Homepage redesign",
           note: "Mid-growth, the homepage was rebuilt into sections with stronger student search and a clearer phone layout. The catalog was already large enough that dumping everything in one scroll no longer worked. This pass is about finding a tool fast - filters, structure, and a home that could still make sense as thousands of entries landed.",
+          facts: ["Sections", "Student search", "Phone layout"],
         },
         es: {
           title: "Rediseño de la home",
           note: "A mitad del crecimiento, la home se reconstruyó en secciones, con búsqueda más fuerte para estudiantes y un layout móvil más claro. El catálogo ya era demasiado grande para un solo scroll. Este pase trata de encontrar una herramienta rápido: filtros, estructura y una home que siguiera teniendo sentido con miles de entradas.",
+          facts: ["Secciones", "Búsqueda", "Layout móvil"],
         },
       },
       {
@@ -161,10 +177,12 @@ const projects = [
         en: {
           title: "Search-first home",
           note: "Search became the front door. The catalog-forward rebuild leaned on FMHY-scale growth, a PWA install path, and a home that assumed you already knew you wanted a tool. Less hero, more find-it. This is the version where freeuniversitytools starts to feel like infrastructure for students, not a landing page with a list attached.",
+          facts: ["Search first", "PWA", "FMHY-scale"],
         },
         es: {
           title: "Home centrada en búsqueda",
           note: "La búsqueda pasó a ser la puerta. La reconstrucción orientada al catálogo se apoyó en el crecimiento estilo FMHY, una PWA para instalar y una home que asume que ya quieres una herramienta. Menos hero, más encontrarlo. Es la versión en la que freeuniversitytools empieza a sentirse como infraestructura para estudiantes, no un landing con una lista pegada.",
+          facts: ["Búsqueda", "PWA", "Escala FMHY"],
         },
       },
       {
@@ -174,10 +192,12 @@ const projects = [
         en: {
           title: "Living tools graph",
           note: "The living tools graph is what students open today: a soft Obsidian-style map of categories you can pan, filter, and click into. Eighteen thousand-plus tools sit behind that picture - AI, study, books, repos, sites - without an account. The directory is still there; the graph is how you wander it. This is the current freeuniversitytools face.",
+          facts: ["Live graph", "18K+ tools", "No account"],
         },
         es: {
           title: "Grafo vivo de herramientas",
           note: "El grafo vivo es lo que los estudiantes abren hoy: un mapa suave estilo Obsidian de categorías para panear, filtrar y entrar. Más de dieciocho mil herramientas detrás de esa imagen - IA, estudio, libros, repos, sitios - sin cuenta. El directorio sigue ahí; el grafo es cómo se recorre. Esta es la cara actual de freeuniversitytools.",
+          facts: ["Grafo vivo", "+18K tools", "Sin cuenta"],
         },
       },
     ],
@@ -212,10 +232,12 @@ const projects = [
         en: {
           title: "Floating Windows player",
           note: "MusicWidget began as a floating Windows player: always on top, about 4 MB, playlists as ordinary folders on disk. A hotkey tucks it into the tray. Tracks can come from the web; there is no account and no ads. The point was music within reach while you work - a small open-source widget for Windows 10 and 11, not a streaming service.",
+          facts: ["Windows · 4 MB", "Always on top", "Folder playlists"],
         },
         es: {
           title: "Reproductor flotante de Windows",
           note: "MusicWidget nació como reproductor flotante para Windows: always on top, unos 4 MB, listas como carpetas normales en el disco. Un atajo lo guarda en la bandeja. Las pistas pueden venir de la web; no hay cuenta ni anuncios. La idea era tener la música a mano mientras trabajas: un widget open source chico para Windows 10 y 11, no un servicio de streaming.",
+          facts: ["Windows · 4 MB", "Always on top", "Listas carpeta"],
         },
       },
       {
@@ -225,10 +247,12 @@ const projects = [
         en: {
           title: "Product landing",
           note: "The public site wrapped the widget: downloads, help, and a short product story so someone who was not already in the repo could install it. GitHub Pages carried the landing. The app stayed the same small desktop player; this era is how it was explained and handed out - packaging and docs around a tool that still lived on disk.",
+          facts: ["GitHub Pages", "Downloads", "Docs"],
         },
         es: {
           title: "Landing del producto",
           note: "El sitio público envolvió el widget: descargas, ayuda e historia corta del producto para quien no estaba ya en el repo. GitHub Pages sostenía el landing. La app seguía siendo el mismo reproductor de escritorio; esta era es cómo se explicaba y se entregaba - empaque y docs alrededor de una herramienta que seguía viviendo en el disco.",
+          facts: ["GitHub Pages", "Descargas", "Docs"],
         },
       },
       {
@@ -238,10 +262,12 @@ const projects = [
         en: {
           title: "Current presentation",
           note: "How MusicWidget is framed now: same always-on-top player, tighter packaging, still no account. The portfolio card and the landing tell the same story - folder playlists, tray hide, tiny footprint. The idea did not get bigger; the presentation got cleaner so the widget reads as a finished product, not a side script.",
+          facts: ["Same player", "Cleaner packaging", "No account"],
         },
         es: {
           title: "Presentación actual",
           note: "Cómo se presenta MusicWidget ahora: el mismo reproductor always-on-top, empaque más cerrado, todavía sin cuenta. La carta del portfolio y el landing cuentan lo mismo - listas por carpetas, bandeja, huella mínima. La idea no creció; la presentación se limpió para que el widget se lea como producto terminado, no como un script de lado.",
+          facts: ["Mismo player", "Empaque limpio", "Sin cuenta"],
         },
       },
     ],
@@ -275,10 +301,12 @@ const projects = [
         en: {
           title: "Moonrise Studio landing",
           note: "An earlier Moonrise Studio landing from the archive: blue wash, tile gallery, Start earning plus Locate My Order. Same headline, different product page. This is the studio marketing site, not a generated client storefront.",
+          facts: ["Studio landing", "Tile gallery", "Locate order"],
         },
         es: {
           title: "Landing de Moonrise Studio",
           note: "Un landing anterior de Moonrise Studio en el archivo: wash azul, galería de tiles, Start earning y Locate My Order. El mismo titular, otra página de producto. Es el sitio de marketing del studio, no un storefront generado para un cliente.",
+          facts: ["Landing Studio", "Galería tiles", "Locate order"],
         },
       },
       {
@@ -288,10 +316,12 @@ const projects = [
         en: {
           title: "Current Moonrise",
           note: "Current Moonrise is the live private-agency surface: find nearby businesses still without a site, generate one, send them through built-in checkout, lift the watermark, keep 100% of the website price. Sites assemble from the UI library and deploy to Vercel, with a custom domain when the client is ready. This is the loop the product is built around now.",
+          facts: ["Private agency", "One-click sites", "100% website payout"],
         },
         es: {
           title: "Moonrise actual",
           note: "Moonrise actual es la superficie viva de agencia privada: encontrar negocios cercanos sin sitio, generar uno, pasarlos por el checkout, quitar la marca de agua y quedarte el 100% del precio del sitio. Los sitios se arman con la librería de UI y salen a Vercel, con dominio propio cuando el cliente lo pide. Este es el loop alrededor del que está armado el producto ahora.",
+          facts: ["Agencia privada", "Sitio en un clic", "100% del sitio"],
         },
       },
     ],
@@ -326,10 +356,12 @@ const projects = [
         en: {
           title: "Windows cape utility",
           note: "Capes++ started as a focused Windows tool for Java Edition 1.8.9: swap free official capes - Migrator, Vanilla, MCC, Cherry Blossom, and more - for any PNG you pick. It ships 75+ designs, the assets, and the Python source, with OptiFine capes turned off. Older UI shells barely survived in the vault; this is the product face that actually shipped, not a concept mock.",
+          facts: ["Java Edition", "75+ capes", "Windows"],
         },
         es: {
           title: "Utilidad de capas para Windows",
           note: "Capes++ nació como herramienta para Windows en Java Edition 1.8.9: cambiar capas oficiales gratis - Migrator, Vanilla, MCC, Cherry Blossom y más - por el PNG que elijas. Trae +75 diseños, los assets y el código Python, con las capas de OptiFine apagadas. Casi no quedaron shells de UI en el vault; esta es la cara del producto que se publicó, no un mock.",
+          facts: ["Java Edition", "+75 capas", "Windows"],
         },
       },
       {
@@ -339,10 +371,12 @@ const projects = [
         en: {
           title: "Stable shop release",
           note: "Later shop builds cleaned links and packaging without changing the job: still a cape swapper, still 75+ included designs, still full Python source you can read and extend. v1.7.1 is the stable Beacons release of that same utility - fewer broken edges, same workflow. If you used the first public build, this is the one you would point someone to now.",
+          facts: ["Beacons shop", "v1.7.1", "Full source"],
         },
         es: {
           title: "Release estable en la tienda",
           note: "Los builds de la tienda limpiaron enlaces y empaque sin cambiar el trabajo: sigue siendo un cambiador de capas, +75 diseños, código Python completo para leer y extender. v1.7.1 es el release estable en Beacons de esa misma utilidad - menos filos rotos, mismo flujo. Si usaste el primer build público, a este es al que mandarías a alguien ahora.",
+          facts: ["Tienda Beacons", "v1.7.1", "Código fuente"],
         },
       },
     ],
@@ -377,10 +411,12 @@ const projects = [
         en: {
           title: "First checklist shell",
           note: "The first Vibe Code Checklist shell was denser: a before-after layout that tried to show everything at once. It already asked whether a vibe-coded app was actually ready - 404s, titles, privacy copy, loading states, design that did not scream generated - but the page itself was heavy. This archive is the audit before it learned to get out of the way.",
+          facts: ["Before-after", "Dense shell", "Launch audit"],
         },
         es: {
           title: "Primera cáscara del checklist",
           note: "La primera cáscara de Vibe Code Checklist era más densa: un layout before-after que intentaba mostrar todo a la vez. Ya preguntaba si una app hecha con IA estaba lista - 404, títulos, privacidad, estados de carga, un diseño que no gritara “generado” - pero la página misma pesaba. Este archivo es la auditoría antes de aprender a no estorbar.",
+          facts: ["Before-after", "Cáscara densa", "Auditoría"],
         },
       },
       {
@@ -390,10 +426,12 @@ const projects = [
         en: {
           title: "Ship-readiness home",
           note: "The current checklist is the ship-readiness home: tick items in the browser, or paste one prompt into the agent that has your project open and get a self-contained HTML scorecard - done, missing, or not applicable. It is built for vibe-coded apps that look finished and still skip the boring launch work. This is the simple pass you use before you ship.",
+          facts: ["HTML scorecard", "Manual or agent", "Open source"],
         },
         es: {
           title: "Home de listo-para-publicar",
           note: "El checklist actual es la home de listo-para-publicar: marca ítems en el navegador, o pega un prompt en el agente que tenga tu proyecto abierto y obtén un informe HTML - hecho, falta, o no aplica. Está hecho para apps vibe-coded que parecen listas y aún se saltan el trabajo aburrido de lanzar. Este es el pase simple que usas antes de publicar.",
+          facts: ["Informe HTML", "Manual o agente", "Código abierto"],
         },
       },
     ],
