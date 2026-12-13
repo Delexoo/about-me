@@ -311,7 +311,13 @@ body.is-flipping .browser img { transition: none; }
   border-radius: 0 999px 999px 999px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.15s var(--ease);
+  scale: 0.92;
+  translate: 0 8px;
+  transform-origin: top left;
+  transition:
+    opacity 240ms var(--ease),
+    scale 360ms var(--ease),
+    translate 360ms var(--ease);
 }
 
 .visit-tip__mark {
@@ -332,13 +338,33 @@ body.is-flipping .browser img { transition: none; }
   max-width: 28px;
 }
 
-.visit-tip.is-on { opacity: 1; }
+.visit-tip.is-on {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
 
-.visit-tip[data-corner="tr"] { border-radius: 999px 0 999px 999px; }
+.visit-tip[data-corner="tr"] {
+  border-radius: 999px 0 999px 999px;
+  transform-origin: top right;
+}
 
-.visit-tip[data-corner="bl"] { border-radius: 999px 999px 999px 0; }
+.visit-tip[data-corner="bl"] {
+  border-radius: 999px 999px 999px 0;
+  transform-origin: bottom left;
+  translate: 0 -8px;
+}
 
-.visit-tip[data-corner="br"] { border-radius: 999px 999px 0 999px; }
+.visit-tip[data-corner="br"] {
+  border-radius: 999px 999px 0 999px;
+  transform-origin: bottom right;
+  translate: 0 -8px;
+}
+
+.visit-tip.is-on[data-corner="bl"],
+.visit-tip.is-on[data-corner="br"] {
+  translate: 0 0;
+}
 
 .browser {
   position: absolute;

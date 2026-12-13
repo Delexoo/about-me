@@ -226,18 +226,18 @@ const projects = [
     },
     history: [
       {
-        image: "assets/history/music-site.webp?v=2",
-        host: "delexoo.github.io/MusicWidget",
+        image: "assets/history/music-site.webp?v=3",
+        host: "delexoo.github.io/beats",
         date: "2025",
         en: {
-          title: "Split marketing landing",
-          note: "An earlier MusicWidget site from the archive: big MusicWidget. headline on the left, Windows desktop preview on the right, chapter dots, Download for Windows plus View on GitHub. Hint cards sat under the mock. GitHub Pages still hosted it. This is the fuller product landing before the page collapsed into the current centered laptop hero.",
-          facts: ["Split hero", "Chapter rail", "GitHub Pages"],
+          title: "First Beats landing",
+          note: "The oldest public landing, from when the player was still called Beats: a plain Beats. headline, a short download pitch, and a Windows desktop preview of the floating widget. Download for Windows and View on GitHub sat under the copy, with drag, hide, and hover hints under the mock. GitHub Pages served it at delexoo.github.io/beats before the later MusicWidget branding and the current centered laptop hero.",
+          facts: ["Beats", "Split hero", "GitHub Pages"],
         },
         es: {
-          title: "Landing de marketing partido",
-          note: "Un sitio anterior de MusicWidget en el archivo: titular grande MusicWidget. a la izquierda, preview de escritorio Windows a la derecha, puntos de capítulo, Download for Windows y View on GitHub. Las tarjetas de tips iban bajo el mock. GitHub Pages lo hospedaba. Es el landing de producto más lleno, antes de que la página se colapsara al hero centrado de laptop actual.",
-          facts: ["Hero partido", "Riel de capítulos", "GitHub Pages"],
+          title: "Primer landing de Beats",
+          note: "El landing público más antiguo, de cuando el reproductor todavía se llamaba Beats: titular simple Beats., un pitch corto de descarga y una preview de escritorio Windows del widget flotante. Download for Windows y View on GitHub iban bajo el texto, con pistas de arrastrar, ocultar y hover bajo el mock. GitHub Pages lo servía en delexoo.github.io/beats antes de la marca MusicWidget y del hero centrado de laptop actual.",
+          facts: ["Beats", "Hero partido", "GitHub Pages"],
         },
       },
       {

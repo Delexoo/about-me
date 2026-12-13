@@ -259,11 +259,13 @@ function bindCursor() {
       if (visit.textContent !== label) visit.textContent = label;
     } else if (linkTipHtml) {
       if (visit.innerHTML !== linkTipHtml) visit.innerHTML = linkTipHtml;
-    } else if (visit.textContent) {
-      visit.textContent = "";
     }
     const show = cardTip || !!linkTipHtml;
-    visit.hidden = false;
+    if (visit.hidden) {
+      visit.hidden = false;
+      visit.classList.remove("is-on");
+      void visit.offsetWidth;
+    }
     visit.classList.toggle("is-on", show);
     if (!show) return;
     const width = visit.offsetWidth;
