@@ -1,3 +1,4 @@
 .env
 .vscode/
-history/snapshots/
+/history/
+/_empty_del/

@@ -28,27 +28,27 @@ const projects = [
       {
         image: "assets/history/fut-downloads.webp?v=1",
         host: "util framework",
-        date: "Early archive",
+        date: "2024",
         en: {
           title: "UTIL Framework",
-          note: "Early dark UTIL shell with category sidebar — groundwork before the first OrbINT workspace UI.",
+          note: "OrbINT started as UTIL Framework: a dark, category-first shell with a stacked sidebar of OSINT, conversion, AI, downloaders, and security tools. It was a directory more than an investigation desk - pick a bucket, scan the list, keep moving. That layout proved the catalog idea before identities, cases, and a live workspace existed. The visual language (near-black canvas, tight labels, utility over chrome) is what later OrbINT still borrows from.",
         },
         es: {
           title: "UTIL Framework",
-          note: "Cáscara UTIL oscura temprana con barra de categorías — base antes de la primera UI de workspace de OrbINT.",
+          note: "OrbINT nació como UTIL Framework: una cáscara oscura por categorías, con barra lateral de OSINT, conversión, IA, descargas y seguridad. Era más un directorio que un escritorio de investigación: eliges un cubo, recorres la lista y sigues. Ese layout demostró la idea del catálogo antes de que existieran identidades, casos y un workspace vivo. El lenguaje visual (lienzo casi negro, etiquetas cerradas, utilidad sobre chrome) es lo que OrbINT todavía hereda.",
         },
       },
       {
-        image: "assets/history/orb-old.webp?v=2",
+        image: "assets/history/orb-old.webp?v=5",
         host: "orbint.net",
         date: "2025",
         en: {
           title: "First workspace shell",
-          note: "Early OrbINT.old Dossier: subject casebook on the left, orbit fields on the grid, and the first workspace chrome.",
+          note: "The first OrbINT workspace put a Dossier beside the orbit: a subject casebook on the left (name, case number, phone, life, online, device) and a field graph on a dark grid. Tabs across the top - OrbINT, Dossier, Maps, Timeline, Whiteboard, Notepad, Harvester, Case File - turned a tool list into rooms you could work in. Profiles stayed on-device. This shell is where reconnaissance stopped being a directory and started being a case.",
         },
         es: {
           title: "Primera cáscara del workspace",
-          note: "Dossier temprano de OrbINT.old: expediente del sujeto a la izquierda, campos en la órbita y el primer chrome del workspace.",
+          note: "El primer workspace de OrbINT puso un Dossier junto a la órbita: expediente del sujeto a la izquierda (nombre, caso, teléfono, vida, online, dispositivo) y un grafo de campos sobre una grilla oscura. Las pestañas de arriba - OrbINT, Dossier, Maps, Timeline, Whiteboard, Notepad, Harvester, Case File - convirtieron una lista de herramientas en salas de trabajo. Los perfiles se quedaban en el dispositivo. Aquí el reconocimiento dejó de ser un directorio y pasó a ser un caso.",
         },
       },
       {
@@ -57,11 +57,11 @@ const projects = [
         date: "2026",
         en: {
           title: "Current investigation UI",
-          note: "The rebuilt OrbINT surface with denser case tooling, maps, timelines, and a tighter OSINT workflow.",
+          note: "The current OrbINT UI is the rebuilt investigation surface: a denser identity graph, city cameras and maps, event timelines, whiteboard evidence, notepad, and Harvester in one local-first desk. Case File still packages the work for handoff. Live Sharing and access controls sit on top of the same privacy stance - nothing has to leave the browser unless you send it. This is the product face orbint.net ships today, tighter and more operational than the first shell.",
         },
         es: {
           title: "UI actual de investigación",
-          note: "La superficie reconstruida de OrbINT con más herramientas de caso, mapas, timelines y un flujo OSINT más cerrado.",
+          note: "La UI actual de OrbINT es la superficie reconstruida: grafo de identidad más denso, cámaras y mapas, timelines, whiteboard, notepad y Harvester en un mismo escritorio local-first. Case File sigue empaquetando el trabajo para entregarlo. Live Sharing y controles de acceso se apoyan en la misma postura de privacidad: nada sale del navegador si tú no lo envías. Esta es la cara que orbint.net publica hoy, más cerrada y operativa que la primera cáscara.",
         },
       },
     ],
@@ -72,7 +72,7 @@ const projects = [
     repo: "https://github.com/Delexoo/freeuniversitytools",
     host: "freeuniversitytools.com",
     image: "assets/freeuniversitytools.webp?v=4",
-    icon: "assets/apps/freeuniversitytools.webp?v=1",
+    icon: "assets/apps/freeuniversitytools.webp?v=2",
     tint: "#eef4f1",
     wash: "#c9ddd3",
     tag: "Visit now!",
@@ -92,92 +92,92 @@ const projects = [
       {
         image: "assets/history/fut-quote.webp?v=1",
         host: "quoteai.org",
-        date: "Sep 2025",
+        date: "2025",
         en: {
           title: "QuoteAI first homepage",
-          note: "The QuoteAI era that later became freeuniversitytools — grid hero, search, and curated student tools.",
+          note: "Before the rename, this was QuoteAI: a student-tool homepage with a grid hero, search, and a curated set of free and free-tier apps. The pitch was simple - find something useful for class without paying. That first quoteai.org pass is the seed of freeuniversitytools: same audience, smaller catalog, and a marketing site more than a living directory. Everything after this era is a growth of that homepage.",
         },
         es: {
           title: "Primera home de QuoteAI",
-          note: "La era QuoteAI que luego se convirtió en freeuniversitytools: hero con grilla, búsqueda y herramientas curadas.",
+          note: "Antes del cambio de nombre esto era QuoteAI: una home de herramientas para estudiantes con hero en grilla, búsqueda y un set curado de apps gratis o de plan gratuito. La promesa era simple: encontrar algo útil para clase sin pagar. Ese primer pase de quoteai.org es la semilla de freeuniversitytools: misma audiencia, catálogo más chico, y más sitio de marketing que directorio vivo. Todo lo que sigue crece a partir de esa home.",
         },
       },
       {
         image: "assets/history/fut-quote3.webp?v=1",
         host: "quoteai.org",
-        date: "Sep 2025",
+        date: "2025",
         en: {
           title: "Quote glass redesign",
-          note: "Quote3 pushed a glassier landing pass before quoteai.org was retired.",
+          note: "Quote3 was the glass redesign: frosted panels, a lighter landing, and a cleaner search pass while the product was still quoteai.org. It did not change what the site was - student tools - but it pushed the visual language toward the later freeuniversitytools look. This era is the last big brand experiment before the QuoteAI name started to get in the way.",
         },
         es: {
           title: "Rediseño glass de Quote",
-          note: "Quote3 empujó un landing más glass antes de retirar quoteai.org.",
+          note: "Quote3 fue el rediseño glass: paneles esmerilados, un landing más claro y una búsqueda más limpia mientras el producto seguía siendo quoteai.org. No cambió qué era el sitio - herramientas para estudiantes - pero acercó el lenguaje visual a lo que luego sería freeuniversitytools. Esta era es el último gran experimento de marca antes de que el nombre QuoteAI empezara a estorbar.",
         },
       },
       {
         image: "assets/history/fut-quoteai-org.webp?v=1",
         host: "quoteai.org",
-        date: "Oct 2025",
+        date: "2025",
         en: {
           title: "Last quoteai.org",
-          note: "Final saved quoteai.org homepage from the QuoteAI-Website archive before the rename.",
+          note: "The last quoteai.org homepage in the archive, right before the rename. Search and the catalog were already the center of the page; the QuoteAI story was wrapping up. This snapshot is the handoff: same student-tools mission, new name about to land. After this, the domain and the brand become freeuniversitytools.",
         },
         es: {
           title: "Último quoteai.org",
-          note: "Última home guardada de quoteai.org del archivo QuoteAI-Website antes del cambio de nombre.",
+          note: "La última home de quoteai.org en el archivo, justo antes del cambio de nombre. La búsqueda y el catálogo ya eran el centro; la historia de QuoteAI se estaba cerrando. Esta captura es el relevo: misma misión de herramientas para estudiantes, nombre nuevo a punto de aterrizar. Después, el dominio y la marca pasan a ser freeuniversitytools.",
         },
       },
       {
         image: "assets/history/fut-001.webp?v=1",
         host: "freeuniversitytools.com",
-        date: "Mar 2026",
+        date: "2026",
         en: {
           title: "First freeuniversitytools",
-          note: "The first committed freeuniversitytools directory after leaving the QuoteAI name behind.",
+          note: "The first committed freeuniversitytools directory after dropping QuoteAI. The site became an honest catalog: categories, links, and a name that said what it was. No more quote-generator framing - just free and free-tier tools for students, growing in public. This is the moment the product and the URL finally matched.",
         },
         es: {
           title: "Primer freeuniversitytools",
-          note: "El primer directorio committed de freeuniversitytools tras dejar atrás el nombre QuoteAI.",
+          note: "El primer directorio committed de freeuniversitytools tras dejar QuoteAI. El sitio pasó a ser un catálogo honesto: categorías, enlaces y un nombre que decía lo que era. Se acabó el marco de generador de citas: solo herramientas gratis o de plan gratuito para estudiantes, creciendo en público. Aquí el producto y la URL por fin coincidieron.",
         },
       },
       {
         image: "assets/history/fut-018.webp?v=1",
         host: "freeuniversitytools.com",
-        date: "Jul 2026",
+        date: "2026",
         en: {
           title: "Homepage redesign",
-          note: "Sections, advanced student search, and a clearer mobile pass mid-catalog growth.",
+          note: "Mid-growth, the homepage was rebuilt into sections with stronger student search and a clearer phone layout. The catalog was already large enough that dumping everything in one scroll no longer worked. This pass is about finding a tool fast - filters, structure, and a home that could still make sense as thousands of entries landed.",
         },
         es: {
           title: "Rediseño de la home",
-          note: "Secciones, búsqueda avanzada para estudiantes y un pase móvil más claro a mitad del crecimiento del catálogo.",
+          note: "A mitad del crecimiento, la home se reconstruyó en secciones, con búsqueda más fuerte para estudiantes y un layout móvil más claro. El catálogo ya era demasiado grande para un solo scroll. Este pase trata de encontrar una herramienta rápido: filtros, estructura y una home que siguiera teniendo sentido con miles de entradas.",
         },
       },
       {
         image: "assets/history/fut-024.webp?v=1",
         host: "freeuniversitytools.com",
-        date: "Sep 2026",
+        date: "2026",
         en: {
           title: "Search-first home",
-          note: "Catalog-forward rebuild with FMHY growth, PWA install, and search as the main entry.",
+          note: "Search became the front door. The catalog-forward rebuild leaned on FMHY-scale growth, a PWA install path, and a home that assumed you already knew you wanted a tool. Less hero, more find-it. This is the version where freeuniversitytools starts to feel like infrastructure for students, not a landing page with a list attached.",
         },
         es: {
           title: "Home centrada en búsqueda",
-          note: "Reconstrucción orientada al catálogo con crecimiento FMHY, PWA e instalación, y la búsqueda como entrada principal.",
+          note: "La búsqueda pasó a ser la puerta. La reconstrucción orientada al catálogo se apoyó en el crecimiento estilo FMHY, una PWA para instalar y una home que asume que ya quieres una herramienta. Menos hero, más encontrarlo. Es la versión en la que freeuniversitytools empieza a sentirse como infraestructura para estudiantes, no un landing con una lista pegada.",
         },
       },
       {
         image: "assets/history/fut-027.webp?v=1",
         host: "freeuniversitytools.com",
-        date: "Nov 2026",
+        date: "2026",
         en: {
           title: "Living tools graph",
-          note: "Soft Obsidian-style category graph — the current map students browse today.",
+          note: "The living tools graph is what students open today: a soft Obsidian-style map of categories you can pan, filter, and click into. Eighteen thousand-plus tools sit behind that picture - AI, study, books, repos, sites - without an account. The directory is still there; the graph is how you wander it. This is the current freeuniversitytools face.",
         },
         es: {
           title: "Grafo vivo de herramientas",
-          note: "Grafo suave estilo Obsidian por categorías — el mapa que los estudiantes exploran hoy.",
+          note: "El grafo vivo es lo que los estudiantes abren hoy: un mapa suave estilo Obsidian de categorías para panear, filtrar y entrar. Más de dieciocho mil herramientas detrás de esa imagen - IA, estudio, libros, repos, sitios - sin cuenta. El directorio sigue ahí; el grafo es cómo se recorre. Esta es la cara actual de freeuniversitytools.",
         },
       },
     ],
@@ -208,40 +208,40 @@ const projects = [
       {
         image: "assets/history/music-app.webp?v=1",
         host: "MusicWidget.exe",
-        date: "Desktop",
+        date: "2024",
         en: {
           title: "Floating Windows player",
-          note: "The always-on-top desktop widget — folder playlists, tray hide, and a tiny footprint on Windows 10/11.",
+          note: "MusicWidget began as a floating Windows player: always on top, about 4 MB, playlists as ordinary folders on disk. A hotkey tucks it into the tray. Tracks can come from the web; there is no account and no ads. The point was music within reach while you work - a small open-source widget for Windows 10 and 11, not a streaming service.",
         },
         es: {
           title: "Reproductor flotante de Windows",
-          note: "El widget de escritorio always-on-top: listas por carpetas, ocultar en bandeja y huella mínima en Windows 10/11.",
+          note: "MusicWidget nació como reproductor flotante para Windows: always on top, unos 4 MB, listas como carpetas normales en el disco. Un atajo lo guarda en la bandeja. Las pistas pueden venir de la web; no hay cuenta ni anuncios. La idea era tener la música a mano mientras trabajas: un widget open source chico para Windows 10 y 11, no un servicio de streaming.",
         },
       },
       {
         image: "assets/history/music-site.webp?v=1",
         host: "delexoo.github.io/MusicWidget",
-        date: "Site",
+        date: "2025",
         en: {
           title: "Product landing",
-          note: "The public MusicWidget website with downloads, help pages, and the product story around the widget.",
+          note: "The public site wrapped the widget: downloads, help, and a short product story so someone who was not already in the repo could install it. GitHub Pages carried the landing. The app stayed the same small desktop player; this era is how it was explained and handed out - packaging and docs around a tool that still lived on disk.",
         },
         es: {
           title: "Landing del producto",
-          note: "El sitio público de MusicWidget con descargas, ayuda y la historia del producto alrededor del widget.",
+          note: "El sitio público envolvió el widget: descargas, ayuda e historia corta del producto para quien no estaba ya en el repo. GitHub Pages sostenía el landing. La app seguía siendo el mismo reproductor de escritorio; esta era es cómo se explicaba y se entregaba - empaque y docs alrededor de una herramienta que seguía viviendo en el disco.",
         },
       },
       {
         image: "assets/history/music-now.webp?v=1",
         host: "delexoo.github.io/MusicWidget",
-        date: "Now",
+        date: "2026",
         en: {
           title: "Current presentation",
-          note: "How MusicWidget is framed on the portfolio today — same floating-player idea, tighter packaging.",
+          note: "How MusicWidget is framed now: same always-on-top player, tighter packaging, still no account. The portfolio card and the landing tell the same story - folder playlists, tray hide, tiny footprint. The idea did not get bigger; the presentation got cleaner so the widget reads as a finished product, not a side script.",
         },
         es: {
           title: "Presentación actual",
-          note: "Cómo se presenta MusicWidget en el portfolio hoy: la misma idea de reproductor flotante, empaquetado más cerrado.",
+          note: "Cómo se presenta MusicWidget ahora: el mismo reproductor always-on-top, empaque más cerrado, todavía sin cuenta. La carta del portfolio y el landing cuentan lo mismo - listas por carpetas, bandeja, huella mínima. La idea no creció; la presentación se limpió para que el widget se lea como producto terminado, no como un script de lado.",
         },
       },
     ],
@@ -258,53 +258,40 @@ const projects = [
     en: {
       sub: "Private website agency",
       note: "A private website agency.",
-      desc: "Moonrise is a private website agency: it finds nearby businesses that still have no site, generates a working one in a single click, and lets you sell it. The owner pays through the built-in checkout, the watermark comes off, and the creator keeps 90%. Sites are assembled from its own UI library and deploy to Vercel, with a custom domain when the client is ready for one.",
-      facts: ["Private agency", "One-click sites", "90% creator cut"],
+      desc: "Moonrise is a private website agency: it finds nearby businesses that still have no site, generates a working one in a single click, and lets you sell it. The owner pays through the built-in checkout, the watermark comes off, and the creator keeps 100% of the website price. Sites are assembled from its own UI library and deploy to Vercel, with a custom domain when the client is ready for one.",
+      facts: ["Private agency", "One-click sites", "100% website payout"],
     },
     es: {
       sub: "Agencia web privada",
       note: "Una agencia privada de sitios web.",
-      desc: "Moonrise es una agencia privada de sitios web: encuentra negocios cercanos que aún no tienen sitio, genera uno funcional con un clic y te deja venderlo. El dueño paga con el checkout integrado, la marca de agua desaparece y el creador se queda con el 90%. Los sitios se arman con su propia librería de UI y se publican en Vercel, con dominio propio cuando el cliente lo necesita.",
-      facts: ["Agencia privada", "Sitio en un clic", "90% al creador"],
+      desc: "Moonrise es una agencia privada de sitios web: encuentra negocios cercanos que aún no tienen sitio, genera uno funcional con un clic y te deja venderlo. El dueño paga con el checkout integrado, la marca de agua desaparece y el creador se queda con el 100% del precio del sitio. Los sitios se arman con su propia librería de UI y se publican en Vercel, con dominio propio cuando el cliente lo necesita.",
+      facts: ["Agencia privada", "Sitio en un clic", "100% del sitio"],
     },
     history: [
       {
-        image: "assets/history/moon-template.webp?v=1",
-        host: "moonrise-template",
-        date: "Template",
+        image: "assets/history/moon-studio.webp?v=1",
+        host: "trymoonrise.com",
+        date: "2025",
         en: {
-          title: "Site template kit",
-          note: "moonrise-template — the early generated-site shell and UI kit Moonrise ships from.",
+          title: "Moonrise Studio landing",
+          note: "An earlier Moonrise Studio landing from the archive: blue wash, tile gallery, Start earning plus Locate My Order. Same headline, different product page. This is the studio marketing site, not a generated client storefront.",
         },
         es: {
-          title: "Kit de plantilla de sitio",
-          note: "moonrise-template: la cáscara temprana de sitios generados y el kit de UI del que parte Moonrise.",
+          title: "Landing de Moonrise Studio",
+          note: "Un landing anterior de Moonrise Studio en el archivo: wash azul, galería de tiles, Start earning y Locate My Order. El mismo titular, otra página de producto. Es el sitio de marketing del studio, no un storefront generado para un cliente.",
         },
       },
       {
-        image: "assets/history/moon-ship.webp?v=1",
+        image: "assets/history/moon-now.webp?v=2",
         host: "trymoonrise.com",
-        date: "Ship build",
-        en: {
-          title: "Moonrise-ship",
-          note: "A packaged agency build with lead tooling, watermark flow, and the first sellable site loop.",
-        },
-        es: {
-          title: "Moonrise-ship",
-          note: "Un build empaquetado de agencia con lead tooling, flujo de marca de agua y el primer loop vendible de sitios.",
-        },
-      },
-      {
-        image: "assets/history/moon-now.webp?v=1",
-        host: "trymoonrise.com",
-        date: "Now",
+        date: "2026",
         en: {
           title: "Current Moonrise",
-          note: "The live private-agency surface: find nearby businesses, generate, checkout, and keep the creator cut.",
+          note: "Current Moonrise is the live private-agency surface: find nearby businesses still without a site, generate one, send them through built-in checkout, lift the watermark, keep 100% of the website price. Sites assemble from the UI library and deploy to Vercel, with a custom domain when the client is ready. This is the loop the product is built around now.",
         },
         es: {
           title: "Moonrise actual",
-          note: "La superficie viva de agencia privada: encontrar negocios cercanos, generar, checkout y conservar el corte del creador.",
+          note: "Moonrise actual es la superficie viva de agencia privada: encontrar negocios cercanos sin sitio, generar uno, pasarlos por el checkout, quitar la marca de agua y quedarte el 100% del precio del sitio. Los sitios se arman con la librería de UI y salen a Vercel, con dominio propio cuando el cliente lo pide. Este es el loop alrededor del que está armado el producto ahora.",
         },
       },
     ],
@@ -335,27 +322,27 @@ const projects = [
       {
         image: "assets/history/capes-now.webp?v=1",
         host: "shop.beacons.ai",
-        date: "v1.x",
+        date: "2025",
         en: {
           title: "Windows cape utility",
-          note: "Capes++ started as a focused 1.8.9 Java Edition tool for swapping free official capes — Migrator, Vanilla, MCC, Cherry Blossom, and custom PNGs. Older UI shells were scarce in the vault; this is the product face that shipped.",
+          note: "Capes++ started as a focused Windows tool for Java Edition 1.8.9: swap free official capes - Migrator, Vanilla, MCC, Cherry Blossom, and more - for any PNG you pick. It ships 75+ designs, the assets, and the Python source, with OptiFine capes turned off. Older UI shells barely survived in the vault; this is the product face that actually shipped, not a concept mock.",
         },
         es: {
           title: "Utilidad de capas para Windows",
-          note: "Capes++ nació como una herramienta enfocada en Java Edition 1.8.9 para cambiar capas oficiales gratis — Migrator, Vanilla, MCC, Cherry Blossom y PNGs propios. Casi no quedaron shells de UI en el vault; esta es la cara del producto que se publicó.",
+          note: "Capes++ nació como herramienta para Windows en Java Edition 1.8.9: cambiar capas oficiales gratis - Migrator, Vanilla, MCC, Cherry Blossom y más - por el PNG que elijas. Trae +75 diseños, los assets y el código Python, con las capas de OptiFine apagadas. Casi no quedaron shells de UI en el vault; esta es la cara del producto que se publicó, no un mock.",
         },
       },
       {
         image: "assets/history/capes-now.webp?v=1",
         host: "shop.beacons.ai",
-        date: "v1.7.1",
+        date: "2026",
         en: {
           title: "Stable shop release",
-          note: "Later builds fixed links and packaging while keeping the same cape-swap workflow, 75+ included designs, and full Python source.",
+          note: "Later shop builds cleaned links and packaging without changing the job: still a cape swapper, still 75+ included designs, still full Python source you can read and extend. v1.7.1 is the stable Beacons release of that same utility - fewer broken edges, same workflow. If you used the first public build, this is the one you would point someone to now.",
         },
         es: {
           title: "Release estable en la tienda",
-          note: "Builds posteriores arreglaron enlaces y empaquetado, manteniendo el mismo flujo de cambio de capas, +75 diseños y el código Python completo.",
+          note: "Los builds de la tienda limpiaron enlaces y empaque sin cambiar el trabajo: sigue siendo un cambiador de capas, +75 diseños, código Python completo para leer y extender. v1.7.1 es el release estable en Beacons de esa misma utilidad - menos filos rotos, mismo flujo. Si usaste el primer build público, a este es al que mandarías a alguien ahora.",
         },
       },
     ],
@@ -386,27 +373,27 @@ const projects = [
       {
         image: "assets/history/vibe-before.webp?v=1",
         host: "before-after/before",
-        date: "Before",
+        date: "2025",
         en: {
           title: "First checklist shell",
-          note: "Archived before-after/before build — denser early layout before the ship-readiness audit was simplified.",
+          note: "The first Vibe Code Checklist shell was denser: a before-after layout that tried to show everything at once. It already asked whether a vibe-coded app was actually ready - 404s, titles, privacy copy, loading states, design that did not scream generated - but the page itself was heavy. This archive is the audit before it learned to get out of the way.",
         },
         es: {
           title: "Primera cáscara del checklist",
-          note: "Build archivado before-after/before: layout temprano más denso antes de simplificar la auditoría previa al lanzamiento.",
+          note: "La primera cáscara de Vibe Code Checklist era más densa: un layout before-after que intentaba mostrar todo a la vez. Ya preguntaba si una app hecha con IA estaba lista - 404, títulos, privacidad, estados de carga, un diseño que no gritara “generado” - pero la página misma pesaba. Este archivo es la auditoría antes de aprender a no estorbar.",
         },
       },
       {
         image: "assets/history/vibe-now.webp?v=1",
         host: "delexoo.github.io/vibe-code-checklist",
-        date: "Now",
+        date: "2026",
         en: {
           title: "Ship-readiness home",
-          note: "Current Vibe Code Checklist: paste the agent prompt or check by hand, then get a self-contained HTML scorecard.",
+          note: "The current checklist is the ship-readiness home: tick items in the browser, or paste one prompt into the agent that has your project open and get a self-contained HTML scorecard - done, missing, or not applicable. It is built for vibe-coded apps that look finished and still skip the boring launch work. This is the simple pass you use before you ship.",
         },
         es: {
           title: "Home de listo-para-publicar",
-          note: "Vibe Code Checklist actual: pega el prompt del agente o revisa a mano y obtén un informe HTML autocontenido.",
+          note: "El checklist actual es la home de listo-para-publicar: marca ítems en el navegador, o pega un prompt en el agente que tenga tu proyecto abierto y obtén un informe HTML - hecho, falta, o no aplica. Está hecho para apps vibe-coded que parecen listas y aún se saltan el trabajo aburrido de lanzar. Este es el pase simple que usas antes de publicar.",
         },
       },
     ],

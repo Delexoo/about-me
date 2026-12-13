@@ -130,6 +130,12 @@ function bind() {
       if (note) toggleNoteExpand(note);
       return;
     }
+    const historyMore = event.target.closest("[data-history-more]");
+    if (historyMore) {
+      const note = historyMore.closest("#history-note");
+      if (note) toggleNoteExpand(note);
+      return;
+    }
     const go = event.target.closest("[data-go]");
     if (go) {
       goTo(go.dataset.go);

@@ -18,9 +18,12 @@ function paintIdentity() {
   const titleKey = `${nextTitle}|${verified ? "v" : ""}`;
   if (title && title.dataset.key !== titleKey) {
     title.dataset.key = titleKey;
-    title.innerHTML = verified
-      ? `${esc(nextTitle)}<img class="title-verified" src="assets/verified.webp" alt="" width="34" height="34" decoding="async" />`
-      : esc(nextTitle);
+    const already = verified && title.querySelector(".title-verified") && title.textContent.trim() === nextTitle;
+    if (!already) {
+      title.innerHTML = verified
+        ? `${esc(nextTitle)}<img class="title-verified" src="assets/verified.webp" alt="" width="34" height="34" decoding="async" />`
+        : esc(nextTitle);
+    }
     if (booted && motionOk) {
       title.classList.remove("swap");
       void title.offsetWidth;
@@ -305,7 +308,7 @@ function clearNoteExpandAnim(body) {
 
 function toggleNoteExpand(note) {
   const body = note && note.querySelector(".note-body");
-  const btn = note && note.querySelector("[data-note-more]");
+  const btn = note && note.querySelector(".note-more");
   if (!body || !btn) return;
   const expanding = !note.classList.contains("is-expanded");
   if (!motionOk) {
@@ -369,7 +372,7 @@ function toggleNoteExpand(note) {
 
 function syncNoteExpand(note) {
   const body = note && note.querySelector(".note-body");
-  const btn = note && note.querySelector("[data-note-more]");
+  const btn = note && note.querySelector(".note-more");
   if (!body || !btn) return;
   clearNoteExpandAnim(body);
   const expanded = note.classList.contains("is-expanded");
@@ -384,7 +387,9 @@ function syncNoteExpand(note) {
   }
   // Measure overflow only while clamped so short blurbs never show the control.
   void body.offsetHeight;
-  const overflows = body.scrollHeight > body.clientHeight + 1;
+  const line = Number.parseFloat(window.getComputedStyle(body).lineHeight) || 23;
+  const overflows = body.scrollHeight > body.clientHeight + 1
+    || body.scrollHeight > line * 4 + 2;
   btn.hidden = !overflows;
   btn.textContent = t.seeMore;
   btn.setAttribute("aria-expanded", "false");
@@ -642,7 +647,7 @@ function tweenNumber(el, target, format, ms, startFrom) {
 
 function formatProfileViews(count) {
   const label = copy[lang].profileViews;
-  if (count == null || Number.isNaN(count)) return `${label}: —`;
+  if (count == null || Number.isNaN(count)) return `${label}: -`;
   return `${label}: ${Number(count).toLocaleString(lang === "es" ? "es" : "en")}`;
 }
 
@@ -654,7 +659,7 @@ function paintProfileMeta() {
     updated.href = profileRepo.url;
     updated.textContent = Number.isFinite(profileUpdatedMs)
       ? formatProfileAgo(profileUpdatedMs)
-      : `${copy[lang].lastUpdated}: —`;
+      : `${copy[lang].lastUpdated}: -`;
   }
   if (views) {
     tweenNumber(views, profileViewsCount, formatProfileViews, 520, 0);
@@ -1267,7 +1272,7 @@ function placeMore() {
 
 function paintDots() {
   const el = document.getElementById("dots");
-  const cards = view === "home" || view === "socials" || view === "project";
+  const cards = view === "home" || view === "socials";
   el.setAttribute("aria-hidden", cards ? "false" : "true");
   const fresh = el.querySelectorAll(".dot").length !== projects.length;
   if (fresh) {

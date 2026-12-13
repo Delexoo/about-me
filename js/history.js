@@ -1,6 +1,4 @@
-// Delexo history: screenshot previews + timeline under project full view.
-const HISTORY_SHOT_W = 1280;
-const HISTORY_SHOT_H = 800;
+// Delexo history: readable docs on the left, wash panel + year timeline on the right.
 let historyEra = 0;
 let historyKey = "";
 
@@ -9,15 +7,35 @@ function projectHistory() {
   return project && Array.isArray(project.history) ? project.history : [];
 }
 
+function historyYear(item, i, eras) {
+  const list = eras && eras.length ? eras : item ? [item] : [];
+  const last = list[list.length - 1] || item;
+  const match = String((last && last.date) || (item && item.date) || "").match(/\d{4}/);
+  const latest = match ? Number(match[0]) : 2026;
+  if (typeof i === "number" && list.length) {
+    return String(latest - (list.length - 1 - i));
+  }
+  return String(latest);
+}
+
+function historyLocale(era) {
+  return (era && (era[lang] || era.en)) || {};
+}
+
 function setHistoryEra(next) {
   const eras = projectHistory();
   if (!eras.length) return;
   const clamped = Math.max(0, Math.min(eras.length - 1, next));
-  if (clamped === historyEra && historyKey === `${index}|${lang}`) {
+  const sameView = historyKey === `${index}|${lang}`;
+  if (clamped === historyEra && sameView) {
     syncHistoryControls(true);
     return;
   }
   historyEra = clamped;
+  if (sameView) {
+    applyHistoryEra(true);
+    return;
+  }
   paintHistory(true, true);
 }
 
@@ -27,35 +45,25 @@ function stepHistory(direction) {
 
 function scrollHistoryTimelineToActive(root) {
   const timeline = root.querySelector(".project-history__timeline");
-  const active = root.querySelector(`[data-history-era="${historyEra}"]`);
+  const active = root.querySelector(".project-history__timeline [data-history-era].is-on");
   if (!timeline || !active) return;
-  const behavior = motionOk ? "smooth" : "auto";
   const item = active.closest(".project-history__item") || active;
-  if (timeline.scrollWidth > timeline.clientWidth + 1) {
-    const rel = item.offsetLeft - timeline.offsetLeft;
-    const target = rel - (timeline.clientWidth - item.offsetWidth) / 2;
-    const max = timeline.scrollWidth - timeline.clientWidth;
-    timeline.scrollTo({
-      left: Math.max(0, Math.min(max, target)),
-      behavior,
-    });
-    return;
-  }
-  if (timeline.scrollHeight <= timeline.clientHeight + 1) return;
-  const rel = active.offsetTop - timeline.offsetTop;
-  const target = rel - (timeline.clientHeight - active.offsetHeight) / 2;
-  const max = timeline.scrollHeight - timeline.clientHeight;
+  const behavior = motionOk ? "smooth" : "auto";
+  const rel = item.offsetLeft - timeline.offsetLeft;
+  const target = rel - (timeline.clientWidth - item.offsetWidth) / 2;
+  const max = timeline.scrollWidth - timeline.clientWidth;
+  if (max <= 0) return;
   timeline.scrollTo({
-    top: Math.max(0, Math.min(max, target)),
+    left: Math.max(0, Math.min(max, target)),
     behavior,
   });
 }
 
-function historyPreviewHtml(era, locale) {
+function historyPreviewHtml(era, locale, i, eras) {
   const bar = `<div class="project-history__bar" aria-hidden="true"><i></i><i></i><i></i><span class="project-history__host">${esc(era.host || "")}</span></div>`;
-  const title = esc(locale.title || "");
+  const title = esc(locale.title || historyYear(era, i, eras));
   const src = esc(era.image || "");
-  return `<figure class="project-history__frame">${bar}<div class="project-history__stage project-history__stage--still"><img class="project-history__shot" src="${src}" alt="${title}" width="${HISTORY_SHOT_W}" height="${HISTORY_SHOT_H}" decoding="async" /></div></figure>`;
+  return `<figure class="project-history__frame">${bar}<div class="project-history__stage"><img class="project-history__shot" src="${src}" alt="${title}" decoding="async" /></div></figure>`;
 }
 
 function syncHistoryControls(scrollTimeline) {
@@ -70,9 +78,53 @@ function syncHistoryControls(scrollTimeline) {
   if (scrollTimeline) scrollHistoryTimelineToActive(root);
 }
 
+function applyHistoryEra(animate) {
+  const root = document.getElementById("project-history");
+  if (!root || root.hidden) return;
+  const eras = projectHistory();
+  const era = eras[historyEra];
+  if (!era) return;
+  const locale = historyLocale(era);
+  syncHistoryControls(true);
+  const frame = root.querySelector(".project-history__frame");
+  const img = root.querySelector(".project-history__shot");
+  const host = root.querySelector(".project-history__host");
+  const note = root.querySelector("#history-note");
+  const body = note && note.querySelector(".note-body");
+  const swapVisual = () => {
+    if (img) {
+      img.src = era.image || "";
+      img.alt = locale.title || historyYear(era, historyEra, eras);
+    }
+    if (host) host.textContent = era.host || "";
+  };
+  if (animate && motionOk && frame) {
+    frame.classList.add("is-fade");
+    window.setTimeout(() => {
+      swapVisual();
+      frame.classList.remove("is-fade");
+    }, 160);
+  } else {
+    swapVisual();
+  }
+  if (body) {
+    note.classList.remove("is-expanded");
+    body.textContent = locale.note || "";
+    if (animate && motionOk) {
+      note.classList.remove("swap");
+      void note.offsetWidth;
+      note.classList.add("swap");
+    }
+    if (typeof syncNoteExpand === "function") {
+      window.requestAnimationFrame(() => syncNoteExpand(note));
+    }
+  }
+}
+
 function paintHistory(keepEra, scrollTimeline) {
   const root = document.getElementById("project-history");
   if (!root) return;
+  const project = projects[index];
   const eras = projectHistory();
   const show = view === "project" && eras.length > 0;
   if (!show) {
@@ -90,30 +142,36 @@ function paintHistory(keepEra, scrollTimeline) {
   }
   historyKey = key;
   const era = eras[Math.min(historyEra, eras.length - 1)] || eras[0];
-  const locale = era[lang] || era.en || {};
+  const locale = historyLocale(era);
   const t = copy[lang];
   const timeline = eras.map((item, i) => {
-    const loc = item[lang] || item.en || {};
-    const title = loc.title || item.date || t.history;
-    const tag = item.date
-      ? `<span class="project-history__tag">${esc(item.date)}</span>`
-      : "";
-    return `<li class="project-history__item"><button type="button" class="project-history__chapter${i === historyEra ? " is-on" : ""}" data-history-era="${i}" aria-current="${i === historyEra ? "true" : "false"}"><span class="project-history__label"><span class="project-history__name">${esc(title)}</span>${tag}</span></button></li>`;
+    const year = historyYear(item, i, eras);
+    return `<li class="project-history__item"><button type="button" class="project-history__mark${i === historyEra ? " is-on" : ""}" data-history-era="${i}" aria-label="${esc(year)}" aria-current="${i === historyEra ? "true" : "false"}"><span class="project-history__year">${esc(year)}</span></button></li>`;
   }).join("");
+  root.style.setProperty("--wash", project.wash || "#eceae6");
+  root.style.setProperty("--tint", project.tint || "#f2f2f0");
   root.innerHTML = `
-    <div class="project-history__head">
-      <h2 class="project-history__title">${esc(t.history)}</h2>
-    </div>
-    <div class="project-history__body">
-      <div class="project-history__visual">
-        ${historyPreviewHtml(era, locale)}
-        ${locale.note ? `<p class="project-history__note">${esc(locale.note)}</p>` : ""}
+    <div class="project-history__copy">
+      <h2 class="project-history__name">${esc(t.history)}</h2>
+      <div class="note" id="history-note">
+        <p class="note-body is-clamped">${esc(locale.note || "")}</p>
+        <button type="button" class="note-more" data-history-more hidden aria-expanded="false">${esc(t.seeMore)}</button>
       </div>
-      <nav class="project-history__timeline-wrap" aria-label="${esc(t.history)}">
-        <ol class="project-history__timeline">${timeline}</ol>
-      </nav>
+    </div>
+    <div class="project-history__aside">
+      <div class="project-history__panel">
+        ${historyPreviewHtml(era, locale, historyEra, eras)}
+        <nav class="project-history__timeline-wrap" aria-label="${esc(t.history)}">
+          <ol class="project-history__timeline">${timeline}</ol>
+        </nav>
+      </div>
     </div>
   `;
   root.hidden = false;
   syncHistoryControls(!!scrollTimeline);
+  const note = root.querySelector("#history-note");
+  if (note && typeof syncNoteExpand === "function") {
+    const reveal = () => syncNoteExpand(note);
+    window.requestAnimationFrame(() => window.requestAnimationFrame(reveal));
+  }
 }

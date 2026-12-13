@@ -7,6 +7,21 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; connect-src 'self' https://api.github.com https://ipwho.is https://ipapi.co https://mvvvfsqcwrjnurqbrxii.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <title>delexo</title>
+  <style>
+    body.is-booting #title,
+    body.is-booting #role,
+    body.is-booting #actions { opacity: 0; }
+    body.is-booting #title {
+      animation: delexo-boot-rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+    }
+    @keyframes delexo-boot-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.is-booting #title { animation: none; opacity: 0; }
+    }
+  </style>
   <meta name="description" content="Just a simple portfolio." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://delexo.store/" />
@@ -31,17 +46,17 @@
   <link rel="manifest" href="manifest.webmanifest?v=4" />
   <link rel="icon" href="assets/D.png?v=5" type="image/png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=3" />
-  <link rel="preload" as="image" href="assets/freeuniversitytools.webp?v=4" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/orbint-poster.webp?v=3" fetchpriority="high" />
   <link rel="stylesheet" href="css/base.css?v=75" />
   <link rel="stylesheet" href="css/components.css?v=103" />
-  <link rel="stylesheet" href="css/deck.css?v=97" />
+  <link rel="stylesheet" href="css/deck.css?v=98" />
   <link rel="stylesheet" href="css/responsive.css?v=117" />
   <link rel="stylesheet" href="css/discord.css?v=63" />
   <link rel="stylesheet" href="css/share.css?v=5" />
   <link rel="stylesheet" href="css/motion.css?v=63" />
-  <link rel="stylesheet" href="css/history.css?v=18" />
+  <link rel="stylesheet" href="css/history.css?v=28" />
 </head>
-<body data-view="home">
+<body class="is-booting" data-view="home">
   <div class="visit-tip" id="visit-tip" data-corner="tl" hidden></div>
   <div class="cursor" id="cursor" aria-hidden="true">
     <svg viewBox="0 0 32 32" width="32" height="32">
@@ -138,16 +153,16 @@
   </div>
 
   <script src="js/copy.js?v=91"></script>
-  <script src="js/data.js?v=118"></script>
+  <script src="js/data.js?v=127"></script>
   <script src="js/core.js?v=77"></script>
-  <script src="js/ui.js?v=126"></script>
-  <script src="js/history.js?v=13"></script>
+  <script src="js/ui.js?v=130"></script>
+  <script src="js/history.js?v=21"></script>
   <script src="js/vendor/qrcode-generator.js?v=1"></script>
   <script src="js/share.js?v=2"></script>
   <script src="js/deck.js?v=78"></script>
   <script src="js/motion.js?v=142"></script>
   <script src="js/navigation.js?v=121"></script>
-  <script src="js/events.js?v=88"></script>
+  <script src="js/events.js?v=89"></script>
   <script src="js/main.js?v=68"></script>
 </body>
 </html>

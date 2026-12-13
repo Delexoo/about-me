@@ -456,9 +456,9 @@ body[data-view="stack"] .dots {
 }
 
 body[data-view="project"] .dots {
-  opacity: 1;
-  pointer-events: auto;
-  z-index: 5;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .dot {
