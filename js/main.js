@@ -13,6 +13,10 @@ function init() {
   booted = true;
   bind();
   bindCursor();
+  document.body.classList.remove("is-booting");
+  void document.body.offsetWidth;
+  document.body.classList.add("is-booting");
+  document.documentElement.classList.remove("is-preboot");
   const finishHeaderBoot = () => {
     document.body.classList.remove("is-booting");
     if (!motionOk && !sliding && !progressAnim) armAuto();

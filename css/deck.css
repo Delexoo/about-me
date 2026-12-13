@@ -499,13 +499,15 @@ body[data-view="project"] .dot.is-on .pip-fill {
 
 .is-booting h1,
 .is-booting .role,
-.is-booting .actions {
+.is-booting .actions,
+.is-booting #lang {
   animation: rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .is-booting h1 { animation-delay: 0.06s; }
 .is-booting .role { animation-delay: 0.18s; }
 .is-booting .actions { animation-delay: 0.3s; }
+.is-booting #lang { animation-delay: 0.12s; }
 
 body.is-deck-boot[data-view="home"] #panel {
   opacity: 0;
