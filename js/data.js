@@ -226,33 +226,18 @@ const projects = [
     },
     history: [
       {
-        image: "assets/history/music-app.webp?v=1",
-        host: "MusicWidget.exe",
-        date: "2024",
-        en: {
-          title: "Floating Windows player",
-          note: "MusicWidget began as a floating Windows player: always on top, about 4 MB, playlists as ordinary folders on disk. A hotkey tucks it into the tray. Tracks can come from the web; there is no account and no ads. The point was music within reach while you work - a small open-source widget for Windows 10 and 11, not a streaming service.",
-          facts: ["Windows · 4 MB", "Always on top", "Folder playlists"],
-        },
-        es: {
-          title: "Reproductor flotante de Windows",
-          note: "MusicWidget nació como reproductor flotante para Windows: always on top, unos 4 MB, listas como carpetas normales en el disco. Un atajo lo guarda en la bandeja. Las pistas pueden venir de la web; no hay cuenta ni anuncios. La idea era tener la música a mano mientras trabajas: un widget open source chico para Windows 10 y 11, no un servicio de streaming.",
-          facts: ["Windows · 4 MB", "Always on top", "Listas carpeta"],
-        },
-      },
-      {
-        image: "assets/history/music-site.webp?v=1",
+        image: "assets/history/music-site.webp?v=2",
         host: "delexoo.github.io/MusicWidget",
         date: "2025",
         en: {
-          title: "Product landing",
-          note: "The public site wrapped the widget: downloads, help, and a short product story so someone who was not already in the repo could install it. GitHub Pages carried the landing. The app stayed the same small desktop player; this era is how it was explained and handed out - packaging and docs around a tool that still lived on disk.",
-          facts: ["GitHub Pages", "Downloads", "Docs"],
+          title: "Split marketing landing",
+          note: "An earlier MusicWidget site from the archive: big MusicWidget. headline on the left, Windows desktop preview on the right, chapter dots, Download for Windows plus View on GitHub. Hint cards sat under the mock. GitHub Pages still hosted it. This is the fuller product landing before the page collapsed into the current centered laptop hero.",
+          facts: ["Split hero", "Chapter rail", "GitHub Pages"],
         },
         es: {
-          title: "Landing del producto",
-          note: "El sitio público envolvió el widget: descargas, ayuda e historia corta del producto para quien no estaba ya en el repo. GitHub Pages sostenía el landing. La app seguía siendo el mismo reproductor de escritorio; esta era es cómo se explicaba y se entregaba - empaque y docs alrededor de una herramienta que seguía viviendo en el disco.",
-          facts: ["GitHub Pages", "Descargas", "Docs"],
+          title: "Landing de marketing partido",
+          note: "Un sitio anterior de MusicWidget en el archivo: titular grande MusicWidget. a la izquierda, preview de escritorio Windows a la derecha, puntos de capítulo, Download for Windows y View on GitHub. Las tarjetas de tips iban bajo el mock. GitHub Pages lo hospedaba. Es el landing de producto más lleno, antes de que la página se colapsara al hero centrado de laptop actual.",
+          facts: ["Hero partido", "Riel de capítulos", "GitHub Pages"],
         },
       },
       {
