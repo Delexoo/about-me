@@ -24,9 +24,50 @@ const projects = [
       desc: "OrbINT es un espacio de trabajo de inteligencia de fuentes abiertas (OSINT) para reconocimiento, investigación y casos. Reúne toda la investigación en un solo lugar: crea Identidades detalladas, conecta y analiza hallazgos en el grafo central de OrbINT, sigue eventos con Timelines, organiza evidencia en el Whiteboard, visualiza actividad y ubicaciones con Maps y guarda notas seguras en Notepad. Harvester extrae identificadores y metadatos de archivos y texto. Case File empaqueta tus hallazgos en un PDF estructurado para documentar y entregar. El espacio es local-first y centrado en la privacidad, con Live Sharing opcional y controles de acceso (ACL) configurables.",
       facts: ["Inteligencia OSINT", "Casos", "Cámaras de ciudad"],
     },
+    history: [
+      {
+        image: "assets/history/fut-downloads.webp?v=1",
+        host: "util framework",
+        date: "Early archive",
+        en: {
+          title: "UTIL Framework",
+          note: "Early dark UTIL shell with category sidebar — groundwork before the first OrbINT workspace UI.",
+        },
+        es: {
+          title: "UTIL Framework",
+          note: "Cáscara UTIL oscura temprana con barra de categorías — base antes de la primera UI de workspace de OrbINT.",
+        },
+      },
+      {
+        image: "assets/history/orb-old.webp?v=2",
+        host: "orbint.net",
+        date: "2025",
+        en: {
+          title: "First workspace shell",
+          note: "Early OrbINT.old Dossier: subject casebook on the left, orbit fields on the grid, and the first workspace chrome.",
+        },
+        es: {
+          title: "Primera cáscara del workspace",
+          note: "Dossier temprano de OrbINT.old: expediente del sujeto a la izquierda, campos en la órbita y el primer chrome del workspace.",
+        },
+      },
+      {
+        image: "assets/history/orb-now.webp?v=1",
+        host: "orbint.net",
+        date: "2026",
+        en: {
+          title: "Current investigation UI",
+          note: "The rebuilt OrbINT surface with denser case tooling, maps, timelines, and a tighter OSINT workflow.",
+        },
+        es: {
+          title: "UI actual de investigación",
+          note: "La superficie reconstruida de OrbINT con más herramientas de caso, mapas, timelines y un flujo OSINT más cerrado.",
+        },
+      },
+    ],
   },
   {
-    name: "Free University Tools",
+    name: "freeuniversitytools",
     href: "https://freeuniversitytools.com/",
     repo: "https://github.com/Delexoo/freeuniversitytools",
     host: "freeuniversitytools.com",
@@ -47,6 +88,99 @@ const projects = [
       desc: "Un mapa vivo de herramientas gratis y de plan gratuito para estudiantes: IA, estudio, libros, cursos, conversores, diseño, repos de GitHub y más. Busca en el grafo, filtra por IA, repos o sitios web, abre cualquier nodo o entra al directorio completo. Sin cuenta, y el catálogo sigue creciendo.",
       facts: ["18.573 herramientas", "Grafo interactivo", "Código abierto"],
     },
+    history: [
+      {
+        image: "assets/history/fut-quote.webp?v=1",
+        host: "quoteai.org",
+        date: "Sep 2025",
+        en: {
+          title: "QuoteAI first homepage",
+          note: "The QuoteAI era that later became freeuniversitytools — grid hero, search, and curated student tools.",
+        },
+        es: {
+          title: "Primera home de QuoteAI",
+          note: "La era QuoteAI que luego se convirtió en freeuniversitytools: hero con grilla, búsqueda y herramientas curadas.",
+        },
+      },
+      {
+        image: "assets/history/fut-quote3.webp?v=1",
+        host: "quoteai.org",
+        date: "Sep 2025",
+        en: {
+          title: "Quote glass redesign",
+          note: "Quote3 pushed a glassier landing pass before quoteai.org was retired.",
+        },
+        es: {
+          title: "Rediseño glass de Quote",
+          note: "Quote3 empujó un landing más glass antes de retirar quoteai.org.",
+        },
+      },
+      {
+        image: "assets/history/fut-quoteai-org.webp?v=1",
+        host: "quoteai.org",
+        date: "Oct 2025",
+        en: {
+          title: "Last quoteai.org",
+          note: "Final saved quoteai.org homepage from the QuoteAI-Website archive before the rename.",
+        },
+        es: {
+          title: "Último quoteai.org",
+          note: "Última home guardada de quoteai.org del archivo QuoteAI-Website antes del cambio de nombre.",
+        },
+      },
+      {
+        image: "assets/history/fut-001.webp?v=1",
+        host: "freeuniversitytools.com",
+        date: "Mar 2026",
+        en: {
+          title: "First freeuniversitytools",
+          note: "The first committed freeuniversitytools directory after leaving the QuoteAI name behind.",
+        },
+        es: {
+          title: "Primer freeuniversitytools",
+          note: "El primer directorio committed de freeuniversitytools tras dejar atrás el nombre QuoteAI.",
+        },
+      },
+      {
+        image: "assets/history/fut-018.webp?v=1",
+        host: "freeuniversitytools.com",
+        date: "Jul 2026",
+        en: {
+          title: "Homepage redesign",
+          note: "Sections, advanced student search, and a clearer mobile pass mid-catalog growth.",
+        },
+        es: {
+          title: "Rediseño de la home",
+          note: "Secciones, búsqueda avanzada para estudiantes y un pase móvil más claro a mitad del crecimiento del catálogo.",
+        },
+      },
+      {
+        image: "assets/history/fut-024.webp?v=1",
+        host: "freeuniversitytools.com",
+        date: "Sep 2026",
+        en: {
+          title: "Search-first home",
+          note: "Catalog-forward rebuild with FMHY growth, PWA install, and search as the main entry.",
+        },
+        es: {
+          title: "Home centrada en búsqueda",
+          note: "Reconstrucción orientada al catálogo con crecimiento FMHY, PWA e instalación, y la búsqueda como entrada principal.",
+        },
+      },
+      {
+        image: "assets/history/fut-027.webp?v=1",
+        host: "freeuniversitytools.com",
+        date: "Nov 2026",
+        en: {
+          title: "Living tools graph",
+          note: "Soft Obsidian-style category graph — the current map students browse today.",
+        },
+        es: {
+          title: "Grafo vivo de herramientas",
+          note: "Grafo suave estilo Obsidian por categorías — el mapa que los estudiantes exploran hoy.",
+        },
+      },
+    ],
   },
   {
     name: "MusicWidget",
@@ -70,6 +204,47 @@ const projects = [
       desc: "Un reproductor flotante de 4 MB para Windows 10 y 11 que se queda encima de las demás ventanas para tener la música a un clic. Las listas son carpetas normales en el disco, puedes traer pistas desde la web y un atajo lo esconde en la bandeja: sin cuenta, sin anuncios y de código abierto.",
       facts: ["Windows · 4 MB", "Listas", "Sin cuenta"],
     },
+    history: [
+      {
+        image: "assets/history/music-app.webp?v=1",
+        host: "MusicWidget.exe",
+        date: "Desktop",
+        en: {
+          title: "Floating Windows player",
+          note: "The always-on-top desktop widget — folder playlists, tray hide, and a tiny footprint on Windows 10/11.",
+        },
+        es: {
+          title: "Reproductor flotante de Windows",
+          note: "El widget de escritorio always-on-top: listas por carpetas, ocultar en bandeja y huella mínima en Windows 10/11.",
+        },
+      },
+      {
+        image: "assets/history/music-site.webp?v=1",
+        host: "delexoo.github.io/MusicWidget",
+        date: "Site",
+        en: {
+          title: "Product landing",
+          note: "The public MusicWidget website with downloads, help pages, and the product story around the widget.",
+        },
+        es: {
+          title: "Landing del producto",
+          note: "El sitio público de MusicWidget con descargas, ayuda y la historia del producto alrededor del widget.",
+        },
+      },
+      {
+        image: "assets/history/music-now.webp?v=1",
+        host: "delexoo.github.io/MusicWidget",
+        date: "Now",
+        en: {
+          title: "Current presentation",
+          note: "How MusicWidget is framed on the portfolio today — same floating-player idea, tighter packaging.",
+        },
+        es: {
+          title: "Presentación actual",
+          note: "Cómo se presenta MusicWidget en el portfolio hoy: la misma idea de reproductor flotante, empaquetado más cerrado.",
+        },
+      },
+    ],
   },
   {
     name: "Moonrise",
@@ -92,6 +267,47 @@ const projects = [
       desc: "Moonrise es una agencia privada de sitios web: encuentra negocios cercanos que aún no tienen sitio, genera uno funcional con un clic y te deja venderlo. El dueño paga con el checkout integrado, la marca de agua desaparece y el creador se queda con el 90%. Los sitios se arman con su propia librería de UI y se publican en Vercel, con dominio propio cuando el cliente lo necesita.",
       facts: ["Agencia privada", "Sitio en un clic", "90% al creador"],
     },
+    history: [
+      {
+        image: "assets/history/moon-template.webp?v=1",
+        host: "moonrise-template",
+        date: "Template",
+        en: {
+          title: "Site template kit",
+          note: "moonrise-template — the early generated-site shell and UI kit Moonrise ships from.",
+        },
+        es: {
+          title: "Kit de plantilla de sitio",
+          note: "moonrise-template: la cáscara temprana de sitios generados y el kit de UI del que parte Moonrise.",
+        },
+      },
+      {
+        image: "assets/history/moon-ship.webp?v=1",
+        host: "trymoonrise.com",
+        date: "Ship build",
+        en: {
+          title: "Moonrise-ship",
+          note: "A packaged agency build with lead tooling, watermark flow, and the first sellable site loop.",
+        },
+        es: {
+          title: "Moonrise-ship",
+          note: "Un build empaquetado de agencia con lead tooling, flujo de marca de agua y el primer loop vendible de sitios.",
+        },
+      },
+      {
+        image: "assets/history/moon-now.webp?v=1",
+        host: "trymoonrise.com",
+        date: "Now",
+        en: {
+          title: "Current Moonrise",
+          note: "The live private-agency surface: find nearby businesses, generate, checkout, and keep the creator cut.",
+        },
+        es: {
+          title: "Moonrise actual",
+          note: "La superficie viva de agencia privada: encontrar negocios cercanos, generar, checkout y conservar el corte del creador.",
+        },
+      },
+    ],
   },
   {
     name: "Capes++",
@@ -114,6 +330,35 @@ const projects = [
       desc: "Una herramienta simple para Windows en Java Edition que reemplaza capas gratis de Minecraft (Migrator, Vanilla, MCC, Cherry Blossom y más) por el diseño que elijas. Incluye más de 75 capas, archivos PNG, el código fuente en Python y soporte para subir tus propios archivos. Funciona en 1.8.9 con las capas de OptiFine desactivadas.",
       facts: ["Java Edition", "+75 capas", "Código fuente"],
     },
+
+    history: [
+      {
+        image: "assets/history/capes-now.webp?v=1",
+        host: "shop.beacons.ai",
+        date: "v1.x",
+        en: {
+          title: "Windows cape utility",
+          note: "Capes++ started as a focused 1.8.9 Java Edition tool for swapping free official capes — Migrator, Vanilla, MCC, Cherry Blossom, and custom PNGs. Older UI shells were scarce in the vault; this is the product face that shipped.",
+        },
+        es: {
+          title: "Utilidad de capas para Windows",
+          note: "Capes++ nació como una herramienta enfocada en Java Edition 1.8.9 para cambiar capas oficiales gratis — Migrator, Vanilla, MCC, Cherry Blossom y PNGs propios. Casi no quedaron shells de UI en el vault; esta es la cara del producto que se publicó.",
+        },
+      },
+      {
+        image: "assets/history/capes-now.webp?v=1",
+        host: "shop.beacons.ai",
+        date: "v1.7.1",
+        en: {
+          title: "Stable shop release",
+          note: "Later builds fixed links and packaging while keeping the same cape-swap workflow, 75+ included designs, and full Python source.",
+        },
+        es: {
+          title: "Release estable en la tienda",
+          note: "Builds posteriores arreglaron enlaces y empaquetado, manteniendo el mismo flujo de cambio de capas, +75 diseños y el código Python completo.",
+        },
+      },
+    ],
   },
   {
     name: "Vibe Code Checklist",
@@ -137,6 +382,34 @@ const projects = [
       desc: "Una lista para apps web hechas con IA que parecen listas pero aún pueden carecer de 404, títulos, textos de privacidad, estados de carga o un diseño que no grite “generado”. Marca ítems a mano en el navegador o pega un solo prompt en el agente que tenga tu proyecto abierto y obtén un informe HTML con lo hecho, lo que falta y lo que no aplica.",
       facts: ["Manual o agente", "Informe HTML", "Código abierto"],
     },
+    history: [
+      {
+        image: "assets/history/vibe-before.webp?v=1",
+        host: "before-after/before",
+        date: "Before",
+        en: {
+          title: "First checklist shell",
+          note: "Archived before-after/before build — denser early layout before the ship-readiness audit was simplified.",
+        },
+        es: {
+          title: "Primera cáscara del checklist",
+          note: "Build archivado before-after/before: layout temprano más denso antes de simplificar la auditoría previa al lanzamiento.",
+        },
+      },
+      {
+        image: "assets/history/vibe-now.webp?v=1",
+        host: "delexoo.github.io/vibe-code-checklist",
+        date: "Now",
+        en: {
+          title: "Ship-readiness home",
+          note: "Current Vibe Code Checklist: paste the agent prompt or check by hand, then get a self-contained HTML scorecard.",
+        },
+        es: {
+          title: "Home de listo-para-publicar",
+          note: "Vibe Code Checklist actual: pega el prompt del agente o revisa a mano y obtén un informe HTML autocontenido.",
+        },
+      },
+    ],
   },
 ];
 

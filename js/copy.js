@@ -47,6 +47,11 @@ const copy = {
     shareCopy: "Copy link",
     shareCopied: "Link copied",
     shareNative: "Share",
+    history: "History",
+    historyPrev: "Previous era",
+    historyNext: "Next era",
+    historyScrub: "Browse project history",
+    historyChapters: "Version history",
   },
   es: {
     language: "Idioma",
@@ -95,6 +100,11 @@ const copy = {
     shareCopy: "Copiar enlace",
     shareCopied: "Enlace copiado",
     shareNative: "Compartir",
+    history: "Historia",
+    historyPrev: "Era anterior",
+    historyNext: "Era siguiente",
+    historyScrub: "Explorar la historia del proyecto",
+    historyChapters: "Historial de versiones",
   },
 };
 

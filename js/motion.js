@@ -455,6 +455,7 @@ function revealProjectChrome() {
     document.body.classList.remove("is-project-await", "is-project-reveal");
     void document.body.offsetWidth;
     document.body.classList.add("is-project-reveal");
+    window.scrollTo(0, 0);
   });
 }
 

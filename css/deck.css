@@ -39,6 +39,24 @@ body[data-view="project"] .col-right {
   padding-top: 0;
 }
 
+/* Project card is a <button>: pass wheel through to the page for smooth native scroll. */
+body[data-view="project"] .col-right {
+  pointer-events: none;
+}
+
+body[data-view="project"] .col-right .dots,
+body[data-view="project"] .col-right .dot,
+body[data-view="project"] .col-right .portrait {
+  pointer-events: auto;
+}
+
+body[data-view="project"] .panel,
+body[data-view="project"] .card,
+body[data-view="project"] .col-right {
+  overscroll-behavior: auto;
+  touch-action: pan-y;
+}
+
 .panel {
   position: relative;
   align-self: stretch;

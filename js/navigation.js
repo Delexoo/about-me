@@ -48,6 +48,7 @@ function paint() {
   paintLower();
   paintPanel(0, true);
   paintDots();
+  paintHistory();
   paintDiscord();
   paintShare();
   if (!clusterHold) placeCluster();
@@ -369,9 +370,9 @@ function goTo(next) {
     }
   }
   view = next;
-  // Reset a scrolled mobile page instantly, before the panel starts sliding, so
-  // the vertical scroll and the horizontal slide never overlap.
-  if (window.innerWidth <= 980 && !inAbout(view) && view !== "socials") {
+  // Reset scroll before the panel morph so history / mobile page position never
+  // bleeds into the next view.
+  if (prev === "project" || next === "project" || (window.innerWidth <= 980 && !inAbout(view) && view !== "socials")) {
     window.scrollTo(0, 0);
   }
   const deckElLive = document.getElementById("deck");
@@ -492,11 +493,13 @@ function setIndex(next, opts) {
   if (view === "project") {
     paintPanel(0);
     paintDots();
+    paintHistory();
     scheduleAuto();
     actionKey = "";
     paintIdentity();
     paintActions();
     paintNote();
+    window.scrollTo(0, 0);
     if (force || !previous || !motionOk) {
       cancelDeckMotion();
       return;

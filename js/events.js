@@ -11,7 +11,8 @@ function bind() {
   }, true);
 
   window.addEventListener("wheel", (event) => {
-    const browsing = view === "home" || view === "socials" || view === "project";
+    // Home / links deck: wheel steps projects.
+    const browsing = view === "home" || view === "socials";
     if (!browsing || event.ctrlKey || discordOpen || shareOpen) return;
     const onCard = event.target.closest && event.target.closest("#panel, .dots, .col-right");
     if (!onCard) return;
@@ -82,24 +83,16 @@ function bind() {
   let touchY = 0;
   let touchX = 0;
   panel.addEventListener("touchstart", (event) => {
-    if (view !== "home" && view !== "socials" && view !== "project") return;
+    if (view !== "home" && view !== "socials") return;
     touchY = event.touches[0].clientY;
     touchX = event.touches[0].clientX;
   }, { passive: true });
   panel.addEventListener("touchend", (event) => {
-    if (view !== "home" && view !== "socials" && view !== "project") return;
+    if (view !== "home" && view !== "socials") return;
     const dy = touchY - event.changedTouches[0].clientY;
     const dx = touchX - event.changedTouches[0].clientX;
     const deckEl = document.getElementById("deck");
     const across = !!deckEl && getComputedStyle(deckEl).flexDirection === "row";
-    // In project full view on a phone, vertical drags must scroll the page —
-    // only treat clear horizontal swipes as chapter changes.
-    if (view === "project" && window.innerWidth <= 980) {
-      if (Math.abs(dx) < 56 || Math.abs(dx) <= Math.abs(dy) * 1.15) return;
-      dragged = true;
-      stepProjects(dx > 0 ? 1 : -1);
-      return;
-    }
     if (across) {
       if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
       dragged = true;
@@ -174,6 +167,19 @@ function bind() {
       shareNative();
       return;
     }
+    const historyEraBtn = event.target.closest("[data-history-era]");
+    if (historyEraBtn) {
+      setHistoryEra(Number(historyEraBtn.dataset.historyEra));
+      return;
+    }
+    if (event.target.closest("[data-history-prev]")) {
+      stepHistory(-1);
+      return;
+    }
+    if (event.target.closest("[data-history-next]")) {
+      stepHistory(1);
+      return;
+    }
     const dot = event.target.closest("[data-dot]");
     if (dot && (view === "home" || view === "socials" || view === "project")) {
       setIndex(Number(dot.dataset.dot), { force: true });
@@ -201,7 +207,17 @@ function bind() {
       else if (inAbout(view) || view === "socials") goTo("home");
       return;
     }
-    const browsable = view === "home" || view === "socials" || view === "project";
+    if (view === "project") {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepHistory(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepHistory(-1);
+      }
+      return;
+    }
+    const browsable = view === "home" || view === "socials";
     if (browsable && (event.key === "ArrowDown" || event.key === "ArrowRight")) {
       event.preventDefault();
       stepProjects(1);
@@ -275,14 +291,11 @@ function bindCursor() {
   const kick = () => {
     if (!raf) raf = window.requestAnimationFrame(tick);
   };
-  window.addEventListener("pointermove", (event) => {
-    tx = event.clientX;
-    ty = event.clientY;
-    const card = event.target.closest && event.target.closest(".card.is-on");
-    overCard = !!(card && !card.hasAttribute("data-clone"));
-    const link = event.target.closest && event.target.closest(".prose-link");
-    const linkTipEl = link ? link.querySelector(".tip") : null;
-    linkTipHtml = linkTipEl ? linkTipEl.innerHTML.trim() : "";
+  const applyPoint = (clientX, clientY, opts = {}) => {
+    tx = clientX;
+    ty = clientY;
+    if (opts.overCard !== undefined) overCard = opts.overCard;
+    if (opts.linkTipHtml !== undefined) linkTipHtml = opts.linkTipHtml;
     if (!active) {
       x = tx;
       y = ty;
@@ -291,7 +304,29 @@ function bindCursor() {
     }
     placeVisit();
     kick();
-  });
+  };
+  window.delexoCursorPoint = applyPoint;
+  const applyFromEvent = (event, opts = {}) => {
+    const card = event.target.closest && event.target.closest(".card.is-on");
+    const over = !!(card && !card.hasAttribute("data-clone"));
+    const link = event.target.closest && event.target.closest(".prose-link");
+    const linkTipEl = link ? link.querySelector(".tip") : null;
+    const tip = linkTipEl ? linkTipEl.innerHTML.trim() : "";
+    applyPoint(event.clientX, event.clientY, {
+      overCard: opts.overCard !== undefined ? opts.overCard : over,
+      linkTipHtml: opts.linkTipHtml !== undefined ? opts.linkTipHtml : tip,
+    });
+  };
+  window.addEventListener("pointermove", applyFromEvent);
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (view !== "project") return;
+      if (!event.target.closest || !event.target.closest("#project-history")) return;
+      applyFromEvent(event, { overCard: false, linkTipHtml: "" });
+    },
+    true
+  );
   document.addEventListener("pointerleave", () => {
     active = false;
     overCard = false;

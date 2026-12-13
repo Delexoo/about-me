@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com https://ipwho.is https://ipapi.co https://mvvvfsqcwrjnurqbrxii.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; connect-src 'self' https://api.github.com https://ipwho.is https://ipapi.co https://mvvvfsqcwrjnurqbrxii.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <title>delexo</title>
   <meta name="description" content="Just a simple portfolio." />
   <meta property="og:type" content="website" />
@@ -32,13 +32,14 @@
   <link rel="icon" href="assets/D.png?v=5" type="image/png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=3" />
   <link rel="preload" as="image" href="assets/freeuniversitytools.webp?v=4" fetchpriority="high" />
-  <link rel="stylesheet" href="css/base.css?v=74" />
+  <link rel="stylesheet" href="css/base.css?v=75" />
   <link rel="stylesheet" href="css/components.css?v=103" />
-  <link rel="stylesheet" href="css/deck.css?v=95" />
-  <link rel="stylesheet" href="css/responsive.css?v=116" />
+  <link rel="stylesheet" href="css/deck.css?v=97" />
+  <link rel="stylesheet" href="css/responsive.css?v=117" />
   <link rel="stylesheet" href="css/discord.css?v=63" />
   <link rel="stylesheet" href="css/share.css?v=5" />
   <link rel="stylesheet" href="css/motion.css?v=63" />
+  <link rel="stylesheet" href="css/history.css?v=18" />
 </head>
 <body data-view="home">
   <div class="visit-tip" id="visit-tip" data-corner="tl" hidden></div>
@@ -69,6 +70,8 @@
       <div class="dots" id="dots"></div>
     </section>
   </main>
+
+  <section class="project-history" id="project-history" hidden aria-live="polite"></section>
 
   <div class="discord-modal" id="discord-modal" hidden>
     <button class="discord-modal__backdrop" type="button" data-discord-close tabindex="-1" aria-label="Close"></button>
@@ -134,16 +137,17 @@
     </div>
   </div>
 
-  <script src="js/copy.js?v=85"></script>
-  <script src="js/data.js?v=112"></script>
+  <script src="js/copy.js?v=91"></script>
+  <script src="js/data.js?v=118"></script>
   <script src="js/core.js?v=77"></script>
   <script src="js/ui.js?v=126"></script>
+  <script src="js/history.js?v=13"></script>
   <script src="js/vendor/qrcode-generator.js?v=1"></script>
   <script src="js/share.js?v=2"></script>
   <script src="js/deck.js?v=78"></script>
-  <script src="js/motion.js?v=141"></script>
-  <script src="js/navigation.js?v=119"></script>
-  <script src="js/events.js?v=80"></script>
+  <script src="js/motion.js?v=142"></script>
+  <script src="js/navigation.js?v=121"></script>
+  <script src="js/events.js?v=88"></script>
   <script src="js/main.js?v=68"></script>
 </body>
 </html>

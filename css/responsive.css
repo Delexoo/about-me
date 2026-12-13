@@ -150,8 +150,9 @@
   }
 
   body[data-view="project"] .stage {
-    min-height: auto;
-    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: 0;
   }
 
   body[data-view="project"] .col-right {
