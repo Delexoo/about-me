@@ -19,14 +19,15 @@ self.addEventListener("push", (event) => {
     payload = {};
   }
   const title = payload.title || "New visitor";
-  const body = payload.body || "New visitor";
+  const body = typeof payload.body === "string" ? payload.body.trim() : "";
   const url = payload.url || "https://delexo.store/";
-  event.waitUntil(self.registration.showNotification(title, {
-    body,
+  const options = {
     icon: "assets/icon-192.png?v=3",
     badge: "assets/icon-192.png?v=3",
     data: { url },
-  }));
+  };
+  if (body) options.body = body;
+  event.waitUntil(self.registration.showNotification(title, options));
 });
 
 self.addEventListener("notificationclick", (event) => {

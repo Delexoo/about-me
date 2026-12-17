@@ -22,8 +22,7 @@ function timingSafeEqual(a: string, b: string) {
 function visitCopy(label: string) {
   const place = label.replace(/\s+/g, " ").trim();
   return {
-    title: "New visitor",
-    body: place,
+    title: place ? `New visitor from ${place}` : "New visitor",
     url: "https://delexo.store/",
   };
 }
