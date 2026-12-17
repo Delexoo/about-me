@@ -44,12 +44,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="delexo" />
-  <link rel="manifest" href="manifest.webmanifest?v=4" />
+  <link rel="manifest" href="manifest.webmanifest?v=5" />
   <link rel="icon" href="assets/D.png?v=5" type="image/png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=3" />
   <link rel="preload" as="image" href="assets/orbint-poster.webp?v=3" fetchpriority="high" />
   <link rel="stylesheet" href="css/base.css?v=75" />
-  <link rel="stylesheet" href="css/components.css?v=103" />
+  <link rel="stylesheet" href="css/components.css?v=104" />
   <link rel="stylesheet" href="css/deck.css?v=101" />
   <link rel="stylesheet" href="css/responsive.css?v=118" />
   <link rel="stylesheet" href="css/discord.css?v=63" />
@@ -153,6 +153,22 @@
     </div>
   </div>
 
+  <div class="phone-sheet" id="phone-sheet" hidden>
+    <button class="phone-sheet__backdrop" type="button" data-phone-close tabindex="-1" aria-label="Close"></button>
+    <div class="phone-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="phone-sheet-title">
+      <button class="phone-sheet__close" type="button" data-phone-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h2 class="phone-sheet__title" id="phone-sheet-title">This phone</h2>
+      <p class="phone-sheet__copy">New visitors will alert this home-screen app only.</p>
+      <form id="phone-form">
+        <input class="phone-sheet__code" id="phone-code" name="code" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Registration code" />
+        <button class="phone-sheet__submit" type="submit">Enable alerts</button>
+        <p class="phone-sheet__status" id="phone-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+
   <script src="js/copy.js?v=91"></script>
   <script src="js/data.js?v=130"></script>
   <script src="js/core.js?v=77"></script>
@@ -165,5 +181,6 @@
   <script src="js/navigation.js?v=121"></script>
   <script src="js/events.js?v=90"></script>
   <script src="js/main.js?v=70"></script>
+  <script src="js/phone.js?v=1"></script>
 </body>
 </html>

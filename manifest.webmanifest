@@ -2,6 +2,7 @@
   "name": "delexo",
   "short_name": "delexo",
   "description": "Just a simple portfolio.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
