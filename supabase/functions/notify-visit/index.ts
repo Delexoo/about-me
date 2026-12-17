@@ -19,16 +19,11 @@ function timingSafeEqual(a: string, b: string) {
   return diff === 0;
 }
 
-function visitCopy(label: string, source: string) {
+function visitCopy(label: string) {
   const place = label.replace(/\s+/g, " ").trim();
-  const src = source.replace(/\s+/g, " ").trim();
-  const named = src && !/^direct \/ app/i.test(src) && !/^other \(/i.test(src);
-  const body = named
-    ? `A first-time visitor from ${place} opened your portfolio from ${src}.`
-    : `A first-time visitor from ${place} is looking through your portfolio.`;
   return {
     title: "New visitor",
-    body,
+    body: place,
     url: "https://delexo.store/",
   };
 }
@@ -72,7 +67,6 @@ Deno.serve(async (req) => {
   }
 
   const label = String(body.label || "").slice(0, 80);
-  const source = String(body.source || "").slice(0, 80);
   const ipHash = String(body.ip_hash || "");
   if (!label) return new Response("label", { status: 400 });
 
@@ -94,7 +88,7 @@ Deno.serve(async (req) => {
     await server.subscribe({
       endpoint: phone.endpoint,
       keys: { p256dh: phone.p256dh, auth: phone.auth },
-    }).pushTextMessage(JSON.stringify(visitCopy(label, source)), { ttl: 60 * 60 * 12 });
+    }).pushTextMessage(JSON.stringify(visitCopy(label)), { ttl: 60 * 60 * 12 });
   } catch (err) {
     if (isGone(err)) await supabase.from("owner_phone").delete().eq("id", 1);
     return new Response("push", { status: 502 });

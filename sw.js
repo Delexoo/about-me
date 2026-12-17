@@ -19,7 +19,7 @@ self.addEventListener("push", (event) => {
     payload = {};
   }
   const title = payload.title || "New visitor";
-  const body = payload.body || "Someone new is looking through your portfolio.";
+  const body = payload.body || "New visitor";
   const url = payload.url || "https://delexo.store/";
   event.waitUntil(self.registration.showNotification(title, {
     body,
