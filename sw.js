@@ -19,7 +19,9 @@ self.addEventListener("push", (event) => {
     payload = {};
   }
   const title = payload.title || "New visitor";
-  const body = typeof payload.body === "string" ? payload.body.trim() : "";
+  const body = typeof payload.body === "string" && payload.body.trim()
+    ? payload.body.trim()
+    : "Someone opened your portfolio.";
   const url = payload.url || "https://delexo.store/";
   const options = {
     icon: "assets/icon-192.png?v=3",
